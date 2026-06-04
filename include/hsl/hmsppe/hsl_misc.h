@@ -176,13 +176,13 @@ union hmsppe_pon_mode_u {
 #define TDM_CTRL_DEFAULT 0x80000050
 
 /*[table] TDM_CFG*/
-#define TDM_CFG_MAX_ENTRY	128
 #define TDM_CFG
 #define TDM_CFG_ADDRESS 0x1000
-#define TDM_CFG_NUM     128
 #if defined(HMSPPE)
+#define TDM_CFG_NUM     256
 #define TDM_CFG_INC     0x4
 #else
+#define TDM_CFG_NUM     128
 #define TDM_CFG_INC     0x10
 #endif
 #define TDM_CFG_TYPE    REG_TYPE_RW
