@@ -542,10 +542,11 @@ qca_hppe_qm_hw_init(a_uint32_t dev_id)
 	}
 
 #if defined(HMSPPE)
-	if (chip_type == HMSPPE_TYPE) {
+	if (chip_type == HMSPPE_TYPE || chip_type == BLMPPE_TYPE) {
 		ssdk_dt_scheduler_cfg *dt_cfg;
 		a_uint16_t tcont_id = 0, pon_port_qbase = 0, q_num = 0, index = 0;
 		fal_queue_tcont_cfg_t tcont_cfg = {0};
+		sw_error_t rv;
 		int vport = (SSDK_MAX_VIRTUAL_PORT_ID + 1) / 2;
 		a_uint8_t max_pri = ssdk_port_ucast_max_pri_get(dev_id,
 								SSDK_PHYSICAL_PORT6);
@@ -581,14 +582,22 @@ qca_hppe_qm_hw_init(a_uint32_t dev_id)
 			qbase = ssdk_ucast_queue_start_get(dev_id, SSDK_PHYSICAL_PORT6);
 			q_num = ssdk_ucast_queue_num_get(dev_id, SSDK_PHYSICAL_PORT6);
 			while (index < q_num) {
+				if (tcont_id >= SSDK_TCONT_NUM) {
+					SSDK_ERROR("PON tcont id %d exceeds max %d, q_num %d max_pri %d\n",
+						   tcont_id, SSDK_TCONT_NUM, q_num, max_pri);
+					return SW_OUT_OF_RANGE;
+				}
+
 				queue_dst.dst_port = vport;
 				fal_ucast_queue_base_profile_set(dev_id, &queue_dst,
 								 qbase, SSDK_PHYSICAL_PORT6);
 
 				tcont_cfg.valid = A_TRUE;
 				tcont_cfg.tcont_id = tcont_id;
-				for (i = 0; i < max_pri; i++)
-					fal_qm_tcont_set(dev_id, qbase + i, &tcont_cfg);
+				for (i = 0; i < max_pri; i++) {
+					rv = fal_qm_tcont_set(dev_id, qbase + i, &tcont_cfg);
+					SW_RTN_ON_ERROR(rv);
+				}
 
 				qbase += max_pri;
 				index += max_pri;

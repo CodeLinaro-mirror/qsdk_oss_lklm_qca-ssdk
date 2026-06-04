@@ -29,8 +29,12 @@
 #define VP_PORT_ISRAM_QUEUE_OFFSET	3072
 
 #define UCAST_QUEUE_ID_MAX	256
-#define ALL_QUEUE_ID_MAX	300
+#if defined(BLMPPE)
+#define MCAST_QUEUE_PORT9_START	302
+#define MCAST_QUEUE_PORT8_START	300
+#else
 #define MCAST_QUEUE_PORT8_START	298
+#endif
 #define MCAST_QUEUE_PORT7_START	296
 #define MCAST_QUEUE_PORT6_START	292
 #define MCAST_QUEUE_PORT5_START	288
@@ -939,7 +943,7 @@ adpt_hppe_queue_flush(
 		if (!p_api || !p_api->adpt_port_queues_get)
 			return SW_FAIL;
 		p_api->adpt_port_queues_get(dev_id, port, &queue_bmp);
-		for (i = 0; i < ALL_QUEUE_ID_MAX; i++) {
+		for (i = 0; i < OQ_ENQ_OPR_TBL_NUM; i++) {
 			j = i / 32;
 			k = i % 32;
 			tmp = queue_bmp.bmp[j];
@@ -952,14 +956,14 @@ adpt_hppe_queue_flush(
 		/* single queue in this port */
 		enq.bf.enq_disable = 1;
 		deq.bf.deq_dis = 1;
-		if (queue_id >= ALL_QUEUE_ID_MAX)
+		if (queue_id >= OQ_ENQ_OPR_TBL_NUM)
 			return SW_BAD_VALUE;
 		hppe_oq_enq_opr_tbl_set(dev_id, queue_id, &enq);
 		hppe_deq_dis_tbl_set(dev_id, queue_id, &deq);
 	}
 	#endif
 
-	if (queue_id < ALL_QUEUE_ID_MAX) {
+	if (queue_id < OQ_ENQ_OPR_TBL_NUM) {
 		rv = adpt_hppe_qm_enqueue_ctrl_get(dev_id, queue_id, &enable);
 		SW_RTN_ON_ERROR(rv);
 
@@ -1018,7 +1022,7 @@ adpt_hppe_queue_flush(
 		a_uint32_t i, j, k, tmp;
 		enq.bf.enq_disable = 0;
 		deq.bf.deq_dis = 0;
-		for (i = 0; i < ALL_QUEUE_ID_MAX; i++) {
+		for (i = 0; i < OQ_ENQ_OPR_TBL_NUM; i++) {
 			j = i / 32;
 			k = i % 32;
 			tmp = queue_bmp.bmp[j];
@@ -1215,6 +1219,15 @@ adpt_hppe_mcast_queue_dropcnt_start_addr_get(a_uint32_t dev_id, a_uint32_t queue
 {
 	a_uint32_t start_addr = QUEUE_MANAGER_BASE_ADDR;
 
+#if defined(BLMPPE)
+	if (queue_id >= MCAST_QUEUE_PORT9_START) {
+		start_addr += MUL_P9_DROP_CNT_TBL_ADDRESS;
+		start_addr += (queue_id - MCAST_QUEUE_PORT9_START)*MCAST_QUEUE_OFFSET;
+
+		return start_addr;
+	}
+#endif
+
 #if defined(JHPPE)
 	if (queue_id >= MCAST_QUEUE_PORT8_START) {
 		start_addr += MUL_P8_DROP_CNT_TBL_ADDRESS;
@@ -1261,7 +1274,7 @@ adpt_hppe_queue_counter_cleanup(a_uint32_t dev_id, a_uint32_t queue_id)
 
 	ADPT_DEV_ID_CHECK(dev_id);
 
-	if (queue_id >= ALL_QUEUE_ID_MAX)
+	if (queue_id >= QUEUE_TX_COUNTER_TBL_NUM)
 		return SW_BAD_VALUE;
 
 	hppe_queue_tx_counter_tbl_set(dev_id, queue_id, &tx_cnt);
@@ -1298,7 +1311,7 @@ adpt_hppe_queue_counter_get(a_uint32_t dev_id, a_uint32_t queue_id, fal_queue_st
 	ADPT_DEV_ID_CHECK(dev_id);
 	ADPT_NULL_POINT_CHECK(info);
 
-	if (queue_id >= ALL_QUEUE_ID_MAX)
+	if (queue_id >= QUEUE_TX_COUNTER_TBL_NUM)
 		return SW_BAD_VALUE;
 
 	rv = hppe_queue_tx_counter_tbl_get(dev_id, queue_id, &tx_cnt);

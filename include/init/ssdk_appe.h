@@ -30,7 +30,11 @@ sw_error_t qca_hmsppe_omci_enq_vp_init(a_uint32_t dev_id, a_uint8_t enq_vp);
 #define APPE_QUEUE_SHAPER_TIMESLOT_DFT      353*2
 #define APPE_SHAPER_IPG_PREAMBLE_LEN_DFT    20
 #define APPE_QUEUE_SHAPER_HEAD              0
+#if defined(BLMPPE)
+#define APPE_QUEUE_SHAPER_TAIL              303
+#else
 #define APPE_QUEUE_SHAPER_TAIL              299
+#endif
 #define APPE_FLOW_SHAPER_HEAD               0
 #define APPE_FLOW_SHAPER_TAIL               63
 #define HMSPPE_PORT_SHAPER_TIMESLOT_DFT     8

@@ -112,14 +112,22 @@ union uniq_flowctrl_status_u {
 /*[table] UNIQ_Q_MAP_TBL*/
 #define UNIQ_Q_MAP_TBL
 #define UNIQ_Q_MAP_TBL_ADDRESS 0x38000
+#if defined(BLMPPE)
+#define UNIQ_Q_MAP_TBL_NUM     304
+#else
 #define UNIQ_Q_MAP_TBL_NUM     300
+#endif
 #define UNIQ_Q_MAP_TBL_INC     0x40
 #define UNIQ_Q_MAP_TBL_TYPE    REG_TYPE_RW
 #define UNIQ_Q_MAP_TBL_DEFAULT 0x0
 	/*[field] QUEUE_BITMAP*/
 	#define UNIQ_Q_MAP_TBL_QUEUE_BITMAP
 	#define UNIQ_Q_MAP_TBL_QUEUE_BITMAP_OFFSET  0
+#if defined(BLMPPE)
+	#define UNIQ_Q_MAP_TBL_QUEUE_BITMAP_LEN     304
+#else
 	#define UNIQ_Q_MAP_TBL_QUEUE_BITMAP_LEN     300
+#endif
 	#define UNIQ_Q_MAP_TBL_QUEUE_BITMAP_DEFAULT 0x0
 
 struct uniq_q_map_tbl {
@@ -132,8 +140,13 @@ struct uniq_q_map_tbl {
 	a_uint32_t  queue_bitmap_6:32;
 	a_uint32_t  queue_bitmap_7:32;
 	a_uint32_t  queue_bitmap_8:32;
+#if defined(BLMPPE)
+	a_uint32_t  queue_bitmap_9:16;
+	a_uint32_t  _reserved0:16;
+#else
 	a_uint32_t  queue_bitmap_9:12;
 	a_uint32_t  _reserved0:20;
+#endif
 };
 
 union uniq_q_map_tbl_u {
@@ -1088,7 +1101,11 @@ union sram_mulq_cnt_tbl_u {
 /*[table] QUEUE_MAP_TBL*/
 #define QUEUE_MAP_TBL
 #define QUEUE_MAP_TBL_ADDRESS 0x40000
+#if defined(BLMPPE)
+#define QUEUE_MAP_TBL_NUM     304
+#else
 #define QUEUE_MAP_TBL_NUM     300
+#endif
 #define QUEUE_MAP_TBL_INC     0x10
 #define QUEUE_MAP_TBL_TYPE    REG_TYPE_RW
 #define QUEUE_MAP_TBL_DEFAULT 0x0
@@ -1278,4 +1295,35 @@ union mul_p8_drop_cnt_tbl_u {
 	struct mul_p8_drop_cnt_tbl bf;
 };
 
+#if defined(BLMPPE)
+/*[table] MUL_P9_DROP_CNT_TBL*/
+#define MUL_P9_DROP_CNT_TBL
+#define MUL_P9_DROP_CNT_TBL_ADDRESS 0x1f9000
+#define MUL_P9_DROP_CNT_TBL_NUM     6
+#define MUL_P9_DROP_CNT_TBL_INC     0x10
+#define MUL_P9_DROP_CNT_TBL_TYPE    REG_TYPE_RW
+#define MUL_P9_DROP_CNT_TBL_DEFAULT 0x0
+	/*[field] MUL_P9_DROP_PKT*/
+	#define MUL_P9_DROP_CNT_TBL_MUL_P9_DROP_PKT
+	#define MUL_P9_DROP_CNT_TBL_MUL_P9_DROP_PKT_OFFSET  0
+	#define MUL_P9_DROP_CNT_TBL_MUL_P9_DROP_PKT_LEN     32
+	#define MUL_P9_DROP_CNT_TBL_MUL_P9_DROP_PKT_DEFAULT 0x0
+	/*[field] MUL_P9_DROP_BYTE*/
+	#define MUL_P9_DROP_CNT_TBL_MUL_P9_DROP_BYTE
+	#define MUL_P9_DROP_CNT_TBL_MUL_P9_DROP_BYTE_OFFSET  32
+	#define MUL_P9_DROP_CNT_TBL_MUL_P9_DROP_BYTE_LEN     40
+	#define MUL_P9_DROP_CNT_TBL_MUL_P9_DROP_BYTE_DEFAULT 0x0
+
+struct mul_p9_drop_cnt_tbl {
+	a_uint32_t  mul_p9_drop_pkt:32;
+	a_uint32_t  mul_p9_drop_byte_0:32;
+	a_uint32_t  mul_p9_drop_byte_1:8;
+	a_uint32_t  _reserved0:24;
+};
+
+union mul_p9_drop_cnt_tbl_u {
+	a_uint32_t val[3];
+	struct mul_p9_drop_cnt_tbl bf;
+};
+#endif
 #endif
