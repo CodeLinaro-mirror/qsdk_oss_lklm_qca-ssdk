@@ -200,7 +200,9 @@ union hmsppe_pon_mode_u {
 /*[table] DROP_STAT*/
 #define DROP_STAT
 #define DROP_STAT_ADDRESS 0x3000
-#if defined(HMSPPE)
+#if defined(BLMPPE)
+#define DROP_STAT_NUM     82
+#elif defined(HMSPPE)
 #define DROP_STAT_NUM     78
 #elif defined(JHPPE)
 #define DROP_STAT_NUM     80
@@ -215,8 +217,13 @@ union hmsppe_pon_mode_u {
 
 /*[register] PORT_FC_STATUS*/
 #define PORT_FC_STATUS
+#if defined(BLMPPE)
+#define PORT_FC_STATUS_ADDRESS 0x1b0
+#define PORT_FC_STATUS_NUM     41
+#else
 #define PORT_FC_STATUS_ADDRESS 0x1a0
 #define PORT_FC_STATUS_NUM     40
+#endif
 #define PORT_FC_STATUS_INC     0x4
 #define PORT_FC_STATUS_TYPE    REG_TYPE_RO
 #define PORT_FC_STATUS_DEFAULT 0x0

@@ -10,7 +10,11 @@
 /*[register] PORT_FC_MODE*/
 #define PORT_FC_MODE
 #define PORT_FC_MODE_ADDRESS 0x100
+#if defined(BLMPPE)
+#define PORT_FC_MODE_NUM     41
+#else
 #define PORT_FC_MODE_NUM     40
+#endif
 #define PORT_FC_MODE_INC     0x4
 #define PORT_FC_MODE_TYPE    REG_TYPE_RW
 #define PORT_FC_MODE_DEFAULT 0x0
@@ -32,8 +36,13 @@ union port_fc_mode_u {
 
 /*[register] PORT_GROUP_ID*/
 #define PORT_GROUP_ID
+#if defined(BLMPPE)
+#define PORT_GROUP_ID_ADDRESS 0x260
+#define PORT_GROUP_ID_NUM     41
+#else
 #define PORT_GROUP_ID_ADDRESS 0x240
 #define PORT_GROUP_ID_NUM     40
+#endif
 #define PORT_GROUP_ID_INC     0x4
 #define PORT_GROUP_ID_TYPE    REG_TYPE_RW
 #define PORT_GROUP_ID_DEFAULT 0x0
@@ -55,8 +64,13 @@ union port_group_id_u {
 
 /*[register] PORT_CNT*/
 #define PORT_CNT
+#if defined(BLMPPE)
+#define PORT_CNT_ADDRESS 0x310
+#define PORT_CNT_NUM     41
+#else
 #define PORT_CNT_ADDRESS 0x2e0
 #define PORT_CNT_NUM     40
+#endif
 #define PORT_CNT_INC     0x4
 #define PORT_CNT_TYPE    REG_TYPE_RO
 #define PORT_CNT_DEFAULT 0x0
@@ -78,8 +92,13 @@ union port_cnt_u {
 
 /*[register] PORT_REACTED_CNT*/
 #define PORT_REACTED_CNT
+#if defined(BLMPPE)
+#define PORT_REACTED_CNT_ADDRESS 0x3c0
+#define PORT_REACTED_CNT_NUM     41
+#else
 #define PORT_REACTED_CNT_ADDRESS 0x380
 #define PORT_REACTED_CNT_NUM     40
+#endif
 #define PORT_REACTED_CNT_INC     0x4
 #define PORT_REACTED_CNT_TYPE    REG_TYPE_RO
 #define PORT_REACTED_CNT_DEFAULT 0x0
@@ -101,7 +120,11 @@ union port_reacted_cnt_u {
 
 /*[register] SHARED_GROUP_CNT*/
 #define SHARED_GROUP_CNT
+#if defined(BLMPPE)
+#define SHARED_GROUP_CNT_ADDRESS 0x4d0
+#else
 #define SHARED_GROUP_CNT_ADDRESS 0x420
+#endif
 #define SHARED_GROUP_CNT_NUM     4
 #define SHARED_GROUP_CNT_INC     0x4
 #define SHARED_GROUP_CNT_TYPE    REG_TYPE_RO
@@ -124,7 +147,11 @@ union shared_group_cnt_u {
 
 /*[register] SHARED_GROUP_CFG*/
 #define SHARED_GROUP_CFG
+#if defined(BLMPPE)
+#define SHARED_GROUP_CFG_ADDRESS 0x4e0
+#else
 #define SHARED_GROUP_CFG_ADDRESS 0x460
+#endif
 #define SHARED_GROUP_CFG_NUM     4
 #define SHARED_GROUP_CFG_INC     0x4
 #define SHARED_GROUP_CFG_TYPE    REG_TYPE_RW
@@ -148,7 +175,11 @@ union shared_group_cfg_u {
 /*[table] PORT_FC_CFG*/
 #define PORT_FC_CFG
 #define PORT_FC_CFG_ADDRESS 0x1000
+#if defined(BLMPPE)
+#define PORT_FC_CFG_NUM     41
+#else
 #define PORT_FC_CFG_NUM     40
+#endif
 #define PORT_FC_CFG_INC     0x10
 #define PORT_FC_CFG_TYPE    REG_TYPE_RW
 #define PORT_FC_CFG_DEFAULT 0x0

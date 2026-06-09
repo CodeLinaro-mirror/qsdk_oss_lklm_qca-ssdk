@@ -76,7 +76,11 @@ sw_error_t adpt_hppe_uniphy_init(a_uint32_t dev_id);
 sw_error_t adpt_hppe_ptp_init(a_uint32_t dev_id);
 
 /*BM*/
-#if defined(HMSPPE)
+#if defined(BLMPPE)
+#define PPE_BM_PORT_NUM		41
+#define PPE_BM_PHY_PORT_MAX	38
+#define PPE_BM_PHY_PORT_OFFSET  32
+#elif defined(HMSPPE)
 #define PPE_BM_PORT_NUM		39
 #define PPE_BM_PHY_PORT_MAX	37
 #define PPE_BM_PHY_PORT_OFFSET  32
