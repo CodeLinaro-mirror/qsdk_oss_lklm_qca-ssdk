@@ -550,6 +550,7 @@ a_uint32_t adpt_ppe_acl_hw_list_num_get(a_uint32_t dev_id)
 	case APPE_TYPE:
 	case MRPPE_TYPE:
 	case JHPPE_TYPE:
+	case BLMPPE_TYPE:
 		num = 64; /* IPO HW list number */
 		break;
 	default:
@@ -575,6 +576,7 @@ a_uint32_t adpt_ppe_acl_total_entries_get(a_uint32_t dev_id)
 	case APPE_TYPE:
 	case MRPPE_TYPE:
 	case JHPPE_TYPE:
+	case BLMPPE_TYPE:
 		num = 1024; /* both IPO and Pre-IPO entries*/
 		break;
 	default:
@@ -2103,7 +2105,8 @@ _adpt_hppe_acl_rule_hw_2_sw(a_uint32_t dev_id, a_uint32_t rule_type,
 					range_en, inverse_en, rule);
 #endif
 		}
-		else if (ppe_type == JHPPE_TYPE || ppe_type == HMSPPE_TYPE)
+		else if (ppe_type == JHPPE_TYPE || ppe_type == HMSPPE_TYPE ||
+				ppe_type == BLMPPE_TYPE)
 		{
 #if defined(JHPPE)
 			_adpt_jhppe_acl_ext_vlan_rule_hw_2_sw(
@@ -2523,7 +2526,8 @@ sw_error_t _adpt_hppe_acl_alloc_entries(a_uint32_t dev_id, a_uint32_t *hw_list_i
 		return SW_NOT_SUPPORTED;
 
 #if defined(JHPPE)
-	if (adpt_ppe_type_get(dev_id) == JHPPE_TYPE || adpt_ppe_type_get(dev_id) == HMSPPE_TYPE) {
+	if (adpt_ppe_type_get(dev_id) == JHPPE_TYPE || adpt_ppe_type_get(dev_id) == HMSPPE_TYPE ||
+			adpt_ppe_type_get(dev_id) == BLMPPE_TYPE) {
 		if (outer_rule_type_count && inner_rule_type_count) {
 			SSDK_ERROR("JHPPE does not support outer and inner rule in one hw list!\n");
 			return SW_NOT_SUPPORTED;
@@ -2551,8 +2555,9 @@ sw_error_t _adpt_hppe_acl_alloc_entries(a_uint32_t dev_id, a_uint32_t *hw_list_i
 		}
 #if defined(JHPPE)
 		if (adpt_ppe_type_get(dev_id) == JHPPE_TYPE ||
-				adpt_ppe_type_get(dev_id) == HMSPPE_TYPE) {
-			if (g_acl_hw_list[dev_id][j].hw_list_id >
+				adpt_ppe_type_get(dev_id) == HMSPPE_TYPE ||
+				adpt_ppe_type_get(dev_id) == BLMPPE_TYPE) {
+			if (g_acl_hw_list[dev_id][j].hw_list_id >=
 					adpt_ppe_acl_hw_list_num_get(dev_id)) {
 				a_uint32_t outer_inner_sel, hw_outer_inner_sel;
 				outer_inner_sel = outer_rule_type_count ? ADPT_ACL_OUTER_RULE :
@@ -4232,7 +4237,8 @@ _adpt_hppe_acl_rule_sw_2_hw(a_uint32_t dev_id, fal_acl_rule_t * rule, a_uint32_t
 					range_en, inverse_en);
 #endif
 		}
-		else if (ppe_type == JHPPE_TYPE || ppe_type == HMSPPE_TYPE)
+		else if (ppe_type == JHPPE_TYPE || ppe_type == HMSPPE_TYPE ||
+				ppe_type == BLMPPE_TYPE)
 		{
 #if defined(JHPPE)
 			_adpt_jhppe_acl_ext_vlan_rule_sw_2_hw(rule,

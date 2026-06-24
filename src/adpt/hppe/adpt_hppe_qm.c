@@ -206,6 +206,18 @@ adpt_hppe_port_mcast_priority_class_get(
 	} else if (port == 7) {
 		rv = hppe_mcast_priority_map7_get(dev_id, priority,
 					(union mcast_priority_map7_u *)&mcast_priority_map0);
+#if defined(JHPPE)
+	} else if (port == 8) {
+		rv = jhppe_mcast_priority_map8_get(dev_id, priority,
+					(union mcast_priority_map8_u *)&mcast_priority_map0);
+#if defined(BLMPPE)
+	} else if (port == 9) {
+		rv = jhppe_mcast_priority_map9_get(dev_id, priority,
+					(union mcast_priority_map9_u *)&mcast_priority_map0);
+#endif
+#endif
+	} else {
+		return SW_BAD_PARAM;
 	}
 
 	if( rv != SW_OK )
@@ -500,6 +512,18 @@ adpt_hppe_port_mcast_priority_class_set(
 	} else if (port == 7) {
 		rv = hppe_mcast_priority_map7_set(dev_id, priority,
 					(union mcast_priority_map7_u *)&mcast_priority_map0);
+#if defined(JHPPE)
+	} else if (port == 8) {
+		rv = jhppe_mcast_priority_map8_set(dev_id, priority,
+					(union mcast_priority_map8_u *)&mcast_priority_map0);
+#if defined(BLMPPE)
+	} else if (port == 9) {
+		rv = jhppe_mcast_priority_map9_set(dev_id, priority,
+					(union mcast_priority_map9_u *)&mcast_priority_map0);
+#endif
+#endif
+	} else {
+		return SW_BAD_PARAM;
 	}
 
 	return rv;

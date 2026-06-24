@@ -9,7 +9,11 @@
 /*[register] EG_SRC_PORT_REMAP*/
 #define EG_SRC_PORT_REMAP
 #define EG_SRC_PORT_REMAP_ADDRESS 0x240
+#if defined(BLMPPE)
+#define EG_SRC_PORT_REMAP_NUM     10
+#else
 #define EG_SRC_PORT_REMAP_NUM     9
+#endif
 #define EG_SRC_PORT_REMAP_INC     0x4
 #define EG_SRC_PORT_REMAP_TYPE    REG_TYPE_RW
 #define EG_SRC_PORT_REMAP_DEFAULT 0x0
@@ -32,20 +36,35 @@ union eg_src_port_remap_u {
 /*[register] PORT_ISOL_ACTION*/
 #define PORT_ISOL_ACTION
 #define PORT_ISOL_ACTION_ADDRESS 0x1840
+#if defined(BLMPPE)
+#define PORT_ISOL_ACTION_NUM     10
+#else
 #define PORT_ISOL_ACTION_NUM     9
+#endif
 #define PORT_ISOL_ACTION_INC     0x4
 #define PORT_ISOL_ACTION_TYPE    REG_TYPE_RW
 #define PORT_ISOL_ACTION_DEFAULT 0x0
 	/*[field] ACTION*/
 	#define PORT_ISOL_ACTION_ACTION
 	#define PORT_ISOL_ACTION_ACTION_OFFSET  0
+#if defined(BLMPPE)
+	#define PORT_ISOL_ACTION_ACTION_LEN     20
+#else
 	#define PORT_ISOL_ACTION_ACTION_LEN     18
+#endif
 	#define PORT_ISOL_ACTION_ACTION_DEFAULT 0x0
 
+#if defined(BLMPPE)
+struct port_isol_action {
+	a_uint32_t  action:20;
+	a_uint32_t  _reserved0:12;
+};
+#else
 struct port_isol_action {
 	a_uint32_t  action:18;
 	a_uint32_t  _reserved0:14;
 };
+#endif
 
 union port_isol_action_u {
 	a_uint32_t val;

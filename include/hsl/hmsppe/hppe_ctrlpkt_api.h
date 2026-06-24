@@ -277,4 +277,16 @@ hppe_app_ctrl_valid_set(
 		a_uint32_t index,
 		a_uint32_t value);
 
+#if defined(BLMPPE)
+sw_error_t
+hppe_hw_define_get(
+		a_uint32_t dev_id,
+		union hw_define_u *value);
+
+sw_error_t
+hppe_hw_define_set(
+		a_uint32_t dev_id,
+		union hw_define_u *value);
+#endif /* BLMPPE */
+
 #endif

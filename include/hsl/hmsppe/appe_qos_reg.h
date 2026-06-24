@@ -9,7 +9,11 @@
 /*[table] QOS_MAPPING_TBL*/
 #define QOS_MAPPING_TBL
 #define QOS_MAPPING_TBL_ADDRESS 0x40000
+#if defined(BLMPPE)
+#define QOS_MAPPING_TBL_NUM     16928
+#else
 #define QOS_MAPPING_TBL_NUM     4640
+#endif
 #define QOS_MAPPING_TBL_INC     0x8
 #define QOS_MAPPING_TBL_TYPE    REG_TYPE_RW
 #define QOS_MAPPING_TBL_DEFAULT 0x0

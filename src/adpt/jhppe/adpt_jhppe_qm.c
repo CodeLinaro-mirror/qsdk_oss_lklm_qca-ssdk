@@ -12,7 +12,9 @@
 #include "fal_qm.h"
 #include "adpt.h"
 
-#ifdef HMSPPE
+#if defined(BLMPPE)
+#define ADPT_PPE_MULTIQ_MONITOR_STATUS_PORT_NUM   10
+#elif defined(HMSPPE)
 #define ADPT_PPE_MULTIQ_MONITOR_STATUS_PORT_NUM   8
 #else
 #define ADPT_PPE_MULTIQ_MONITOR_STATUS_PORT_NUM   9
@@ -445,33 +447,60 @@ adpt_jhppe_qm_counter_monitor_stats_get(a_uint32_t dev_id, fal_qm_queue_type_t t
 	sw_error_t rv = SW_OK;
 	union sram_uniq_cnt_tbl_u sram_uniq_cnt_tbl;
 	union sram_mulq_cnt_tbl_u sram_mulq_cnt_tbl;
+#if defined(BLMPPE)
+	union sram_uniq_peak_cnt_tbl_u sram_uniq_peak_cnt_tbl;
+	union sram_mulq_peak_cnt_tbl_u sram_mulq_peak_cnt_tbl;
+#endif
 
 	ADPT_DEV_ID_CHECK(dev_id);
 	ADPT_NULL_POINT_CHECK(monitor_stats);
 
 	aos_mem_zero(&sram_uniq_cnt_tbl, sizeof(union sram_uniq_cnt_tbl_u));
 	aos_mem_zero(&sram_mulq_cnt_tbl, sizeof(union sram_mulq_cnt_tbl_u));
+#if defined(BLMPPE)
+	aos_mem_zero(&sram_uniq_peak_cnt_tbl, sizeof(union sram_uniq_peak_cnt_tbl_u));
+	aos_mem_zero(&sram_mulq_peak_cnt_tbl, sizeof(union sram_mulq_peak_cnt_tbl_u));
+#endif
 
 	if (type == FAL_SRAM_UNIQ) {
 		if (cnt_id < ADPT_PPE_UNIQ_MONITOR_STATUS_CNT_NUM) {
 			rv = jhppe_sram_uniq_cnt_tbl_get(dev_id, cnt_id, &sram_uniq_cnt_tbl);
+			SW_RTN_ON_ERROR(rv);
 			monitor_stats->packets = sram_uniq_cnt_tbl.bf.uniq_pkt_cnt;
 			monitor_stats->bytes = sram_uniq_cnt_tbl.bf.uniq_byte_cnt;
+#if defined(BLMPPE)
+			rv = jhppe_sram_uniq_peak_cnt_tbl_get(dev_id, cnt_id,
+					&sram_uniq_peak_cnt_tbl);
+			SW_RTN_ON_ERROR(rv);
+			monitor_stats->peak_packets = sram_uniq_peak_cnt_tbl.bf.uniq_peak_pkt_cnt;
+			monitor_stats->peak_bytes = sram_uniq_peak_cnt_tbl.bf.uniq_peak_byte_cnt;
+#else
 			monitor_stats->peak_packets = sram_uniq_cnt_tbl.bf.uniq_peak_pkt_cnt;
 			monitor_stats->peak_bytes = sram_uniq_cnt_tbl.bf.uniq_peak_byte_cnt;
+#endif
 		} else {
 			return SW_BAD_VALUE;
 		}
 	} else if (type == FAL_SRAM_MULTIQ) {
 		rv = jhppe_sram_mulq_cnt_tbl_get(dev_id, cnt_id, &sram_mulq_cnt_tbl);
+		SW_RTN_ON_ERROR(rv);
 		monitor_stats->packets = (sram_mulq_cnt_tbl.bf.mulq_pkt_cnt_1 <<
 			SW_FIELD_OFFSET_IN_WORD(SRAM_MULQ_CNT_TBL_MULQ_PKT_CNT_OFFSET)) |
 			sram_mulq_cnt_tbl.bf.mulq_pkt_cnt_0;
 		monitor_stats->bytes = sram_mulq_cnt_tbl.bf.mulq_byte_cnt;
+#if defined(BLMPPE)
+		rv = jhppe_sram_mulq_peak_cnt_tbl_get(dev_id, cnt_id, &sram_mulq_peak_cnt_tbl);
+		SW_RTN_ON_ERROR(rv);
+		monitor_stats->peak_packets = (sram_mulq_peak_cnt_tbl.bf.mulq_peak_pkt_cnt_1 <<
+			SW_FIELD_OFFSET_IN_WORD(SRAM_MULQ_PEAK_CNT_TBL_MULQ_PEAK_PKT_CNT_OFFSET)) |
+			sram_mulq_peak_cnt_tbl.bf.mulq_peak_pkt_cnt_0;
+		monitor_stats->peak_bytes = sram_mulq_peak_cnt_tbl.bf.mulq_peak_byte_cnt;
+#else
 		monitor_stats->peak_packets = (sram_mulq_cnt_tbl.bf.mulq_peak_pkt_cnt_1 <<
 			SW_FIELD_OFFSET_IN_WORD(SRAM_MULQ_CNT_TBL_MULQ_PEAK_PKT_CNT_OFFSET)) |
 			sram_mulq_cnt_tbl.bf.mulq_peak_pkt_cnt_0;
 		monitor_stats->peak_bytes = sram_mulq_cnt_tbl.bf.mulq_peak_byte_cnt;
+#endif
 	} else {
 		return SW_BAD_VALUE;
 	}

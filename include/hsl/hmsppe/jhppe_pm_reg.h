@@ -122,44 +122,90 @@ union pm_counter_tbl_u {
 	/*[field] PORT*/
 	#define PRE_IPO_PM_COUNTER_GEN_PORT
 	#define PRE_IPO_PM_COUNTER_GEN_PORT_OFFSET  3
+#if defined(BLMPPE)
+	#define PRE_IPO_PM_COUNTER_GEN_PORT_LEN     10
+#else
 	#define PRE_IPO_PM_COUNTER_GEN_PORT_LEN     9
+#endif
 	#define PRE_IPO_PM_COUNTER_GEN_PORT_DEFAULT 0x0
 	/*[field] TAG_FMT*/
 	#define PRE_IPO_PM_COUNTER_GEN_TAG_FMT
+#if defined(BLMPPE)
+	#define PRE_IPO_PM_COUNTER_GEN_TAG_FMT_OFFSET  13
+#else
 	#define PRE_IPO_PM_COUNTER_GEN_TAG_FMT_OFFSET  12
+#endif
 	#define PRE_IPO_PM_COUNTER_GEN_TAG_FMT_LEN     3
 	#define PRE_IPO_PM_COUNTER_GEN_TAG_FMT_DEFAULT 0x0
 	/*[field] VID*/
 	#define PRE_IPO_PM_COUNTER_GEN_VID
+#if defined(BLMPPE)
+	#define PRE_IPO_PM_COUNTER_GEN_VID_OFFSET  16
+#else
 	#define PRE_IPO_PM_COUNTER_GEN_VID_OFFSET  15
+#endif
 	#define PRE_IPO_PM_COUNTER_GEN_VID_LEN     12
 	#define PRE_IPO_PM_COUNTER_GEN_VID_DEFAULT 0x0
 	/*[field] VID_INCL*/
 	#define PRE_IPO_PM_COUNTER_GEN_VID_INCL
+#if defined(BLMPPE)
+	#define PRE_IPO_PM_COUNTER_GEN_VID_INCL_OFFSET  28
+#else
 	#define PRE_IPO_PM_COUNTER_GEN_VID_INCL_OFFSET  27
+#endif
 	#define PRE_IPO_PM_COUNTER_GEN_VID_INCL_LEN     1
 	#define PRE_IPO_PM_COUNTER_GEN_VID_INCL_DEFAULT 0x0
 	/*[field] PCP*/
 	#define PRE_IPO_PM_COUNTER_GEN_PCP
+#if defined(BLMPPE)
+	#define PRE_IPO_PM_COUNTER_GEN_PCP_OFFSET  29
+#else
 	#define PRE_IPO_PM_COUNTER_GEN_PCP_OFFSET  28
+#endif
 	#define PRE_IPO_PM_COUNTER_GEN_PCP_LEN     3
 	#define PRE_IPO_PM_COUNTER_GEN_PCP_DEFAULT 0x0
 	/*[field] PCP_INCL*/
 	#define PRE_IPO_PM_COUNTER_GEN_PCP_INCL
+#if defined(BLMPPE)
+	#define PRE_IPO_PM_COUNTER_GEN_PCP_INCL_OFFSET  32
+#else
 	#define PRE_IPO_PM_COUNTER_GEN_PCP_INCL_OFFSET  31
+#endif
 	#define PRE_IPO_PM_COUNTER_GEN_PCP_INCL_LEN     1
 	#define PRE_IPO_PM_COUNTER_GEN_PCP_INCL_DEFAULT 0x0
 	/*[field] IPMC*/
 	#define PRE_IPO_PM_COUNTER_GEN_IPMC
+#if defined(BLMPPE)
+	#define PRE_IPO_PM_COUNTER_GEN_IPMC_OFFSET  33
+#else
 	#define PRE_IPO_PM_COUNTER_GEN_IPMC_OFFSET  32
+#endif
 	#define PRE_IPO_PM_COUNTER_GEN_IPMC_LEN     3
 	#define PRE_IPO_PM_COUNTER_GEN_IPMC_DEFAULT 0x0
 	/*[field] COUNTER_ID*/
 	#define PRE_IPO_PM_COUNTER_GEN_COUNTER_ID
+#if defined(BLMPPE)
+	#define PRE_IPO_PM_COUNTER_GEN_COUNTER_ID_OFFSET  36
+#else
 	#define PRE_IPO_PM_COUNTER_GEN_COUNTER_ID_OFFSET  35
+#endif
 	#define PRE_IPO_PM_COUNTER_GEN_COUNTER_ID_LEN     5
 	#define PRE_IPO_PM_COUNTER_GEN_COUNTER_ID_DEFAULT 0x0
 
+#if defined(BLMPPE)
+struct pre_ipo_pm_counter_gen {
+	a_uint32_t  port_type:3;
+	a_uint32_t  port:10;
+	a_uint32_t  tag_fmt:3;
+	a_uint32_t  vid:12;
+	a_uint32_t  vid_incl:1;
+	a_uint32_t  pcp:3;
+	a_uint32_t  pcp_incl:1;
+	a_uint32_t  ipmc:3;
+	a_uint32_t  counter_id:5;
+	a_uint32_t  _reserved0:23;
+};
+#else
 struct pre_ipo_pm_counter_gen {
 	a_uint32_t  port_type:3;
 	a_uint32_t  port:9;
@@ -172,6 +218,7 @@ struct pre_ipo_pm_counter_gen {
 	a_uint32_t  counter_id:5;
 	a_uint32_t  _reserved0:24;
 };
+#endif
 
 union pre_ipo_pm_counter_gen_u {
 	a_uint32_t val[2];
@@ -193,39 +240,81 @@ union pre_ipo_pm_counter_gen_u {
 	/*[field] PORT*/
 	#define EG_PM_COUNTER_GEN_PORT
 	#define EG_PM_COUNTER_GEN_PORT_OFFSET  2
+#if defined(BLMPPE)
+	#define EG_PM_COUNTER_GEN_PORT_LEN     10
+#else
 	#define EG_PM_COUNTER_GEN_PORT_LEN     9
+#endif
 	#define EG_PM_COUNTER_GEN_PORT_DEFAULT 0x0
 	/*[field] TAG_FMT*/
 	#define EG_PM_COUNTER_GEN_TAG_FMT
+#if defined(BLMPPE)
+	#define EG_PM_COUNTER_GEN_TAG_FMT_OFFSET  12
+#else
 	#define EG_PM_COUNTER_GEN_TAG_FMT_OFFSET  11
+#endif
 	#define EG_PM_COUNTER_GEN_TAG_FMT_LEN     3
 	#define EG_PM_COUNTER_GEN_TAG_FMT_DEFAULT 0x0
 	/*[field] VID*/
 	#define EG_PM_COUNTER_GEN_VID
+#if defined(BLMPPE)
+	#define EG_PM_COUNTER_GEN_VID_OFFSET  15
+#else
 	#define EG_PM_COUNTER_GEN_VID_OFFSET  14
+#endif
 	#define EG_PM_COUNTER_GEN_VID_LEN     12
 	#define EG_PM_COUNTER_GEN_VID_DEFAULT 0x0
 	/*[field] VID_INCL*/
 	#define EG_PM_COUNTER_GEN_VID_INCL
+#if defined(BLMPPE)
+	#define EG_PM_COUNTER_GEN_VID_INCL_OFFSET  27
+#else
 	#define EG_PM_COUNTER_GEN_VID_INCL_OFFSET  26
+#endif
 	#define EG_PM_COUNTER_GEN_VID_INCL_LEN     1
 	#define EG_PM_COUNTER_GEN_VID_INCL_DEFAULT 0x0
 	/*[field] PCP*/
 	#define EG_PM_COUNTER_GEN_PCP
+#if defined(BLMPPE)
+	#define EG_PM_COUNTER_GEN_PCP_OFFSET  28
+#else
 	#define EG_PM_COUNTER_GEN_PCP_OFFSET  27
+#endif
 	#define EG_PM_COUNTER_GEN_PCP_LEN     3
 	#define EG_PM_COUNTER_GEN_PCP_DEFAULT 0x0
 	/*[field] PCP_INCL*/
 	#define EG_PM_COUNTER_GEN_PCP_INCL
+#if defined(BLMPPE)
+	#define EG_PM_COUNTER_GEN_PCP_INCL_OFFSET  31
+#else
 	#define EG_PM_COUNTER_GEN_PCP_INCL_OFFSET  30
+#endif
 	#define EG_PM_COUNTER_GEN_PCP_INCL_LEN     1
 	#define EG_PM_COUNTER_GEN_PCP_INCL_DEFAULT 0x0
 	/*[field] IPMC*/
 	#define EG_PM_COUNTER_GEN_IPMC
+#if defined(BLMPPE)
+	#define EG_PM_COUNTER_GEN_IPMC_OFFSET  32
+#else
 	#define EG_PM_COUNTER_GEN_IPMC_OFFSET  31
+#endif
 	#define EG_PM_COUNTER_GEN_IPMC_LEN     3
 	#define EG_PM_COUNTER_GEN_IPMC_DEFAULT 0x0
 
+#if defined(BLMPPE)
+struct eg_pm_counter_gen {
+	a_uint32_t  port_type:2;
+	a_uint32_t  port:10;
+	a_uint32_t  tag_fmt:3;
+	a_uint32_t  vid:12;
+	a_uint32_t  vid_incl:1;
+	a_uint32_t  pcp:3;
+	a_uint32_t  pcp_incl:1;
+	/* port:10 fills word 1 exactly; ipmc is entirely in word 2 */
+	a_uint32_t  ipmc:3;
+	a_uint32_t  _reserved0:29;
+};
+#else
 struct eg_pm_counter_gen {
 	a_uint32_t  port_type:2;
 	a_uint32_t  port:9;
@@ -238,6 +327,7 @@ struct eg_pm_counter_gen {
 	a_uint32_t  ipmc_1:2;
 	a_uint32_t  _reserved0:30;
 };
+#endif
 
 union eg_pm_counter_gen_u {
 	a_uint32_t val[2];

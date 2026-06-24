@@ -100,13 +100,24 @@ union trunk_hash_field_reg_u {
 	/*[field] MEM_BITMAP*/
 	#define TRUNK_FILTER_MEM_BITMAP
 	#define TRUNK_FILTER_MEM_BITMAP_OFFSET  0
+#if defined(BLMPPE)
+	#define TRUNK_FILTER_MEM_BITMAP_LEN     10
+#else
 	#define TRUNK_FILTER_MEM_BITMAP_LEN     9
+#endif
 	#define TRUNK_FILTER_MEM_BITMAP_DEFAULT 0x0
 
+#if defined(BLMPPE)
+struct trunk_filter {
+	a_uint32_t  mem_bitmap:10;
+	a_uint32_t  _reserved0:22;
+};
+#else
 struct trunk_filter {
 	a_uint32_t  mem_bitmap:9;
 	a_uint32_t  _reserved0:23;
 };
+#endif
 
 union trunk_filter_u {
 	a_uint32_t val;
@@ -180,7 +191,11 @@ union trunk_member_u {
 /*[register] PORT_TRUNK_ID*/
 #define PORT_TRUNK_ID
 #define PORT_TRUNK_ID_ADDRESS 0x600
+#if defined(BLMPPE)
+#define PORT_TRUNK_ID_NUM     10
+#else
 #define PORT_TRUNK_ID_NUM     9
+#endif
 #define PORT_TRUNK_ID_INC     0x4
 #define PORT_TRUNK_ID_TYPE    REG_TYPE_RW
 #define PORT_TRUNK_ID_DEFAULT 0x0

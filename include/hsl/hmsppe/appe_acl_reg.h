@@ -152,7 +152,11 @@ union ipr_udf_profile_offset_u {
 /*[table] PRE_IPO_CNT_TBL*/
 #define PRE_IPO_CNT_TBL
 #define PRE_IPO_CNT_TBL_ADDRESS 0x76000
+#if defined(BLMPPE)
+#define PRE_IPO_CNT_TBL_NUM     512
+#else
 #define PRE_IPO_CNT_TBL_NUM     128
+#endif
 #define PRE_IPO_CNT_TBL_INC     0x10
 #define PRE_IPO_CNT_TBL_TYPE    REG_TYPE_RW
 #define PRE_IPO_CNT_TBL_DEFAULT 0x0
@@ -182,7 +186,11 @@ union pre_ipo_cnt_tbl_u {
 /*[register] PRE_IPO_RULE_EXT_1*/
 #define PRE_IPO_RULE_EXT_1
 #define PRE_IPO_RULE_EXT_1_ADDRESS 0x4000
+#if defined(BLMPPE)
+#define PRE_IPO_RULE_EXT_1_NUM     64
+#else
 #define PRE_IPO_RULE_EXT_1_NUM     16
+#endif
 #define PRE_IPO_RULE_EXT_1_INC     0x4
 #define PRE_IPO_RULE_EXT_1_TYPE    REG_TYPE_RW
 #define PRE_IPO_RULE_EXT_1_DEFAULT 0x0
@@ -223,7 +231,11 @@ union pre_ipo_rule_ext_1_u {
 /*[register] PRE_IPO_RULE_EXT_2*/
 #define PRE_IPO_RULE_EXT_2
 #define PRE_IPO_RULE_EXT_2_ADDRESS 0x4100
+#if defined(BLMPPE)
+#define PRE_IPO_RULE_EXT_2_NUM     64
+#else
 #define PRE_IPO_RULE_EXT_2_NUM     16
+#endif
 #define PRE_IPO_RULE_EXT_2_INC     0x4
 #define PRE_IPO_RULE_EXT_2_TYPE    REG_TYPE_RW
 #define PRE_IPO_RULE_EXT_2_DEFAULT 0x0
@@ -252,7 +264,11 @@ union pre_ipo_rule_ext_2_u {
 /*[register] PRE_IPO_RULE_EXT_4*/
 #define PRE_IPO_RULE_EXT_4
 #define PRE_IPO_RULE_EXT_4_ADDRESS 0x4200
+#if defined(BLMPPE)
+#define PRE_IPO_RULE_EXT_4_NUM     64
+#else
 #define PRE_IPO_RULE_EXT_4_NUM     16
+#endif
 #define PRE_IPO_RULE_EXT_4_INC     0x4
 #define PRE_IPO_RULE_EXT_4_TYPE    REG_TYPE_RW
 #define PRE_IPO_RULE_EXT_4_DEFAULT 0x0
@@ -275,7 +291,11 @@ union pre_ipo_rule_ext_4_u {
 /*[table] PRE_IPO_ACTION*/
 #define PRE_IPO_ACTION
 #define PRE_IPO_ACTION_ADDRESS 0x8000
+#if defined(BLMPPE)
+#define PRE_IPO_ACTION_NUM     512
+#else
 #define PRE_IPO_ACTION_NUM     128
+#endif
 #define PRE_IPO_ACTION_INC     0x40
 #define PRE_IPO_ACTION_TYPE    REG_TYPE_RW
 #define PRE_IPO_ACTION_DEFAULT 0x0
@@ -644,7 +664,11 @@ union pre_ipo_action_u {
 /*[table] EG_IPO_EXT_TBL*/
 #define EG_IPO_EXT_TBL
 #define EG_IPO_EXT_TBL_ADDRESS 0x1c000
+#if defined(BLMPPE)
+#define EG_IPO_EXT_TBL_NUM     1024
+#else
 #define EG_IPO_EXT_TBL_NUM     256
+#endif
 #define EG_IPO_EXT_TBL_INC     0x10
 #define EG_IPO_EXT_TBL_TYPE    REG_TYPE_RW
 #define EG_IPO_EXT_TBL_DEFAULT 0x0

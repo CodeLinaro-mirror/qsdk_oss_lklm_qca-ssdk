@@ -10,7 +10,11 @@
 /*[register] IPR_PKT_NUM_TBL_REG*/
 #define IPR_PKT_NUM_TBL_REG
 #define IPR_PKT_NUM_TBL_REG_ADDRESS 0x80
+#if defined(BLMPPE)
+#define IPR_PKT_NUM_TBL_REG_NUM     10
+#else
 #define IPR_PKT_NUM_TBL_REG_NUM     9
+#endif
 #define IPR_PKT_NUM_TBL_REG_INC     0x4
 #define IPR_PKT_NUM_TBL_REG_TYPE    REG_TYPE_RO
 #define IPR_PKT_NUM_TBL_REG_DEFAULT 0x0
@@ -32,7 +36,11 @@ union ipr_pkt_num_tbl_reg_u {
 /*[register] IPR_BYTE_LOW_REG_REG*/
 #define IPR_BYTE_LOW_REG_REG
 #define IPR_BYTE_LOW_REG_REG_ADDRESS 0xc0
+#if defined(BLMPPE)
+#define IPR_BYTE_LOW_REG_REG_NUM     10
+#else
 #define IPR_BYTE_LOW_REG_REG_NUM     9
+#endif
 #define IPR_BYTE_LOW_REG_REG_INC     0x4
 #define IPR_BYTE_LOW_REG_REG_TYPE    REG_TYPE_RO
 #define IPR_BYTE_LOW_REG_REG_DEFAULT 0x0
@@ -54,7 +62,11 @@ union ipr_byte_low_reg_reg_u {
 /*[register] IPR_BYTE_HIGH_REG*/
 #define IPR_BYTE_HIGH_REG
 #define IPR_BYTE_HIGH_REG_ADDRESS 0x100
+#if defined(BLMPPE)
+#define IPR_BYTE_HIGH_REG_NUM     10
+#else
 #define IPR_BYTE_HIGH_REG_NUM     9
+#endif
 #define IPR_BYTE_HIGH_REG_INC     0x4
 #define IPR_BYTE_HIGH_REG_TYPE    REG_TYPE_RW
 #define IPR_BYTE_HIGH_REG_DEFAULT 0x0
@@ -83,7 +95,11 @@ union ipr_byte_high_reg_u {
 /*[register] PORT_IN_FORWARD*/
 #define PORT_IN_FORWARD
 #define PORT_IN_FORWARD_ADDRESS 0x700
+#if defined(BLMPPE)
+#define PORT_IN_FORWARD_NUM     10
+#else
 #define PORT_IN_FORWARD_NUM     9
+#endif
 #define PORT_IN_FORWARD_INC     0x4
 #define PORT_IN_FORWARD_TYPE    REG_TYPE_RW
 #define PORT_IN_FORWARD_DEFAULT 0x0
@@ -106,7 +122,11 @@ union port_in_forward_u {
 /*[register] MC_MTU_CTRL_TBL*/
 #define MC_MTU_CTRL_TBL
 #define MC_MTU_CTRL_TBL_ADDRESS 0xa00
+#if defined(BLMPPE)
+#define MC_MTU_CTRL_TBL_NUM     10
+#else
 #define MC_MTU_CTRL_TBL_NUM     9
+#endif
 #define MC_MTU_CTRL_TBL_INC     0x4
 #define MC_MTU_CTRL_TBL_TYPE    REG_TYPE_RW
 #define MC_MTU_CTRL_TBL_DEFAULT 0x5ea
@@ -141,7 +161,11 @@ union mc_mtu_ctrl_tbl_u {
 /*[register] LINK_OAM_CTRL*/
 #define LINK_OAM_CTRL
 #define LINK_OAM_CTRL_ADDRESS 0x1800
+#if defined(BLMPPE)
+#define LINK_OAM_CTRL_NUM     10
+#else
 #define LINK_OAM_CTRL_NUM     9
+#endif
 #define LINK_OAM_CTRL_INC     0x4
 #define LINK_OAM_CTRL_TYPE    REG_TYPE_RW
 #define LINK_OAM_CTRL_DEFAULT 0x0
@@ -320,7 +344,11 @@ union mru_mtu_ctrl_tbl_u {
 /*[table] PORT_TX_COUNTER_TBL_REG*/
 #define PORT_TX_COUNTER_TBL_REG
 #define PORT_TX_COUNTER_TBL_REG_ADDRESS 0x14000
+#if defined(BLMPPE)
+#define PORT_TX_COUNTER_TBL_REG_NUM     10
+#else
 #define PORT_TX_COUNTER_TBL_REG_NUM     9
+#endif
 #define PORT_TX_COUNTER_TBL_REG_INC     0x10
 #define PORT_TX_COUNTER_TBL_REG_TYPE    REG_TYPE_RW
 #define PORT_TX_COUNTER_TBL_REG_DEFAULT 0x0

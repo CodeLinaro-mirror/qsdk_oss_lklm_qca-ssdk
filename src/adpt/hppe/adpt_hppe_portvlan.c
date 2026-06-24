@@ -162,7 +162,11 @@ _get_port_vlan_trans_adv_rule_by_index(a_uint32_t dev_id,
 		rule->s_vid = (eg_vlan_xlt_rule.bf.skey_vid_0 |
 			(eg_vlan_xlt_rule.bf.skey_vid_1 << SW_FIELD_OFFSET_IN_WORD(EG_VLAN_XLT_RULE_SKEY_VID_OFFSET)));
 		rule->port_bitmap = FAL_PORT_ID(adpt_port_type_convert(A_FALSE,
+#if defined(BLMPPE)
+					(eg_vlan_xlt_rule.bf.port_type_1 << 1) | eg_vlan_xlt_rule.bf.port_type_0),
+#else
 					eg_vlan_xlt_rule.bf.port_type),
+#endif
 				eg_vlan_xlt_rule.bf.port_bitmap);
 		rule->s_pcp_enable = eg_vlan_xlt_rule.bf.skey_pcp_incl;
 		rule->s_pcp = eg_vlan_xlt_rule.bf.skey_pcp;
@@ -478,8 +482,16 @@ _insert_vlan_trans_adv_rule_action(a_uint32_t dev_id, a_uint32_t index,
 		eg_vlan_xlt_rule.bf.skey_vid_1 = (rule->s_vid >>
 			(SW_FIELD_OFFSET_IN_WORD(EG_VLAN_XLT_RULE_SKEY_VID_OFFSET)));
 		eg_vlan_xlt_rule.bf.port_bitmap = FAL_PORT_ID_VALUE(rule->port_bitmap);
+#if defined(BLMPPE)
+		{
+			a_uint32_t pt = adpt_port_type_convert(A_TRUE, FAL_PORT_ID_TYPE(rule->port_bitmap));
+			eg_vlan_xlt_rule.bf.port_type_0 = pt & 0x1;
+			eg_vlan_xlt_rule.bf.port_type_1 = pt >> 1;
+		}
+#else
 		eg_vlan_xlt_rule.bf.port_type = adpt_port_type_convert(A_TRUE,
 				FAL_PORT_ID_TYPE(rule->port_bitmap));
+#endif
 		eg_vlan_xlt_rule.bf.skey_pcp_incl = rule->s_pcp_enable;
 		eg_vlan_xlt_rule.bf.skey_pcp = rule->s_pcp;
 		eg_vlan_xlt_rule.bf.skey_dei_incl = rule->s_dei_enable;

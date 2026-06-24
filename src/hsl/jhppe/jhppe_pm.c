@@ -774,8 +774,12 @@ jhppe_eg_pm_counter_gen_ipmc_get(
 	sw_error_t ret = SW_OK;
 
 	ret = jhppe_eg_pm_counter_gen_get(dev_id, index, &reg_val);
+#if defined(BLMPPE)
+	*value = reg_val.bf.ipmc;
+#else
 	*value = reg_val.bf.ipmc_1 << 1 | \
 		reg_val.bf.ipmc_0;
+#endif
 	return ret;
 }
 
@@ -791,8 +795,12 @@ jhppe_eg_pm_counter_gen_ipmc_set(
 	ret = jhppe_eg_pm_counter_gen_get(dev_id, index, &reg_val);
 	if (SW_OK != ret)
 		return ret;
+#if defined(BLMPPE)
+	reg_val.bf.ipmc = value;
+#else
 	reg_val.bf.ipmc_1 = value >> 1;
 	reg_val.bf.ipmc_0 = value & (((a_uint64_t)1<<1)-1);
+#endif
 	ret = jhppe_eg_pm_counter_gen_set(dev_id, index, &reg_val);
 	return ret;
 }

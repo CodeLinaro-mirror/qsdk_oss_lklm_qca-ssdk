@@ -42,9 +42,13 @@ adpt_jhppe_pon_pm_counter_entry_set(a_uint32_t dev_id, a_uint32_t entry_index,
 		eg_counter_gen.bf.vid = entry->vlan_id;
 		eg_counter_gen.bf.pcp_incl = entry->vlan_pcp_valid;
 		eg_counter_gen.bf.pcp = entry->vlan_pcp;
+#if defined(BLMPPE)
+		eg_counter_gen.bf.ipmc = entry->ipmc_type;
+#else
 		eg_counter_gen.bf.ipmc_0 = entry->ipmc_type;
 		eg_counter_gen.bf.ipmc_1 = entry->ipmc_type >>
 			SW_FIELD_OFFSET_IN_WORD(EG_PM_COUNTER_GEN_IPMC_OFFSET);
+#endif
 		/* convert port type and port id */
 		eg_counter_gen.bf.port_type = adpt_port_type_convert(A_TRUE,
 				FAL_PORT_ID_TYPE(entry->port_id));
@@ -90,9 +94,13 @@ adpt_jhppe_pon_pm_counter_entry_get(a_uint32_t dev_id, a_uint32_t entry_index,
 		entry->vlan_id = eg_counter_gen.bf.vid;
 		entry->vlan_pcp_valid = eg_counter_gen.bf.pcp_incl;
 		entry->vlan_pcp = eg_counter_gen.bf.pcp;
+#if defined(BLMPPE)
+		entry->ipmc_type = eg_counter_gen.bf.ipmc;
+#else
 		entry->ipmc_type = (eg_counter_gen.bf.ipmc_1 <<
 				SW_FIELD_OFFSET_IN_WORD(EG_PM_COUNTER_GEN_IPMC_OFFSET)) |
 				eg_counter_gen.bf.ipmc_0;
+#endif
 		/* convert port type and port id */
 		entry->port_id = FAL_PORT_ID(adpt_port_type_convert(A_FALSE,
 					eg_counter_gen.bf.port_type), eg_counter_gen.bf.port);

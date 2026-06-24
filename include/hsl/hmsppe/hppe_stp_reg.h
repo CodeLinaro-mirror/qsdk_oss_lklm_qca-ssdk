@@ -10,7 +10,11 @@
 /*[register] CST_STATE*/
 #define CST_STATE
 #define CST_STATE_ADDRESS 0x100
+#if defined(BLMPPE)
+#define CST_STATE_NUM     10
+#else
 #define CST_STATE_NUM     9
+#endif
 #define CST_STATE_INC     0x4
 #define CST_STATE_TYPE    REG_TYPE_RW
 #define CST_STATE_DEFAULT 0x3

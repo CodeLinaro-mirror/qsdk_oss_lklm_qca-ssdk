@@ -10,7 +10,11 @@
 /*[register] MAC_MIB_CTRL*/
 #define MAC_MIB_CTRL
 #define MAC_MIB_CTRL_ADDRESS 0x34
+#if defined(BLMPPE)
+#define MAC_MIB_CTRL_NUM     7
+#else
 #define MAC_MIB_CTRL_NUM     6
+#endif
 #define MAC_MIB_CTRL_INC     0x200
 #define MAC_MIB_CTRL_TYPE    REG_TYPE_RW
 #define MAC_MIB_CTRL_DEFAULT 0x0
@@ -45,7 +49,11 @@ union mac_mib_ctrl_u {
 /*[register] RXBROAD*/
 #define RXBROAD
 #define RXBROAD_ADDRESS 0x40
+#if defined(BLMPPE)
+#define RXBROAD_NUM     7
+#else
 #define RXBROAD_NUM     6
+#endif
 #define RXBROAD_INC     0x200
 #define RXBROAD_TYPE    REG_TYPE_RO
 #define RXBROAD_DEFAULT 0x0
@@ -67,7 +75,11 @@ union rxbroad_u {
 /*[register] RXPAUSE*/
 #define RXPAUSE
 #define RXPAUSE_ADDRESS 0x44
+#if defined(BLMPPE)
+#define RXPAUSE_NUM     7
+#else
 #define RXPAUSE_NUM     6
+#endif
 #define RXPAUSE_INC     0x200
 #define RXPAUSE_TYPE    REG_TYPE_RO
 #define RXPAUSE_DEFAULT 0x0
@@ -89,7 +101,11 @@ union rxpause_u {
 /*[register] RXMULTI*/
 #define RXMULTI
 #define RXMULTI_ADDRESS 0x48
+#if defined(BLMPPE)
+#define RXMULTI_NUM     7
+#else
 #define RXMULTI_NUM     6
+#endif
 #define RXMULTI_INC     0x200
 #define RXMULTI_TYPE    REG_TYPE_RO
 #define RXMULTI_DEFAULT 0x0
@@ -111,7 +127,11 @@ union rxmulti_u {
 /*[register] RXFCSERR*/
 #define RXFCSERR
 #define RXFCSERR_ADDRESS 0x4c
+#if defined(BLMPPE)
+#define RXFCSERR_NUM     7
+#else
 #define RXFCSERR_NUM     6
+#endif
 #define RXFCSERR_INC     0x200
 #define RXFCSERR_TYPE    REG_TYPE_RO
 #define RXFCSERR_DEFAULT 0x0
@@ -133,7 +153,11 @@ union rxfcserr_u {
 /*[register] RXALIGNERR*/
 #define RXALIGNERR
 #define RXALIGNERR_ADDRESS 0x50
+#if defined(BLMPPE)
+#define RXALIGNERR_NUM     7
+#else
 #define RXALIGNERR_NUM     6
+#endif
 #define RXALIGNERR_INC     0x200
 #define RXALIGNERR_TYPE    REG_TYPE_RO
 #define RXALIGNERR_DEFAULT 0x0
@@ -155,7 +179,11 @@ union rxalignerr_u {
 /*[register] RXRUNT*/
 #define RXRUNT
 #define RXRUNT_ADDRESS 0x54
+#if defined(BLMPPE)
+#define RXRUNT_NUM     7
+#else
 #define RXRUNT_NUM     6
+#endif
 #define RXRUNT_INC     0x200
 #define RXRUNT_TYPE    REG_TYPE_RO
 #define RXRUNT_DEFAULT 0x0
@@ -177,7 +205,11 @@ union rxrunt_u {
 /*[register] RXFRAG*/
 #define RXFRAG
 #define RXFRAG_ADDRESS 0x58
+#if defined(BLMPPE)
+#define RXFRAG_NUM     7
+#else
 #define RXFRAG_NUM     6
+#endif
 #define RXFRAG_INC     0x200
 #define RXFRAG_TYPE    REG_TYPE_RO
 #define RXFRAG_DEFAULT 0x0
@@ -199,7 +231,11 @@ union rxfrag_u {
 /*[register] RXJUMBOFCSERR*/
 #define RXJUMBOFCSERR
 #define RXJUMBOFCSERR_ADDRESS 0x5c
+#if defined(BLMPPE)
+#define RXJUMBOFCSERR_NUM     7
+#else
 #define RXJUMBOFCSERR_NUM     6
+#endif
 #define RXJUMBOFCSERR_INC     0x200
 #define RXJUMBOFCSERR_TYPE    REG_TYPE_RO
 #define RXJUMBOFCSERR_DEFAULT 0x0
@@ -221,7 +257,11 @@ union rxjumbofcserr_u {
 /*[register] RXJUMBOALIGNERR*/
 #define RXJUMBOALIGNERR
 #define RXJUMBOALIGNERR_ADDRESS 0x60
+#if defined(BLMPPE)
+#define RXJUMBOALIGNERR_NUM     7
+#else
 #define RXJUMBOALIGNERR_NUM     6
+#endif
 #define RXJUMBOALIGNERR_INC     0x200
 #define RXJUMBOALIGNERR_TYPE    REG_TYPE_RO
 #define RXJUMBOALIGNERR_DEFAULT 0x0
@@ -243,7 +283,11 @@ union rxjumboalignerr_u {
 /*[register] RXPKT64*/
 #define RXPKT64
 #define RXPKT64_ADDRESS 0x64
+#if defined(BLMPPE)
+#define RXPKT64_NUM     7
+#else
 #define RXPKT64_NUM     6
+#endif
 #define RXPKT64_INC     0x200
 #define RXPKT64_TYPE    REG_TYPE_RO
 #define RXPKT64_DEFAULT 0x0
@@ -265,7 +309,11 @@ union rxpkt64_u {
 /*[register] RXPKT65TO127*/
 #define RXPKT65TO127
 #define RXPKT65TO127_ADDRESS 0x68
+#if defined(BLMPPE)
+#define RXPKT65TO127_NUM     7
+#else
 #define RXPKT65TO127_NUM     6
+#endif
 #define RXPKT65TO127_INC     0x200
 #define RXPKT65TO127_TYPE    REG_TYPE_RO
 #define RXPKT65TO127_DEFAULT 0x0
@@ -287,7 +335,11 @@ union rxpkt65to127_u {
 /*[register] RXPKT128TO255*/
 #define RXPKT128TO255
 #define RXPKT128TO255_ADDRESS 0x6c
+#if defined(BLMPPE)
+#define RXPKT128TO255_NUM     7
+#else
 #define RXPKT128TO255_NUM     6
+#endif
 #define RXPKT128TO255_INC     0x200
 #define RXPKT128TO255_TYPE    REG_TYPE_RO
 #define RXPKT128TO255_DEFAULT 0x0
@@ -309,7 +361,11 @@ union rxpkt128to255_u {
 /*[register] RXPKT256TO511*/
 #define RXPKT256TO511
 #define RXPKT256TO511_ADDRESS 0x70
+#if defined(BLMPPE)
+#define RXPKT256TO511_NUM     7
+#else
 #define RXPKT256TO511_NUM     6
+#endif
 #define RXPKT256TO511_INC     0x200
 #define RXPKT256TO511_TYPE    REG_TYPE_RO
 #define RXPKT256TO511_DEFAULT 0x0
@@ -331,7 +387,11 @@ union rxpkt256to511_u {
 /*[register] RXPKT512TO1023*/
 #define RXPKT512TO1023
 #define RXPKT512TO1023_ADDRESS 0x74
+#if defined(BLMPPE)
+#define RXPKT512TO1023_NUM     7
+#else
 #define RXPKT512TO1023_NUM     6
+#endif
 #define RXPKT512TO1023_INC     0x200
 #define RXPKT512TO1023_TYPE    REG_TYPE_RO
 #define RXPKT512TO1023_DEFAULT 0x0
@@ -353,7 +413,11 @@ union rxpkt512to1023_u {
 /*[register] RXPKT1024TO1518*/
 #define RXPKT1024TO1518
 #define RXPKT1024TO1518_ADDRESS 0x78
+#if defined(BLMPPE)
+#define RXPKT1024TO1518_NUM     7
+#else
 #define RXPKT1024TO1518_NUM     6
+#endif
 #define RXPKT1024TO1518_INC     0x200
 #define RXPKT1024TO1518_TYPE    REG_TYPE_RO
 #define RXPKT1024TO1518_DEFAULT 0x0
@@ -375,7 +439,11 @@ union rxpkt1024to1518_u {
 /*[register] RXPKT1519TOX*/
 #define RXPKT1519TOX
 #define RXPKT1519TOX_ADDRESS 0x7c
+#if defined(BLMPPE)
+#define RXPKT1519TOX_NUM     7
+#else
 #define RXPKT1519TOX_NUM     6
+#endif
 #define RXPKT1519TOX_INC     0x200
 #define RXPKT1519TOX_TYPE    REG_TYPE_RO
 #define RXPKT1519TOX_DEFAULT 0x0
@@ -397,7 +465,11 @@ union rxpkt1519tox_u {
 /*[register] RXTOOLONG*/
 #define RXTOOLONG
 #define RXTOOLONG_ADDRESS 0x80
+#if defined(BLMPPE)
+#define RXTOOLONG_NUM     7
+#else
 #define RXTOOLONG_NUM     6
+#endif
 #define RXTOOLONG_INC     0x200
 #define RXTOOLONG_TYPE    REG_TYPE_RO
 #define RXTOOLONG_DEFAULT 0x0
@@ -419,7 +491,11 @@ union rxtoolong_u {
 /*[register] RXGOODBYTE_L*/
 #define RXGOODBYTE_L
 #define RXGOODBYTE_L_ADDRESS 0x84
+#if defined(BLMPPE)
+#define RXGOODBYTE_L_NUM     7
+#else
 #define RXGOODBYTE_L_NUM     6
+#endif
 #define RXGOODBYTE_L_INC     0x200
 #define RXGOODBYTE_L_TYPE    REG_TYPE_RO
 #define RXGOODBYTE_L_DEFAULT 0x0
@@ -441,7 +517,11 @@ union rxgoodbyte_l_u {
 /*[register] RXGOODBYTE_H*/
 #define RXGOODBYTE_H
 #define RXGOODBYTE_H_ADDRESS 0x88
+#if defined(BLMPPE)
+#define RXGOODBYTE_H_NUM     7
+#else
 #define RXGOODBYTE_H_NUM     6
+#endif
 #define RXGOODBYTE_H_INC     0x200
 #define RXGOODBYTE_H_TYPE    REG_TYPE_RO
 #define RXGOODBYTE_H_DEFAULT 0x0
@@ -463,7 +543,11 @@ union rxgoodbyte_h_u {
 /*[register] RXBADBYTE_L*/
 #define RXBADBYTE_L
 #define RXBADBYTE_L_ADDRESS 0x8c
+#if defined(BLMPPE)
+#define RXBADBYTE_L_NUM     7
+#else
 #define RXBADBYTE_L_NUM     6
+#endif
 #define RXBADBYTE_L_INC     0x200
 #define RXBADBYTE_L_TYPE    REG_TYPE_RO
 #define RXBADBYTE_L_DEFAULT 0x0
@@ -485,7 +569,11 @@ union rxbadbyte_l_u {
 /*[register] RXBADBYTE_H*/
 #define RXBADBYTE_H
 #define RXBADBYTE_H_ADDRESS 0x90
+#if defined(BLMPPE)
+#define RXBADBYTE_H_NUM     7
+#else
 #define RXBADBYTE_H_NUM     6
+#endif
 #define RXBADBYTE_H_INC     0x200
 #define RXBADBYTE_H_TYPE    REG_TYPE_RO
 #define RXBADBYTE_H_DEFAULT 0x0
@@ -507,7 +595,11 @@ union rxbadbyte_h_u {
 /*[register] RXUNI*/
 #define RXUNI
 #define RXUNI_ADDRESS 0x94
+#if defined(BLMPPE)
+#define RXUNI_NUM     7
+#else
 #define RXUNI_NUM     6
+#endif
 #define RXUNI_INC     0x200
 #define RXUNI_TYPE    REG_TYPE_RO
 #define RXUNI_DEFAULT 0x0
@@ -529,7 +621,11 @@ union rxuni_u {
 /*[register] TXBROAD*/
 #define TXBROAD
 #define TXBROAD_ADDRESS 0xa0
+#if defined(BLMPPE)
+#define TXBROAD_NUM     7
+#else
 #define TXBROAD_NUM     6
+#endif
 #define TXBROAD_INC     0x200
 #define TXBROAD_TYPE    REG_TYPE_RO
 #define TXBROAD_DEFAULT 0x0
@@ -551,7 +647,11 @@ union txbroad_u {
 /*[register] TXPAUSE*/
 #define TXPAUSE
 #define TXPAUSE_ADDRESS 0xa4
+#if defined(BLMPPE)
+#define TXPAUSE_NUM     7
+#else
 #define TXPAUSE_NUM     6
+#endif
 #define TXPAUSE_INC     0x200
 #define TXPAUSE_TYPE    REG_TYPE_RO
 #define TXPAUSE_DEFAULT 0x0
@@ -573,7 +673,11 @@ union txpause_u {
 /*[register] TXMULTI*/
 #define TXMULTI
 #define TXMULTI_ADDRESS 0xa8
+#if defined(BLMPPE)
+#define TXMULTI_NUM     7
+#else
 #define TXMULTI_NUM     6
+#endif
 #define TXMULTI_INC     0x200
 #define TXMULTI_TYPE    REG_TYPE_RO
 #define TXMULTI_DEFAULT 0x0
@@ -595,7 +699,11 @@ union txmulti_u {
 /*[register] TXUNDERRUN*/
 #define TXUNDERRUN
 #define TXUNDERRUN_ADDRESS 0xac
+#if defined(BLMPPE)
+#define TXUNDERRUN_NUM     7
+#else
 #define TXUNDERRUN_NUM     6
+#endif
 #define TXUNDERRUN_INC     0x200
 #define TXUNDERRUN_TYPE    REG_TYPE_RO
 #define TXUNDERRUN_DEFAULT 0x0
@@ -617,7 +725,11 @@ union txunderrun_u {
 /*[register] TXPKT64*/
 #define TXPKT64
 #define TXPKT64_ADDRESS 0xb0
+#if defined(BLMPPE)
+#define TXPKT64_NUM     7
+#else
 #define TXPKT64_NUM     6
+#endif
 #define TXPKT64_INC     0x200
 #define TXPKT64_TYPE    REG_TYPE_RO
 #define TXPKT64_DEFAULT 0x0
@@ -639,7 +751,11 @@ union txpkt64_u {
 /*[register] TXPKT65TO127*/
 #define TXPKT65TO127
 #define TXPKT65TO127_ADDRESS 0xb4
+#if defined(BLMPPE)
+#define TXPKT65TO127_NUM     7
+#else
 #define TXPKT65TO127_NUM     6
+#endif
 #define TXPKT65TO127_INC     0x200
 #define TXPKT65TO127_TYPE    REG_TYPE_RO
 #define TXPKT65TO127_DEFAULT 0x0
@@ -661,7 +777,11 @@ union txpkt65to127_u {
 /*[register] TXPKT128TO255*/
 #define TXPKT128TO255
 #define TXPKT128TO255_ADDRESS 0xb8
+#if defined(BLMPPE)
+#define TXPKT128TO255_NUM     7
+#else
 #define TXPKT128TO255_NUM     6
+#endif
 #define TXPKT128TO255_INC     0x200
 #define TXPKT128TO255_TYPE    REG_TYPE_RO
 #define TXPKT128TO255_DEFAULT 0x0
@@ -683,7 +803,11 @@ union txpkt128to255_u {
 /*[register] TXPKT256TO511*/
 #define TXPKT256TO511
 #define TXPKT256TO511_ADDRESS 0xbc
+#if defined(BLMPPE)
+#define TXPKT256TO511_NUM     7
+#else
 #define TXPKT256TO511_NUM     6
+#endif
 #define TXPKT256TO511_INC     0x200
 #define TXPKT256TO511_TYPE    REG_TYPE_RO
 #define TXPKT256TO511_DEFAULT 0x0
@@ -705,7 +829,11 @@ union txpkt256to511_u {
 /*[register] TXPKT512TO1023*/
 #define TXPKT512TO1023
 #define TXPKT512TO1023_ADDRESS 0xc0
+#if defined(BLMPPE)
+#define TXPKT512TO1023_NUM     7
+#else
 #define TXPKT512TO1023_NUM     6
+#endif
 #define TXPKT512TO1023_INC     0x200
 #define TXPKT512TO1023_TYPE    REG_TYPE_RO
 #define TXPKT512TO1023_DEFAULT 0x0
@@ -727,7 +855,11 @@ union txpkt512to1023_u {
 /*[register] TXPKT1024TO1518*/
 #define TXPKT1024TO1518
 #define TXPKT1024TO1518_ADDRESS 0xc4
+#if defined(BLMPPE)
+#define TXPKT1024TO1518_NUM     7
+#else
 #define TXPKT1024TO1518_NUM     6
+#endif
 #define TXPKT1024TO1518_INC     0x200
 #define TXPKT1024TO1518_TYPE    REG_TYPE_RO
 #define TXPKT1024TO1518_DEFAULT 0x0
@@ -749,7 +881,11 @@ union txpkt1024to1518_u {
 /*[register] TXPKT1519TOX*/
 #define TXPKT1519TOX
 #define TXPKT1519TOX_ADDRESS 0xc8
+#if defined(BLMPPE)
+#define TXPKT1519TOX_NUM     7
+#else
 #define TXPKT1519TOX_NUM     6
+#endif
 #define TXPKT1519TOX_INC     0x200
 #define TXPKT1519TOX_TYPE    REG_TYPE_RO
 #define TXPKT1519TOX_DEFAULT 0x0
@@ -771,7 +907,11 @@ union txpkt1519tox_u {
 /*[register] TXBYTE_L*/
 #define TXBYTE_L
 #define TXBYTE_L_ADDRESS 0xcc
+#if defined(BLMPPE)
+#define TXBYTE_L_NUM     7
+#else
 #define TXBYTE_L_NUM     6
+#endif
 #define TXBYTE_L_INC     0x200
 #define TXBYTE_L_TYPE    REG_TYPE_RO
 #define TXBYTE_L_DEFAULT 0x0
@@ -793,7 +933,11 @@ union txbyte_l_u {
 /*[register] TXBYTE_H*/
 #define TXBYTE_H
 #define TXBYTE_H_ADDRESS 0xd0
+#if defined(BLMPPE)
+#define TXBYTE_H_NUM     7
+#else
 #define TXBYTE_H_NUM     6
+#endif
 #define TXBYTE_H_INC     0x200
 #define TXBYTE_H_TYPE    REG_TYPE_RO
 #define TXBYTE_H_DEFAULT 0x0
@@ -815,7 +959,11 @@ union txbyte_h_u {
 /*[register] TXCOLLISIONS*/
 #define TXCOLLISIONS
 #define TXCOLLISIONS_ADDRESS 0xd4
+#if defined(BLMPPE)
+#define TXCOLLISIONS_NUM     7
+#else
 #define TXCOLLISIONS_NUM     6
+#endif
 #define TXCOLLISIONS_INC     0x200
 #define TXCOLLISIONS_TYPE    REG_TYPE_RO
 #define TXCOLLISIONS_DEFAULT 0x0
@@ -837,7 +985,11 @@ union txcollisions_u {
 /*[register] TXABORTCOL*/
 #define TXABORTCOL
 #define TXABORTCOL_ADDRESS 0xd8
+#if defined(BLMPPE)
+#define TXABORTCOL_NUM     7
+#else
 #define TXABORTCOL_NUM     6
+#endif
 #define TXABORTCOL_INC     0x200
 #define TXABORTCOL_TYPE    REG_TYPE_RO
 #define TXABORTCOL_DEFAULT 0x0
@@ -859,7 +1011,11 @@ union txabortcol_u {
 /*[register] TXMULTICOL*/
 #define TXMULTICOL
 #define TXMULTICOL_ADDRESS 0xdc
+#if defined(BLMPPE)
+#define TXMULTICOL_NUM     7
+#else
 #define TXMULTICOL_NUM     6
+#endif
 #define TXMULTICOL_INC     0x200
 #define TXMULTICOL_TYPE    REG_TYPE_RO
 #define TXMULTICOL_DEFAULT 0x0
@@ -881,7 +1037,11 @@ union txmulticol_u {
 /*[register] TXSINGLECOL*/
 #define TXSINGLECOL
 #define TXSINGLECOL_ADDRESS 0xe0
+#if defined(BLMPPE)
+#define TXSINGLECOL_NUM     7
+#else
 #define TXSINGLECOL_NUM     6
+#endif
 #define TXSINGLECOL_INC     0x200
 #define TXSINGLECOL_TYPE    REG_TYPE_RO
 #define TXSINGLECOL_DEFAULT 0x0
@@ -903,7 +1063,11 @@ union txsinglecol_u {
 /*[register] TXEXCESSIVEDEFER*/
 #define TXEXCESSIVEDEFER
 #define TXEXCESSIVEDEFER_ADDRESS 0xe4
+#if defined(BLMPPE)
+#define TXEXCESSIVEDEFER_NUM     7
+#else
 #define TXEXCESSIVEDEFER_NUM     6
+#endif
 #define TXEXCESSIVEDEFER_INC     0x200
 #define TXEXCESSIVEDEFER_TYPE    REG_TYPE_RO
 #define TXEXCESSIVEDEFER_DEFAULT 0x0
@@ -925,7 +1089,11 @@ union txexcessivedefer_u {
 /*[register] TXDEFER*/
 #define TXDEFER
 #define TXDEFER_ADDRESS 0xe8
+#if defined(BLMPPE)
+#define TXDEFER_NUM     7
+#else
 #define TXDEFER_NUM     6
+#endif
 #define TXDEFER_INC     0x200
 #define TXDEFER_TYPE    REG_TYPE_RO
 #define TXDEFER_DEFAULT 0x0
@@ -947,7 +1115,11 @@ union txdefer_u {
 /*[register] TXLATECOL*/
 #define TXLATECOL
 #define TXLATECOL_ADDRESS 0xec
+#if defined(BLMPPE)
+#define TXLATECOL_NUM     7
+#else
 #define TXLATECOL_NUM     6
+#endif
 #define TXLATECOL_INC     0x200
 #define TXLATECOL_TYPE    REG_TYPE_RO
 #define TXLATECOL_DEFAULT 0x0
@@ -969,7 +1141,11 @@ union txlatecol_u {
 /*[register] TXUNI*/
 #define TXUNI
 #define TXUNI_ADDRESS 0xf0
+#if defined(BLMPPE)
+#define TXUNI_NUM     7
+#else
 #define TXUNI_NUM     6
+#endif
 #define TXUNI_INC     0x200
 #define TXUNI_TYPE    REG_TYPE_RO
 #define TXUNI_DEFAULT 0x0

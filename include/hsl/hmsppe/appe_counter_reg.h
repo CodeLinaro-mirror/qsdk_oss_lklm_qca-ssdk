@@ -76,7 +76,11 @@ union port_rx_cnt_tbl_u {
 /*[table] PHY_PORT_RX_CNT_TBL*/
 #define PHY_PORT_RX_CNT_TBL
 #define PHY_PORT_RX_CNT_TBL_ADDRESS 0x56000
+#if defined(BLMPPE)
+#define PHY_PORT_RX_CNT_TBL_NUM     10
+#else
 #define PHY_PORT_RX_CNT_TBL_NUM     9
+#endif
 #define PHY_PORT_RX_CNT_TBL_INC     0x20
 #define PHY_PORT_RX_CNT_TBL_TYPE    REG_TYPE_RW
 #define PHY_PORT_RX_CNT_TBL_DEFAULT 0x0

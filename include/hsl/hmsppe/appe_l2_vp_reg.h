@@ -90,44 +90,102 @@ union vp_lrn_limit_counter_u {
 	/*[field] PORT_ISOLATION_BITMAP*/
 	#define L2_VP_PORT_TBL_PORT_ISOLATION_BITMAP
 	#define L2_VP_PORT_TBL_PORT_ISOLATION_BITMAP_OFFSET  31
+#if defined(BLMPPE)
+	#define L2_VP_PORT_TBL_PORT_ISOLATION_BITMAP_LEN     10
+	#define L2_VP_PORT_TBL_PORT_ISOLATION_BITMAP_DEFAULT 0x3ff
+#else
 	#define L2_VP_PORT_TBL_PORT_ISOLATION_BITMAP_LEN     9
 	#define L2_VP_PORT_TBL_PORT_ISOLATION_BITMAP_DEFAULT 0x0
+#endif
 	/*[field] ISOL_PROFILE*/
 	#define L2_VP_PORT_TBL_ISOL_PROFILE
+#if defined(BLMPPE)
+	#define L2_VP_PORT_TBL_ISOL_PROFILE_OFFSET  41
+#else
 	#define L2_VP_PORT_TBL_ISOL_PROFILE_OFFSET  40
+#endif
 	#define L2_VP_PORT_TBL_ISOL_PROFILE_LEN     6
 	#define L2_VP_PORT_TBL_ISOL_PROFILE_DEFAULT 0x0
 	/*[field] ISOL_PROFILE_EN*/
 	#define L2_VP_PORT_TBL_ISOL_PROFILE_EN
+#if defined(BLMPPE)
+	#define L2_VP_PORT_TBL_ISOL_PROFILE_EN_OFFSET  47
+#else
 	#define L2_VP_PORT_TBL_ISOL_PROFILE_EN_OFFSET  46
+#endif
 	#define L2_VP_PORT_TBL_ISOL_PROFILE_EN_LEN     1
 	#define L2_VP_PORT_TBL_ISOL_PROFILE_EN_DEFAULT 0x0
 	/*[field] POLICER_EN*/
 	#define L2_VP_PORT_TBL_POLICER_EN
+#if defined(BLMPPE)
+	#define L2_VP_PORT_TBL_POLICER_EN_OFFSET  48
+#else
 	#define L2_VP_PORT_TBL_POLICER_EN_OFFSET  47
+#endif
 	#define L2_VP_PORT_TBL_POLICER_EN_LEN     1
 	#define L2_VP_PORT_TBL_POLICER_EN_DEFAULT 0x0
 	/*[field] POLICER_INDEX*/
 	#define L2_VP_PORT_TBL_POLICER_INDEX
+#if defined(BLMPPE)
+	#define L2_VP_PORT_TBL_POLICER_INDEX_OFFSET  49
+#else
 	#define L2_VP_PORT_TBL_POLICER_INDEX_OFFSET  48
+#endif
 	#define L2_VP_PORT_TBL_POLICER_INDEX_LEN     9
 	#define L2_VP_PORT_TBL_POLICER_INDEX_DEFAULT 0x0
 	/*[field] EXCEPTION_FMT_CTRL*/
 	#define L2_VP_PORT_TBL_EXCEPTION_FMT_CTRL
+#if defined(BLMPPE)
+	#define L2_VP_PORT_TBL_EXCEPTION_FMT_CTRL_OFFSET  58
+#else
 	#define L2_VP_PORT_TBL_EXCEPTION_FMT_CTRL_OFFSET  57
+#endif
 	#define L2_VP_PORT_TBL_EXCEPTION_FMT_CTRL_LEN     1
 	#define L2_VP_PORT_TBL_EXCEPTION_FMT_CTRL_DEFAULT 0x0
 	/*[field] APP_CTRL_PROFILE*/
 	#define L2_VP_PORT_TBL_APP_CTRL_PROFILE
+#if defined(BLMPPE)
+	#define L2_VP_PORT_TBL_APP_CTRL_PROFILE_OFFSET  59
+#else
 	#define L2_VP_PORT_TBL_APP_CTRL_PROFILE_OFFSET  58
+#endif
 	#define L2_VP_PORT_TBL_APP_CTRL_PROFILE_LEN     8
 	#define L2_VP_PORT_TBL_APP_CTRL_PROFILE_DEFAULT 0x0
 	/*[field] MIRROR_EN*/
 	#define L2_VP_PORT_TBL_MIRROR_EN
+#if defined(BLMPPE)
+	#define L2_VP_PORT_TBL_MIRROR_EN_OFFSET  67
+#else
 	#define L2_VP_PORT_TBL_MIRROR_EN_OFFSET  66
+#endif
 	#define L2_VP_PORT_TBL_MIRROR_EN_LEN     1
 	#define L2_VP_PORT_TBL_MIRROR_EN_DEFAULT 0x0
 
+#if defined(BLMPPE)
+struct l2_vp_port_tbl {
+	a_uint32_t  invalid_vsi_forwarding_en:1;
+	a_uint32_t  promisc_en:1;
+	a_uint32_t  dst_info:8;
+	a_uint32_t  new_addr_lrn_en:1;
+	a_uint32_t  new_addr_fwd_cmd:2;
+	a_uint32_t  station_move_lrn_en:1;
+	a_uint32_t  station_move_fwd_cmd:2;
+	a_uint32_t  lrn_lmt_cnt:12;
+	a_uint32_t  lrn_lmt_en:1;
+	a_uint32_t  lrn_lmt_exceed_fwd:2;
+	a_uint32_t  port_isolation_bitmap_0:1;
+	a_uint32_t  port_isolation_bitmap_1:9;
+	a_uint32_t  isol_profile:6;
+	a_uint32_t  isol_profile_en:1;
+	a_uint32_t  policer_en:1;
+	a_uint32_t  policer_index:9;
+	a_uint32_t  exception_fmt_ctrl:1;
+	a_uint32_t  app_ctrl_profile_0:5;
+	a_uint32_t  app_ctrl_profile_1:3;
+	a_uint32_t  mirror_en:1;
+	a_uint32_t  _reserved0:28;
+};
+#else
 struct l2_vp_port_tbl {
 	a_uint32_t  invalid_vsi_forwarding_en:1;
 	a_uint32_t  promisc_en:1;
@@ -151,6 +209,7 @@ struct l2_vp_port_tbl {
 	a_uint32_t  mirror_en:1;
 	a_uint32_t  _reserved0:29;
 };
+#endif
 
 union l2_vp_port_tbl_u {
 	a_uint32_t val[3];

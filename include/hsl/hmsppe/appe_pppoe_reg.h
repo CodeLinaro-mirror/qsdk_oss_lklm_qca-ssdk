@@ -22,24 +22,62 @@
 	/*[field] PORT_BITMAP reuse TYPE[0]*/
 	#define PPPOE_SESSION_PORT_BITMAP
 	#define PPPOE_SESSION_PORT_BITMAP_OFFSET  16
+#if defined(BLMPPE)
+	#define PPPOE_SESSION_PORT_BITMAP_LEN     10
+#else
 	#define PPPOE_SESSION_PORT_BITMAP_LEN     9
+#endif
 	#define PPPOE_SESSION_PORT_BITMAP_DEFAULT 0x0
 	/*[field] PORT_VP_ID reuse TYPE[1]*/
 	#define PPPOE_SESSION_PORT_VP_ID
 	#define PPPOE_SESSION_PORT_VP_ID_OFFSET  16
+#if defined(BLMPPE)
+	#define PPPOE_SESSION_PORT_VP_ID_LEN     10
+#else
 	#define PPPOE_SESSION_PORT_VP_ID_LEN     9
+#endif
 	#define PPPOE_SESSION_PORT_VP_ID_DEFAULT 0x0
 	/*[field] VP_PROFILE reuse TYPE[2]*/
 	#define PPPOE_SESSION_VP_PROFILE
 	#define PPPOE_SESSION_VP_PROFILE_OFFSET  16
+#if defined(BLMPPE)
+	#define PPPOE_SESSION_VP_PROFILE_LEN     10
+#else
 	#define PPPOE_SESSION_VP_PROFILE_LEN     9
+#endif
 	#define PPPOE_SESSION_VP_PROFILE_DEFAULT 0x0
 	/*[field] TYPE*/
 	#define PPPOE_SESSION_TYPE_F
+#if defined(BLMPPE)
+	#define PPPOE_SESSION_TYPE_F_OFFSET  26
+#else
 	#define PPPOE_SESSION_TYPE_F_OFFSET  25
+#endif
 	#define PPPOE_SESSION_TYPE_F_LEN     2
 	#define PPPOE_SESSION_TYPE_F_DEFAULT 0x0
 
+#if defined(BLMPPE)
+struct pppoe_session_0 {
+	a_uint32_t  session_id:16;
+	a_uint32_t  port_bitmap:10;
+	a_uint32_t  type:2;
+	a_uint32_t  _reserved0:4;
+};
+
+struct pppoe_session_1 {
+	a_uint32_t  session_id:16;
+	a_uint32_t  port_vp_id:10;
+	a_uint32_t  type:2;
+	a_uint32_t  _reserved0:4;
+};
+
+struct pppoe_session_2 {
+	a_uint32_t  session_id:16;
+	a_uint32_t  vp_profile:10;
+	a_uint32_t  type:2;
+	a_uint32_t  _reserved0:4;
+};
+#else
 struct pppoe_session_0 {
 	a_uint32_t  session_id:16;
 	a_uint32_t  port_bitmap:9;
@@ -60,6 +98,7 @@ struct pppoe_session_2 {
 	a_uint32_t  type:2;
 	a_uint32_t  _reserved0:5;
 };
+#endif
 
 union pppoe_session_u {
 	a_uint32_t val;

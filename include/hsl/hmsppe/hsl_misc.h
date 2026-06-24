@@ -345,11 +345,19 @@ struct pre_ipo_rule_reg {
 	a_uint32_t rule_type:5;
 	a_uint32_t src_type:3;
 	a_uint32_t src_0:1;
+#if defined(BLMPPE)
+	a_uint32_t src_1:9;
+	a_uint32_t pri:9;
+	a_uint32_t res_chain:1;
+	a_uint32_t inner_outer_sel:1;
+	a_uint32_t _reserved1:12;
+#else
 	a_uint32_t src_1:8;
 	a_uint32_t pri:9;
 	a_uint32_t res_chain:1;
 	a_uint32_t inner_outer_sel:1;
 	a_uint32_t _reserved1:13;
+#endif
 };
 
 union pre_ipo_rule_reg_u {
@@ -377,11 +385,19 @@ struct ipo_rule_reg {
 	a_uint32_t rule_type:5;
 	a_uint32_t src_type:3;
 	a_uint32_t src_0:1;
+#if defined(BLMPPE)
+	a_uint32_t src_1:9;
+	a_uint32_t pri:9;
+	a_uint32_t res_chain:1;
+	a_uint32_t post_routing_en:1;
+	a_uint32_t _reserved0:12;
+#else
 	a_uint32_t src_1:8;
 	a_uint32_t pri:9;
 	a_uint32_t res_chain:1;
 	a_uint32_t post_routing_en:1;
 	a_uint32_t _reserved0:13;
+#endif
 };
 
 union ipo_rule_reg_u {

@@ -113,7 +113,7 @@ union uniq_flowctrl_status_u {
 #define UNIQ_Q_MAP_TBL
 #define UNIQ_Q_MAP_TBL_ADDRESS 0x38000
 #if defined(BLMPPE)
-#define UNIQ_Q_MAP_TBL_NUM     304
+#define UNIQ_Q_MAP_TBL_NUM     256
 #else
 #define UNIQ_Q_MAP_TBL_NUM     300
 #endif
@@ -437,11 +437,27 @@ union cm_ctrl_3_u {
 	#define CM_CTRL_4_PREFETCH_TC_BWM_XOFF_OFFSET  0
 	#define CM_CTRL_4_PREFETCH_TC_BWM_XOFF_LEN     5
 	#define CM_CTRL_4_PREFETCH_TC_BWM_XOFF_DEFAULT 0x4
+#if defined(BLMPPE)
+	/*[field] PARK_FIFO_P9_XOFF*/
+	#define CM_CTRL_4_PARK_FIFO_P9_XOFF
+	#define CM_CTRL_4_PARK_FIFO_P9_XOFF_OFFSET  18
+	#define CM_CTRL_4_PARK_FIFO_P9_XOFF_LEN     9
+	#define CM_CTRL_4_PARK_FIFO_P9_XOFF_DEFAULT 0x0
+#endif
 
+#if defined(BLMPPE)
+struct cm_ctrl_4 {
+	a_uint32_t  prefetch_tc_bwm_xoff:5;
+	a_uint32_t  _reserved0:13;
+	a_uint32_t  park_fifo_p9_xoff:9;
+	a_uint32_t  _reserved1:5;
+};
+#else
 struct cm_ctrl_4 {
 	a_uint32_t  prefetch_tc_bwm_xoff:5;
 	a_uint32_t  _reserved0:27;
 };
+#endif
 
 union cm_ctrl_4_u {
 	a_uint32_t val;
@@ -544,13 +560,24 @@ union sram_uniq_cnt_status_u {
 	/*[field] STATUS*/
 	#define SRAM_MULQ_CNT_STATUS_STATUS
 	#define SRAM_MULQ_CNT_STATUS_STATUS_OFFSET  0
+#if defined(BLMPPE)
+	#define SRAM_MULQ_CNT_STATUS_STATUS_LEN     10
+#else
 	#define SRAM_MULQ_CNT_STATUS_STATUS_LEN     9
+#endif
 	#define SRAM_MULQ_CNT_STATUS_STATUS_DEFAULT 0x0
 
+#if defined(BLMPPE)
+struct sram_mulq_cnt_status {
+	a_uint32_t  status:10;
+	a_uint32_t  _reserved0:22;
+};
+#else
 struct sram_mulq_cnt_status {
 	a_uint32_t  status:9;
 	a_uint32_t  _reserved0:23;
 };
+#endif
 
 union sram_mulq_cnt_status_u {
 	a_uint32_t val;
@@ -579,6 +606,31 @@ union mcast_priority_map8_u {
 	a_uint32_t val;
 	struct mcast_priority_map8 bf;
 };
+
+#if defined(BLMPPE)
+/*[register] MCAST_PRIORITY_MAP9*/
+#define MCAST_PRIORITY_MAP9
+#define MCAST_PRIORITY_MAP9_ADDRESS 0x340
+#define MCAST_PRIORITY_MAP9_NUM     16
+#define MCAST_PRIORITY_MAP9_INC     0x4
+#define MCAST_PRIORITY_MAP9_TYPE    REG_TYPE_RW
+#define MCAST_PRIORITY_MAP9_DEFAULT 0x0
+	/*[field] CLASS*/
+	#define MCAST_PRIORITY_MAP9_CLASS
+	#define MCAST_PRIORITY_MAP9_CLASS_OFFSET  0
+	#define MCAST_PRIORITY_MAP9_CLASS_LEN     1
+	#define MCAST_PRIORITY_MAP9_CLASS_DEFAULT 0x0
+
+struct mcast_priority_map9 {
+	a_uint32_t  class:1;
+	a_uint32_t  _reserved0:31;
+};
+
+union mcast_priority_map9_u {
+	a_uint32_t val;
+	struct mcast_priority_map9 bf;
+};
+#endif /* BLMPPE */
 
 /*[table] UCAST_QUEUE_MAP_RULE_TBL*/
 #define UCAST_QUEUE_MAP_RULE_TBL
@@ -981,6 +1033,18 @@ union sram_uniq_cnt_cfg_tbl_u {
 #define SRAM_UNIQ_CNT_TBL_INC     0x10
 #define SRAM_UNIQ_CNT_TBL_TYPE    REG_TYPE_RW
 #define SRAM_UNIQ_CNT_TBL_DEFAULT 0x0
+#if defined(BLMPPE)
+	/*[field] UNIQ_BYTE_CNT*/
+	#define SRAM_UNIQ_CNT_TBL_UNIQ_BYTE_CNT
+	#define SRAM_UNIQ_CNT_TBL_UNIQ_BYTE_CNT_OFFSET  0
+	#define SRAM_UNIQ_CNT_TBL_UNIQ_BYTE_CNT_LEN     20
+	#define SRAM_UNIQ_CNT_TBL_UNIQ_BYTE_CNT_DEFAULT 0x0
+	/*[field] UNIQ_PKT_CNT*/
+	#define SRAM_UNIQ_CNT_TBL_UNIQ_PKT_CNT
+	#define SRAM_UNIQ_CNT_TBL_UNIQ_PKT_CNT_OFFSET  20
+	#define SRAM_UNIQ_CNT_TBL_UNIQ_PKT_CNT_LEN     12
+	#define SRAM_UNIQ_CNT_TBL_UNIQ_PKT_CNT_DEFAULT 0x0
+#else
 	/*[field] UNIQ_PEAK_BYTE_CNT*/
 	#define SRAM_UNIQ_CNT_TBL_UNIQ_PEAK_BYTE_CNT
 	#define SRAM_UNIQ_CNT_TBL_UNIQ_PEAK_BYTE_CNT_OFFSET  0
@@ -1001,23 +1065,39 @@ union sram_uniq_cnt_cfg_tbl_u {
 	#define SRAM_UNIQ_CNT_TBL_UNIQ_PKT_CNT_OFFSET  52
 	#define SRAM_UNIQ_CNT_TBL_UNIQ_PKT_CNT_LEN     12
 	#define SRAM_UNIQ_CNT_TBL_UNIQ_PKT_CNT_DEFAULT 0x0
+#endif
 
+#if defined(BLMPPE)
+struct sram_uniq_cnt_tbl {
+	a_uint32_t  uniq_byte_cnt:20;
+	a_uint32_t  uniq_pkt_cnt:12;
+};
+#else
 struct sram_uniq_cnt_tbl {
 	a_uint32_t  uniq_peak_byte_cnt:20;
 	a_uint32_t  uniq_peak_pkt_cnt:12;
 	a_uint32_t  uniq_byte_cnt:20;
 	a_uint32_t  uniq_pkt_cnt:12;
 };
+#endif
 
 union sram_uniq_cnt_tbl_u {
+#if defined(BLMPPE)
+	a_uint32_t val;
+#else
 	a_uint32_t val[2];
+#endif
 	struct sram_uniq_cnt_tbl bf;
 };
 
 /*[table] SRAM_MULQ_CNT_CFG_TBL*/
 #define SRAM_MULQ_CNT_CFG_TBL
 #define SRAM_MULQ_CNT_CFG_TBL_ADDRESS 0x3e000
+#if defined(BLMPPE)
+#define SRAM_MULQ_CNT_CFG_TBL_NUM     10
+#else
 #define SRAM_MULQ_CNT_CFG_TBL_NUM     9
+#endif
 #define SRAM_MULQ_CNT_CFG_TBL_INC     0x10
 #define SRAM_MULQ_CNT_CFG_TBL_TYPE    REG_TYPE_RW
 #define SRAM_MULQ_CNT_CFG_TBL_DEFAULT 0x0
@@ -1058,10 +1138,26 @@ union sram_mulq_cnt_cfg_tbl_u {
 /*[table] SRAM_MULQ_CNT_TBL*/
 #define SRAM_MULQ_CNT_TBL
 #define SRAM_MULQ_CNT_TBL_ADDRESS 0x3f000
+#if defined(BLMPPE)
+#define SRAM_MULQ_CNT_TBL_NUM     10
+#else
 #define SRAM_MULQ_CNT_TBL_NUM     9
+#endif
 #define SRAM_MULQ_CNT_TBL_INC     0x10
 #define SRAM_MULQ_CNT_TBL_TYPE    REG_TYPE_RW
 #define SRAM_MULQ_CNT_TBL_DEFAULT 0x0
+#if defined(BLMPPE)
+	/*[field] MULQ_BYTE_CNT*/
+	#define SRAM_MULQ_CNT_TBL_MULQ_BYTE_CNT
+	#define SRAM_MULQ_CNT_TBL_MULQ_BYTE_CNT_OFFSET  0
+	#define SRAM_MULQ_CNT_TBL_MULQ_BYTE_CNT_LEN     22
+	#define SRAM_MULQ_CNT_TBL_MULQ_BYTE_CNT_DEFAULT 0x0
+	/*[field] MULQ_PKT_CNT*/
+	#define SRAM_MULQ_CNT_TBL_MULQ_PKT_CNT
+	#define SRAM_MULQ_CNT_TBL_MULQ_PKT_CNT_OFFSET  22
+	#define SRAM_MULQ_CNT_TBL_MULQ_PKT_CNT_LEN     14
+	#define SRAM_MULQ_CNT_TBL_MULQ_PKT_CNT_DEFAULT 0x0
+#else
 	/*[field] MULQ_PEAK_BYTE_CNT*/
 	#define SRAM_MULQ_CNT_TBL_MULQ_PEAK_BYTE_CNT
 	#define SRAM_MULQ_CNT_TBL_MULQ_PEAK_BYTE_CNT_OFFSET  0
@@ -1082,7 +1178,16 @@ union sram_mulq_cnt_cfg_tbl_u {
 	#define SRAM_MULQ_CNT_TBL_MULQ_PKT_CNT_OFFSET  58
 	#define SRAM_MULQ_CNT_TBL_MULQ_PKT_CNT_LEN     14
 	#define SRAM_MULQ_CNT_TBL_MULQ_PKT_CNT_DEFAULT 0x0
+#endif
 
+#if defined(BLMPPE)
+struct sram_mulq_cnt_tbl {
+	a_uint32_t  mulq_byte_cnt:22;
+	a_uint32_t  mulq_pkt_cnt_0:10;
+	a_uint32_t  mulq_pkt_cnt_1:4;
+	a_uint32_t  _reserved0:28;
+};
+#else
 struct sram_mulq_cnt_tbl {
 	a_uint32_t  mulq_peak_byte_cnt:22;
 	a_uint32_t  mulq_peak_pkt_cnt_0:10;
@@ -1092,9 +1197,14 @@ struct sram_mulq_cnt_tbl {
 	a_uint32_t  mulq_pkt_cnt_1:8;
 	a_uint32_t  _reserved0:24;
 };
+#endif
 
 union sram_mulq_cnt_tbl_u {
+#if defined(BLMPPE)
+	a_uint32_t val[2];
+#else
 	a_uint32_t val[3];
+#endif
 	struct sram_mulq_cnt_tbl bf;
 };
 
@@ -1188,13 +1298,24 @@ union ddrq_debit_tbl_u {
 	/*[field] TCONT_CREDIT*/
 	#define TCONT_CREDIT_TBL_TCONT_CREDIT
 	#define TCONT_CREDIT_TBL_TCONT_CREDIT_OFFSET  0
+#if defined(BLMPPE)
+	#define TCONT_CREDIT_TBL_TCONT_CREDIT_LEN     18
+#else
 	#define TCONT_CREDIT_TBL_TCONT_CREDIT_LEN     16
+#endif
 	#define TCONT_CREDIT_TBL_TCONT_CREDIT_DEFAULT 0x0
 
+#if defined(BLMPPE)
+struct tcont_credit_tbl {
+	a_uint32_t  tcont_credit:18;
+	a_uint32_t  _reserved0:14;
+};
+#else
 struct tcont_credit_tbl {
 	a_uint32_t  tcont_credit:16;
 	a_uint32_t  _reserved0:16;
 };
+#endif
 
 union tcont_credit_tbl_u {
 	a_uint32_t val;
@@ -1227,7 +1348,11 @@ union ddrq_comp_tbl_u {
 /*[table] OQ_LL_MUL_P8_TBL*/
 #define OQ_LL_MUL_P8_TBL
 #define OQ_LL_MUL_P8_TBL_ADDRESS 0x1b0000
+#if defined(BLMPPE)
+#define OQ_LL_MUL_P8_TBL_NUM     4096
+#else
 #define OQ_LL_MUL_P8_TBL_NUM     3072
+#endif
 #define OQ_LL_MUL_P8_TBL_INC     0x10
 #define OQ_LL_MUL_P8_TBL_TYPE    REG_TYPE_RW
 #define OQ_LL_MUL_P8_TBL_DEFAULT 0x0
@@ -1296,6 +1421,106 @@ union mul_p8_drop_cnt_tbl_u {
 };
 
 #if defined(BLMPPE)
+
+/*[table] SRAM_MULQ_PEAK_CNT_TBL*/
+#define SRAM_MULQ_PEAK_CNT_TBL
+#define SRAM_MULQ_PEAK_CNT_TBL_ADDRESS 0x3f800
+#define SRAM_MULQ_PEAK_CNT_TBL_NUM     10
+#define SRAM_MULQ_PEAK_CNT_TBL_INC     0x10
+#define SRAM_MULQ_PEAK_CNT_TBL_TYPE    REG_TYPE_RW
+#define SRAM_MULQ_PEAK_CNT_TBL_DEFAULT 0x0
+	/*[field] MULQ_PEAK_BYTE_CNT*/
+	#define SRAM_MULQ_PEAK_CNT_TBL_MULQ_PEAK_BYTE_CNT
+	#define SRAM_MULQ_PEAK_CNT_TBL_MULQ_PEAK_BYTE_CNT_OFFSET  0
+	#define SRAM_MULQ_PEAK_CNT_TBL_MULQ_PEAK_BYTE_CNT_LEN     22
+	#define SRAM_MULQ_PEAK_CNT_TBL_MULQ_PEAK_BYTE_CNT_DEFAULT 0x0
+	/*[field] MULQ_PEAK_PKT_CNT*/
+	#define SRAM_MULQ_PEAK_CNT_TBL_MULQ_PEAK_PKT_CNT
+	#define SRAM_MULQ_PEAK_CNT_TBL_MULQ_PEAK_PKT_CNT_OFFSET  22
+	#define SRAM_MULQ_PEAK_CNT_TBL_MULQ_PEAK_PKT_CNT_LEN     14
+	#define SRAM_MULQ_PEAK_CNT_TBL_MULQ_PEAK_PKT_CNT_DEFAULT 0x0
+
+struct sram_mulq_peak_cnt_tbl {
+	a_uint32_t  mulq_peak_byte_cnt:22;
+	a_uint32_t  mulq_peak_pkt_cnt_0:10;
+	a_uint32_t  mulq_peak_pkt_cnt_1:4;
+	a_uint32_t  _reserved0:28;
+};
+
+union sram_mulq_peak_cnt_tbl_u {
+	a_uint32_t val[2];
+	struct sram_mulq_peak_cnt_tbl bf;
+};
+
+/*[table] SRAM_UNIQ_PEAK_CNT_TBL*/
+#define SRAM_UNIQ_PEAK_CNT_TBL
+#define SRAM_UNIQ_PEAK_CNT_TBL_ADDRESS 0x3d000
+#define SRAM_UNIQ_PEAK_CNT_TBL_NUM     64
+#define SRAM_UNIQ_PEAK_CNT_TBL_INC     0x10
+#define SRAM_UNIQ_PEAK_CNT_TBL_TYPE    REG_TYPE_RW
+#define SRAM_UNIQ_PEAK_CNT_TBL_DEFAULT 0x0
+	/*[field] UNIQ_PEAK_BYTE_CNT*/
+	#define SRAM_UNIQ_PEAK_CNT_TBL_UNIQ_PEAK_BYTE_CNT
+	#define SRAM_UNIQ_PEAK_CNT_TBL_UNIQ_PEAK_BYTE_CNT_OFFSET  0
+	#define SRAM_UNIQ_PEAK_CNT_TBL_UNIQ_PEAK_BYTE_CNT_LEN     20
+	#define SRAM_UNIQ_PEAK_CNT_TBL_UNIQ_PEAK_BYTE_CNT_DEFAULT 0x0
+	/*[field] UNIQ_PEAK_PKT_CNT*/
+	#define SRAM_UNIQ_PEAK_CNT_TBL_UNIQ_PEAK_PKT_CNT
+	#define SRAM_UNIQ_PEAK_CNT_TBL_UNIQ_PEAK_PKT_CNT_OFFSET  20
+	#define SRAM_UNIQ_PEAK_CNT_TBL_UNIQ_PEAK_PKT_CNT_LEN     12
+	#define SRAM_UNIQ_PEAK_CNT_TBL_UNIQ_PEAK_PKT_CNT_DEFAULT 0x0
+
+struct sram_uniq_peak_cnt_tbl {
+	a_uint32_t  uniq_peak_byte_cnt:20;
+	a_uint32_t  uniq_peak_pkt_cnt:12;
+};
+
+union sram_uniq_peak_cnt_tbl_u {
+	a_uint32_t val;
+	struct sram_uniq_peak_cnt_tbl bf;
+};
+
+/*[table] OQ_LL_MUL_P9_TBL*/
+#define OQ_LL_MUL_P9_TBL
+#define OQ_LL_MUL_P9_TBL_ADDRESS 0x1c0000
+#define OQ_LL_MUL_P9_TBL_NUM     4096
+#define OQ_LL_MUL_P9_TBL_INC     0x10
+#define OQ_LL_MUL_P9_TBL_TYPE    REG_TYPE_RW
+#define OQ_LL_MUL_P9_TBL_DEFAULT 0x0
+	/*[field] NORMAL_FWD*/
+	#define OQ_LL_MUL_P9_TBL_NORMAL_FWD
+	#define OQ_LL_MUL_P9_TBL_NORMAL_FWD_OFFSET  0
+	#define OQ_LL_MUL_P9_TBL_NORMAL_FWD_LEN     1
+	#define OQ_LL_MUL_P9_TBL_NORMAL_FWD_DEFAULT 0x0
+	/*[field] EGRESS_MIRR*/
+	#define OQ_LL_MUL_P9_TBL_EGRESS_MIRR
+	#define OQ_LL_MUL_P9_TBL_EGRESS_MIRR_OFFSET  1
+	#define OQ_LL_MUL_P9_TBL_EGRESS_MIRR_LEN     1
+	#define OQ_LL_MUL_P9_TBL_EGRESS_MIRR_DEFAULT 0x0
+	/*[field] INGRESS_MIRR*/
+	#define OQ_LL_MUL_P9_TBL_INGRESS_MIRR
+	#define OQ_LL_MUL_P9_TBL_INGRESS_MIRR_OFFSET  2
+	#define OQ_LL_MUL_P9_TBL_INGRESS_MIRR_LEN     1
+	#define OQ_LL_MUL_P9_TBL_INGRESS_MIRR_DEFAULT 0x0
+	/*[field] NEXT_POINTER*/
+	#define OQ_LL_MUL_P9_TBL_NEXT_POINTER
+	#define OQ_LL_MUL_P9_TBL_NEXT_POINTER_OFFSET  3
+	#define OQ_LL_MUL_P9_TBL_NEXT_POINTER_LEN     12
+	#define OQ_LL_MUL_P9_TBL_NEXT_POINTER_DEFAULT 0x0
+
+struct oq_ll_mul_p9_tbl {
+	a_uint32_t  normal_fwd:1;
+	a_uint32_t  egress_mirr:1;
+	a_uint32_t  ingress_mirr:1;
+	a_uint32_t  next_pointer:12;
+	a_uint32_t  _reserved0:17;
+};
+
+union oq_ll_mul_p9_tbl_u {
+	a_uint32_t val;
+	struct oq_ll_mul_p9_tbl bf;
+};
+
 /*[table] MUL_P9_DROP_CNT_TBL*/
 #define MUL_P9_DROP_CNT_TBL
 #define MUL_P9_DROP_CNT_TBL_ADDRESS 0x1f9000

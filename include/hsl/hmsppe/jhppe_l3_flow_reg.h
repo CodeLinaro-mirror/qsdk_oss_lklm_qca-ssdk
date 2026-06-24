@@ -262,7 +262,11 @@ union l3_my_mac_tbl_u {
 /*[table] IN_FLOW_6TUPLE_TBL*/
 #define IN_FLOW_6TUPLE_TBL
 #define IN_FLOW_6TUPLE_TBL_ADDRESS 0x80000
+#if defined(BLMPPE)
+#define IN_FLOW_6TUPLE_TBL_NUM     8192
+#else
 #define IN_FLOW_6TUPLE_TBL_NUM     2048
+#endif
 #define IN_FLOW_6TUPLE_TBL_INC     0x40
 #define IN_FLOW_6TUPLE_TBL_TYPE    REG_TYPE_RW
 #define IN_FLOW_6TUPLE_TBL_DEFAULT 0x0

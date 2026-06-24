@@ -1288,7 +1288,11 @@ union in_l3_if_tbl_u {
 /*[table] HOST_TBL*/
 #define HOST_TBL
 #define HOST_TBL_ADDRESS 0x20000
+#if defined(BLMPPE)
+#define HOST_TBL_NUM     6144
+#else
 #define HOST_TBL_NUM     768
+#endif
 #define HOST_TBL_INC     0x10
 #define HOST_TBL_TYPE    REG_TYPE_RW
 #define HOST_TBL_DEFAULT 0x0
@@ -1348,7 +1352,11 @@ union host_tbl_u {
 /*[table] HOST_IPV6_TBL*/
 #define HOST_IPV6_TBL
 #define HOST_IPV6_TBL_ADDRESS 0x20000
+#if defined(BLMPPE)
+#define HOST_IPV6_TBL_NUM     3072
+#else
 #define HOST_IPV6_TBL_NUM     384
+#endif
 #define HOST_IPV6_TBL_INC     0x20
 #define HOST_IPV6_TBL_TYPE    REG_TYPE_RW
 #define HOST_IPV6_TBL_DEFAULT 0x0
@@ -1412,7 +1420,11 @@ union host_ipv6_tbl_u {
 /*[table] HOST_IPV4_MCAST_TBL*/
 #define HOST_IPV4_MCAST_TBL
 #define HOST_IPV4_MCAST_TBL_ADDRESS 0x20000
+#if defined(BLMPPE)
+#define HOST_IPV4_MCAST_TBL_NUM     3072
+#else
 #define HOST_IPV4_MCAST_TBL_NUM     384
+#endif
 #define HOST_IPV4_MCAST_TBL_INC     0x20
 #define HOST_IPV4_MCAST_TBL_TYPE    REG_TYPE_RW
 #define HOST_IPV4_MCAST_TBL_DEFAULT 0x0
@@ -1488,7 +1500,11 @@ union host_ipv4_mcast_tbl_u {
 /*[table] HOST_IPV6_MCAST_TBL*/
 #define HOST_IPV6_MCAST_TBL
 #define HOST_IPV6_MCAST_TBL_ADDRESS 0x20000
+#if defined(BLMPPE)
+#define HOST_IPV6_MCAST_TBL_NUM     1536
+#else
 #define HOST_IPV6_MCAST_TBL_NUM     192
+#endif
 #define HOST_IPV6_MCAST_TBL_INC     0x40
 #define HOST_IPV6_MCAST_TBL_TYPE    REG_TYPE_RW
 #define HOST_IPV6_MCAST_TBL_DEFAULT 0x0
@@ -1569,7 +1585,11 @@ union host_ipv6_mcast_tbl_u {
 /*[table] IN_NEXTHOP_TBL*/
 #define IN_NEXTHOP_TBL
 #define IN_NEXTHOP_TBL_ADDRESS 0x40000
+#if defined(BLMPPE)
+#define IN_NEXTHOP_TBL_NUM     2560
+#else
 #define IN_NEXTHOP_TBL_NUM     768
+#endif
 #define IN_NEXTHOP_TBL_INC     0x20
 #define IN_NEXTHOP_TBL_TYPE    REG_TYPE_RW
 #define IN_NEXTHOP_TBL_DEFAULT 0x0

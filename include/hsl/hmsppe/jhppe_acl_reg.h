@@ -38,7 +38,11 @@ union l2_dscp_pbit_map_tbl_u {
 /*[register] PRE_IPO_RULE_INNER_OUTER*/
 #define PRE_IPO_RULE_INNER_OUTER
 #define PRE_IPO_RULE_INNER_OUTER_ADDRESS 0x4500
+#if defined(BLMPPE)
+#define PRE_IPO_RULE_INNER_OUTER_NUM     64
+#else
 #define PRE_IPO_RULE_INNER_OUTER_NUM     16
+#endif
 #define PRE_IPO_RULE_INNER_OUTER_INC     0x4
 #define PRE_IPO_RULE_INNER_OUTER_TYPE    REG_TYPE_RW
 #define PRE_IPO_RULE_INNER_OUTER_DEFAULT 0x0

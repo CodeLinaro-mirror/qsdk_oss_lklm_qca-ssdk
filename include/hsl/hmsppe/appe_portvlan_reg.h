@@ -10,7 +10,11 @@
 /*[register] TPR_PORT_PARSING*/
 #define TPR_PORT_PARSING
 #define TPR_PORT_PARSING_ADDRESS 0x0
+#if defined(BLMPPE)
+#define TPR_PORT_PARSING_NUM     10
+#else
 #define TPR_PORT_PARSING_NUM     9
+#endif
 #define TPR_PORT_PARSING_INC     0x4
 #define TPR_PORT_PARSING_TYPE    REG_TYPE_RW
 #define TPR_PORT_PARSING_DEFAULT 0x0

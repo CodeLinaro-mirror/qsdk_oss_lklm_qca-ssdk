@@ -10,7 +10,11 @@
 /*[register] METER_CMPST_LENGTH_REG*/
 #define METER_CMPST_LENGTH_REG
 #define METER_CMPST_LENGTH_REG_ADDRESS 0x0
+#if defined(BLMPPE)
+#define METER_CMPST_LENGTH_REG_NUM     10
+#else
 #define METER_CMPST_LENGTH_REG_NUM     9
+#endif
 #define METER_CMPST_LENGTH_REG_INC     0x4
 #define METER_CMPST_LENGTH_REG_TYPE    REG_TYPE_RW
 #define METER_CMPST_LENGTH_REG_DEFAULT 0x0
@@ -79,7 +83,11 @@ union time_slot_reg_u {
 /*[table] IN_ACL_METER_CFG_TBL*/
 #define IN_ACL_METER_CFG_TBL
 #define IN_ACL_METER_CFG_TBL_ADDRESS 0x4000
+#if defined(BLMPPE)
+#define IN_ACL_METER_CFG_TBL_NUM     512
+#else
 #define IN_ACL_METER_CFG_TBL_NUM     128
+#endif
 #define IN_ACL_METER_CFG_TBL_INC     0x20
 #define IN_ACL_METER_CFG_TBL_TYPE    REG_TYPE_RW
 #define IN_ACL_METER_CFG_TBL_DEFAULT 0x0
@@ -335,7 +343,11 @@ union in_acl_meter_cfg_tbl_u {
 /*[table] IN_ACL_METER_CRDT_TBL*/
 #define IN_ACL_METER_CRDT_TBL
 #define IN_ACL_METER_CRDT_TBL_ADDRESS 0x8000
+#if defined(BLMPPE)
+#define IN_ACL_METER_CRDT_TBL_NUM     512
+#else
 #define IN_ACL_METER_CRDT_TBL_NUM     128
+#endif
 #define IN_ACL_METER_CRDT_TBL_INC     0x10
 #define IN_ACL_METER_CRDT_TBL_TYPE    REG_TYPE_RW
 #define IN_ACL_METER_CRDT_TBL_DEFAULT 0x0
@@ -363,7 +375,11 @@ union in_acl_meter_crdt_tbl_u {
 /*[table] IN_PORT_METER_CFG_TBL*/
 #define IN_PORT_METER_CFG_TBL
 #define IN_PORT_METER_CFG_TBL_ADDRESS 0xc000
+#if defined(BLMPPE)
+#define IN_PORT_METER_CFG_TBL_NUM     10
+#else
 #define IN_PORT_METER_CFG_TBL_NUM     9
+#endif
 #define IN_PORT_METER_CFG_TBL_INC     0x10
 #define IN_PORT_METER_CFG_TBL_TYPE    REG_TYPE_RW
 #define IN_PORT_METER_CFG_TBL_DEFAULT 0x0
@@ -550,7 +566,11 @@ union in_port_meter_cfg_tbl_u {
 /*[table] IN_PORT_METER_CRDT_TBL*/
 #define IN_PORT_METER_CRDT_TBL
 #define IN_PORT_METER_CRDT_TBL_ADDRESS 0xd000
+#if defined(BLMPPE)
+#define IN_PORT_METER_CRDT_TBL_NUM     10
+#else
 #define IN_PORT_METER_CRDT_TBL_NUM     9
+#endif
 #define IN_PORT_METER_CRDT_TBL_INC     0x10
 #define IN_PORT_METER_CRDT_TBL_TYPE    REG_TYPE_RW
 #define IN_PORT_METER_CRDT_TBL_DEFAULT 0x0
@@ -578,7 +598,11 @@ union in_port_meter_crdt_tbl_u {
 /*[table] IN_PORT_METER_CNT_TBL*/
 #define IN_PORT_METER_CNT_TBL
 #define IN_PORT_METER_CNT_TBL_ADDRESS 0xe000
+#if defined(BLMPPE)
+#define IN_PORT_METER_CNT_TBL_NUM     30
+#else
 #define IN_PORT_METER_CNT_TBL_NUM     27
+#endif
 #define IN_PORT_METER_CNT_TBL_INC     0x10
 #define IN_PORT_METER_CNT_TBL_TYPE    REG_TYPE_RW
 #define IN_PORT_METER_CNT_TBL_DEFAULT 0x0
@@ -608,7 +632,11 @@ union in_port_meter_cnt_tbl_u {
 /*[table] IN_ACL_METER_CNT_TBL*/
 #define IN_ACL_METER_CNT_TBL
 #define IN_ACL_METER_CNT_TBL_ADDRESS 0x10000
+#if defined(BLMPPE)
+#define IN_ACL_METER_CNT_TBL_NUM     1536
+#else
 #define IN_ACL_METER_CNT_TBL_NUM     384
+#endif
 #define IN_ACL_METER_CNT_TBL_INC     0x10
 #define IN_ACL_METER_CNT_TBL_TYPE    REG_TYPE_RW
 #define IN_ACL_METER_CNT_TBL_DEFAULT 0x0
@@ -668,7 +696,11 @@ union pc_global_cnt_tbl_u {
 /*[table] DROP_CPU_CNT_TBL*/
 #define DROP_CPU_CNT_TBL
 #define DROP_CPU_CNT_TBL_ADDRESS 0x60000
+#if defined(BLMPPE)
+#define DROP_CPU_CNT_TBL_NUM     1536
+#else
 #define DROP_CPU_CNT_TBL_NUM     1408
+#endif
 #define DROP_CPU_CNT_TBL_INC     0x10
 #define DROP_CPU_CNT_TBL_TYPE    REG_TYPE_RW
 #define DROP_CPU_CNT_TBL_DEFAULT 0x0
@@ -698,7 +730,11 @@ union drop_cpu_cnt_tbl_u {
 /*[table] PORT_TX_DROP_CNT_TBL*/
 #define PORT_TX_DROP_CNT_TBL
 #define PORT_TX_DROP_CNT_TBL_ADDRESS 0x7d000
+#if defined(BLMPPE)
+#define PORT_TX_DROP_CNT_TBL_NUM     10
+#else
 #define PORT_TX_DROP_CNT_TBL_NUM     9
+#endif
 #define PORT_TX_DROP_CNT_TBL_INC     0x10
 #define PORT_TX_DROP_CNT_TBL_TYPE    REG_TYPE_RW
 #define PORT_TX_DROP_CNT_TBL_DEFAULT 0x0

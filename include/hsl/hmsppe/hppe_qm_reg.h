@@ -335,13 +335,24 @@ union mcast_priority_map6_u {
 	/*[field] CLASS*/
 	#define MCAST_PRIORITY_MAP7_CLASS
 	#define MCAST_PRIORITY_MAP7_CLASS_OFFSET  0
+#if defined(BLMPPE)
+	#define MCAST_PRIORITY_MAP7_CLASS_LEN     2
+#else
 	#define MCAST_PRIORITY_MAP7_CLASS_LEN     1
+#endif
 	#define MCAST_PRIORITY_MAP7_CLASS_DEFAULT 0x0
 
+#if defined(BLMPPE)
+struct mcast_priority_map7 {
+	a_uint32_t  class:2;
+	a_uint32_t  _reserved0:30;
+};
+#else
 struct mcast_priority_map7 {
 	a_uint32_t  class:1;
 	a_uint32_t  _reserved0:31;
 };
+#endif
 
 union mcast_priority_map7_u {
 	a_uint32_t val;
@@ -1293,7 +1304,11 @@ union mul_p6_drop_cnt_tbl_u {
 /*[table] MUL_P7_DROP_CNT_TBL*/
 #define MUL_P7_DROP_CNT_TBL
 #define MUL_P7_DROP_CNT_TBL_ADDRESS 0x1f7000
+#if defined(BLMPPE)
+#define MUL_P7_DROP_CNT_TBL_NUM     12
+#else
 #define MUL_P7_DROP_CNT_TBL_NUM     6
+#endif
 #define MUL_P7_DROP_CNT_TBL_INC     0x10
 #define MUL_P7_DROP_CNT_TBL_TYPE    REG_TYPE_RW
 #define MUL_P7_DROP_CNT_TBL_DEFAULT 0x0

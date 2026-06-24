@@ -556,10 +556,18 @@ union fdb_tbl_rd_op_data2_u {
 /*[register] PORT_BRIDGE_CTRL*/
 #define PORT_BRIDGE_CTRL
 #define PORT_BRIDGE_CTRL_ADDRESS 0x300
+#if defined(BLMPPE)
+#define PORT_BRIDGE_CTRL_NUM     10
+#else
 #define PORT_BRIDGE_CTRL_NUM     9
+#endif
 #define PORT_BRIDGE_CTRL_INC     0x4
 #define PORT_BRIDGE_CTRL_TYPE    REG_TYPE_RW
+#if defined(BLMPPE)
+#define PORT_BRIDGE_CTRL_DEFAULT 0xBff09
+#else
 #define PORT_BRIDGE_CTRL_DEFAULT 0x5ff09
+#endif
 	/*[field] NEW_ADDR_LRN_EN*/
 	#define PORT_BRIDGE_CTRL_NEW_ADDR_LRN_EN
 	#define PORT_BRIDGE_CTRL_NEW_ADDR_LRN_EN_OFFSET  0
@@ -583,19 +591,45 @@ union fdb_tbl_rd_op_data2_u {
 	/*[field] PORT_ISOLATION_BITMAP*/
 	#define PORT_BRIDGE_CTRL_PORT_ISOLATION_BITMAP
 	#define PORT_BRIDGE_CTRL_PORT_ISOLATION_BITMAP_OFFSET  8
+#if defined(BLMPPE)
+	#define PORT_BRIDGE_CTRL_PORT_ISOLATION_BITMAP_LEN     10
+	#define PORT_BRIDGE_CTRL_PORT_ISOLATION_BITMAP_DEFAULT 0x3ff
+#else
 	#define PORT_BRIDGE_CTRL_PORT_ISOLATION_BITMAP_LEN     9
 	#define PORT_BRIDGE_CTRL_PORT_ISOLATION_BITMAP_DEFAULT 0x1ff
+#endif
 	/*[field] TXMAC_EN*/
 	#define PORT_BRIDGE_CTRL_TXMAC_EN
+#if defined(BLMPPE)
+	#define PORT_BRIDGE_CTRL_TXMAC_EN_OFFSET  18
+#else
 	#define PORT_BRIDGE_CTRL_TXMAC_EN_OFFSET  17
+#endif
 	#define PORT_BRIDGE_CTRL_TXMAC_EN_LEN     1
 	#define PORT_BRIDGE_CTRL_TXMAC_EN_DEFAULT 0x0
 	/*[field] PROMISC_EN*/
 	#define PORT_BRIDGE_CTRL_PROMISC_EN
+#if defined(BLMPPE)
+	#define PORT_BRIDGE_CTRL_PROMISC_EN_OFFSET  19
+#else
 	#define PORT_BRIDGE_CTRL_PROMISC_EN_OFFSET  18
+#endif
 	#define PORT_BRIDGE_CTRL_PROMISC_EN_LEN     1
 	#define PORT_BRIDGE_CTRL_PROMISC_EN_DEFAULT 0x1
 
+#if defined(BLMPPE)
+struct port_bridge_ctrl {
+	a_uint32_t  new_addr_lrn_en:1;
+	a_uint32_t  new_addr_fwd_cmd:2;
+	a_uint32_t  station_move_lrn_en:1;
+	a_uint32_t  station_move_fwd_cmd:2;
+	a_uint32_t  _reserved0:2;
+	a_uint32_t  port_isolation_bitmap:10;
+	a_uint32_t  txmac_en:1;
+	a_uint32_t  promisc_en:1;
+	a_uint32_t  _reserved1:12;
+};
+#else
 struct port_bridge_ctrl {
 	a_uint32_t  new_addr_lrn_en:1;
 	a_uint32_t  new_addr_fwd_cmd:2;
@@ -607,6 +641,7 @@ struct port_bridge_ctrl {
 	a_uint32_t  promisc_en:1;
 	a_uint32_t  _reserved1:13;
 };
+#endif
 
 union port_bridge_ctrl_u {
 	a_uint32_t val;
@@ -616,7 +651,11 @@ union port_bridge_ctrl_u {
 /*[register] PORT_LRN_LIMIT_CTRL*/
 #define PORT_LRN_LIMIT_CTRL
 #define PORT_LRN_LIMIT_CTRL_ADDRESS 0x400
+#if defined(BLMPPE)
+#define PORT_LRN_LIMIT_CTRL_NUM     10
+#else
 #define PORT_LRN_LIMIT_CTRL_NUM     9
+#endif
 #define PORT_LRN_LIMIT_CTRL_INC     0x4
 #define PORT_LRN_LIMIT_CTRL_TYPE    REG_TYPE_RW
 #define PORT_LRN_LIMIT_CTRL_DEFAULT 0x1800
@@ -651,7 +690,11 @@ union port_lrn_limit_ctrl_u {
 /*[register] PORT_LRN_LIMIT_COUNTER*/
 #define PORT_LRN_LIMIT_COUNTER
 #define PORT_LRN_LIMIT_COUNTER_ADDRESS 0x500
+#if defined(BLMPPE)
+#define PORT_LRN_LIMIT_COUNTER_NUM     10
+#else
 #define PORT_LRN_LIMIT_COUNTER_NUM     9
+#endif
 #define PORT_LRN_LIMIT_COUNTER_INC     0x4
 #define PORT_LRN_LIMIT_COUNTER_TYPE    REG_TYPE_RO
 #define PORT_LRN_LIMIT_COUNTER_DEFAULT 0x0

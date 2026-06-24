@@ -10,7 +10,11 @@
 /*[register] PORT_PARSING_REG*/
 #define PORT_PARSING_REG
 #define PORT_PARSING_REG_ADDRESS 0x0
+#if defined(BLMPPE)
+#define PORT_PARSING_REG_NUM     10
+#else
 #define PORT_PARSING_REG_NUM     9
+#endif
 #define PORT_PARSING_REG_INC     0x4
 #define PORT_PARSING_REG_TYPE    REG_TYPE_RW
 #define PORT_PARSING_REG_DEFAULT 0x0
@@ -96,7 +100,11 @@ union bridge_config_u {
 /*[register] PORT_DEF_VID*/
 #define PORT_DEF_VID
 #define PORT_DEF_VID_ADDRESS 0x10
+#if defined(BLMPPE)
+#define PORT_DEF_VID_NUM     10
+#else
 #define PORT_DEF_VID_NUM     9
+#endif
 #define PORT_DEF_VID_INC     0x4
 #define PORT_DEF_VID_TYPE    REG_TYPE_RW
 #define PORT_DEF_VID_DEFAULT 0x0
@@ -138,7 +146,11 @@ union port_def_vid_u {
 /*[register] PORT_DEF_PCP*/
 #define PORT_DEF_PCP
 #define PORT_DEF_PCP_ADDRESS 0x50
+#if defined(BLMPPE)
+#define PORT_DEF_PCP_NUM     10
+#else
 #define PORT_DEF_PCP_NUM     9
+#endif
 #define PORT_DEF_PCP_INC     0x4
 #define PORT_DEF_PCP_TYPE    REG_TYPE_RW
 #define PORT_DEF_PCP_DEFAULT 0x0
@@ -179,7 +191,11 @@ union port_def_pcp_u {
 /*[register] PORT_VLAN_CONFIG*/
 #define PORT_VLAN_CONFIG
 #define PORT_VLAN_CONFIG_ADDRESS 0x90
+#if defined(BLMPPE)
+#define PORT_VLAN_CONFIG_NUM     10
+#else
 #define PORT_VLAN_CONFIG_NUM     9
+#endif
 #define PORT_VLAN_CONFIG_INC     0x4
 #define PORT_VLAN_CONFIG_TYPE    REG_TYPE_RW
 #define PORT_VLAN_CONFIG_DEFAULT 0x0
@@ -250,164 +266,437 @@ union port_vlan_config_u {
 	/*[field] PORT_BITMAP reuse PORT_TYPE[0]*/
 	#define XLT_RULE_TBL_PORT_BITMAP
 	#define XLT_RULE_TBL_PORT_BITMAP_OFFSET  1
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_PORT_BITMAP_LEN     10
+#else
 	#define XLT_RULE_TBL_PORT_BITMAP_LEN     9
+#endif
 	#define XLT_RULE_TBL_PORT_BITMAP_DEFAULT 0x0
 	/*[field] PORT_VP_ID reuse PORT_TYPE[1]*/
 	#define XLT_RULE_TBL_PORT_VP_ID
 	#define XLT_RULE_TBL_PORT_VP_ID_OFFSET  1
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_PORT_VP_ID_LEN     10
+#else
 	#define XLT_RULE_TBL_PORT_VP_ID_LEN     9
+#endif
 	#define XLT_RULE_TBL_PORT_VP_ID_DEFAULT 0x0
 	/*[field] VP_PROFILE reuse PORT_TYPE[2]*/
 	#define XLT_RULE_TBL_VP_PROFILE
 	#define XLT_RULE_TBL_VP_PROFILE_OFFSET  1
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_VP_PROFILE_LEN     10
+#else
 	#define XLT_RULE_TBL_VP_PROFILE_LEN     9
+#endif
 	#define XLT_RULE_TBL_VP_PROFILE_DEFAULT 0x0
 	/*[field] GEM_PORT_ID reuse PORT_TYPE[3]*/
 	#define XLT_RULE_TBL_GEM_PORT_ID
 	#define XLT_RULE_TBL_GEM_PORT_ID_OFFSET  1
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_GEM_PORT_ID_LEN     10
+#else
 	#define XLT_RULE_TBL_GEM_PORT_ID_LEN     9
+#endif
 	#define XLT_RULE_TBL_GEM_PORT_ID_DEFAULT 0x0
 	/*[field] SKEY_FMT*/
 	#define XLT_RULE_TBL_SKEY_FMT
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_SKEY_FMT_OFFSET  11
+#else
 	#define XLT_RULE_TBL_SKEY_FMT_OFFSET  10
+#endif
 	#define XLT_RULE_TBL_SKEY_FMT_LEN     3
 	#define XLT_RULE_TBL_SKEY_FMT_DEFAULT 0x0
 	/*[field] SKEY_VID_INCL*/
 	#define XLT_RULE_TBL_SKEY_VID_INCL
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_SKEY_VID_INCL_OFFSET  14
+#else
 	#define XLT_RULE_TBL_SKEY_VID_INCL_OFFSET  13
+#endif
 	#define XLT_RULE_TBL_SKEY_VID_INCL_LEN     1
 	#define XLT_RULE_TBL_SKEY_VID_INCL_DEFAULT 0x0
 	/*[field] SKEY_VID*/
 	#define XLT_RULE_TBL_SKEY_VID
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_SKEY_VID_OFFSET  15
+#else
 	#define XLT_RULE_TBL_SKEY_VID_OFFSET  14
+#endif
 	#define XLT_RULE_TBL_SKEY_VID_LEN     12
 	#define XLT_RULE_TBL_SKEY_VID_DEFAULT 0x0
 	/*[field] SKEY_PCP_INCL*/
 	#define XLT_RULE_TBL_SKEY_PCP_INCL
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_SKEY_PCP_INCL_OFFSET  27
+#else
 	#define XLT_RULE_TBL_SKEY_PCP_INCL_OFFSET  26
+#endif
 	#define XLT_RULE_TBL_SKEY_PCP_INCL_LEN     1
 	#define XLT_RULE_TBL_SKEY_PCP_INCL_DEFAULT 0x0
 	/*[field] SKEY_PCP*/
 	#define XLT_RULE_TBL_SKEY_PCP
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_SKEY_PCP_OFFSET  28
+#else
 	#define XLT_RULE_TBL_SKEY_PCP_OFFSET  27
+#endif
 	#define XLT_RULE_TBL_SKEY_PCP_LEN     3
 	#define XLT_RULE_TBL_SKEY_PCP_DEFAULT 0x0
 	/*[field] SKEY_DEI_INCL*/
 	#define XLT_RULE_TBL_SKEY_DEI_INCL
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_SKEY_DEI_INCL_OFFSET  31
+#else
 	#define XLT_RULE_TBL_SKEY_DEI_INCL_OFFSET  30
+#endif
 	#define XLT_RULE_TBL_SKEY_DEI_INCL_LEN     1
 	#define XLT_RULE_TBL_SKEY_DEI_INCL_DEFAULT 0x0
 	/*[field] SKEY_DEI*/
 	#define XLT_RULE_TBL_SKEY_DEI
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_SKEY_DEI_OFFSET  32
+#else
 	#define XLT_RULE_TBL_SKEY_DEI_OFFSET  31
+#endif
 	#define XLT_RULE_TBL_SKEY_DEI_LEN     1
 	#define XLT_RULE_TBL_SKEY_DEI_DEFAULT 0x0
 	/*[field] CKEY_FMT*/
 	#define XLT_RULE_TBL_CKEY_FMT
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_CKEY_FMT_OFFSET  33
+#else
 	#define XLT_RULE_TBL_CKEY_FMT_OFFSET  32
+#endif
 	#define XLT_RULE_TBL_CKEY_FMT_LEN     3
 	#define XLT_RULE_TBL_CKEY_FMT_DEFAULT 0x0
 	/*[field] CKEY_VID_INCL*/
 	#define XLT_RULE_TBL_CKEY_VID_INCL
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_CKEY_VID_INCL_OFFSET  36
+#else
 	#define XLT_RULE_TBL_CKEY_VID_INCL_OFFSET  35
+#endif
 	#define XLT_RULE_TBL_CKEY_VID_INCL_LEN     1
 	#define XLT_RULE_TBL_CKEY_VID_INCL_DEFAULT 0x0
 	/*[field] CKEY_VID*/
 	#define XLT_RULE_TBL_CKEY_VID
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_CKEY_VID_OFFSET  37
+#else
 	#define XLT_RULE_TBL_CKEY_VID_OFFSET  36
+#endif
 	#define XLT_RULE_TBL_CKEY_VID_LEN     12
 	#define XLT_RULE_TBL_CKEY_VID_DEFAULT 0x0
 	/*[field] CKEY_PCP_INCL*/
 	#define XLT_RULE_TBL_CKEY_PCP_INCL
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_CKEY_PCP_INCL_OFFSET  49
+#else
 	#define XLT_RULE_TBL_CKEY_PCP_INCL_OFFSET  48
+#endif
 	#define XLT_RULE_TBL_CKEY_PCP_INCL_LEN     1
 	#define XLT_RULE_TBL_CKEY_PCP_INCL_DEFAULT 0x0
 	/*[field] CKEY_PCP*/
 	#define XLT_RULE_TBL_CKEY_PCP
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_CKEY_PCP_OFFSET  50
+#else
 	#define XLT_RULE_TBL_CKEY_PCP_OFFSET  49
+#endif
 	#define XLT_RULE_TBL_CKEY_PCP_LEN     3
 	#define XLT_RULE_TBL_CKEY_PCP_DEFAULT 0x0
 	/*[field] CKEY_DEI_INCL*/
 	#define XLT_RULE_TBL_CKEY_DEI_INCL
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_CKEY_DEI_INCL_OFFSET  53
+#else
 	#define XLT_RULE_TBL_CKEY_DEI_INCL_OFFSET  52
+#endif
 	#define XLT_RULE_TBL_CKEY_DEI_INCL_LEN     1
 	#define XLT_RULE_TBL_CKEY_DEI_INCL_DEFAULT 0x0
 	/*[field] CKEY_DEI*/
 	#define XLT_RULE_TBL_CKEY_DEI
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_CKEY_DEI_OFFSET  54
+#else
 	#define XLT_RULE_TBL_CKEY_DEI_OFFSET  53
+#endif
 	#define XLT_RULE_TBL_CKEY_DEI_LEN     1
 	#define XLT_RULE_TBL_CKEY_DEI_DEFAULT 0x0
 	/*[field] VNI_RESV_INCL*/
 	#define XLT_RULE_TBL_VNI_RESV_INCL
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_VNI_RESV_INCL_OFFSET  55
+#else
 	#define XLT_RULE_TBL_VNI_RESV_INCL_OFFSET  54
+#endif
 	#define XLT_RULE_TBL_VNI_RESV_INCL_LEN     1
 	#define XLT_RULE_TBL_VNI_RESV_INCL_DEFAULT 0x0
 	/*[field] VNI_RESV_TYPE*/
 	#define XLT_RULE_TBL_VNI_RESV_TYPE
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_VNI_RESV_TYPE_OFFSET  56
+#else
 	#define XLT_RULE_TBL_VNI_RESV_TYPE_OFFSET  55
+#endif
 	#define XLT_RULE_TBL_VNI_RESV_TYPE_LEN     1
 	#define XLT_RULE_TBL_VNI_RESV_TYPE_DEFAULT 0x0
 	/*[field] VNI_RESV*/
 	#define XLT_RULE_TBL_VNI_RESV
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_VNI_RESV_OFFSET  57
+#else
 	#define XLT_RULE_TBL_VNI_RESV_OFFSET  56
+#endif
 	#define XLT_RULE_TBL_VNI_RESV_LEN     32
 	#define XLT_RULE_TBL_VNI_RESV_DEFAULT 0x0
 	/*[field] FRM_TYPE_INCL*/
 	#define XLT_RULE_TBL_FRM_TYPE_INCL
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_FRM_TYPE_INCL_OFFSET  89
+#else
 	#define XLT_RULE_TBL_FRM_TYPE_INCL_OFFSET  88
+#endif
 	#define XLT_RULE_TBL_FRM_TYPE_INCL_LEN     1
 	#define XLT_RULE_TBL_FRM_TYPE_INCL_DEFAULT 0x0
 	/*[field] FRM_TYPE*/
 	#define XLT_RULE_TBL_FRM_TYPE
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_FRM_TYPE_OFFSET  90
+#else
 	#define XLT_RULE_TBL_FRM_TYPE_OFFSET  89
+#endif
 	#define XLT_RULE_TBL_FRM_TYPE_LEN     2
 	#define XLT_RULE_TBL_FRM_TYPE_DEFAULT 0x0
 	/*[field] PROT_INCL*/
 	#define XLT_RULE_TBL_PROT_INCL
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_PROT_INCL_OFFSET  92
+#else
 	#define XLT_RULE_TBL_PROT_INCL_OFFSET  91
+#endif
 	#define XLT_RULE_TBL_PROT_INCL_LEN     1
 	#define XLT_RULE_TBL_PROT_INCL_DEFAULT 0x0
 	/*[field] PROT_VALUE*/
 	#define XLT_RULE_TBL_PROT_VALUE
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_PROT_VALUE_OFFSET  93
+#else
 	#define XLT_RULE_TBL_PROT_VALUE_OFFSET  92
+#endif
 	#define XLT_RULE_TBL_PROT_VALUE_LEN     16
 	#define XLT_RULE_TBL_PROT_VALUE_DEFAULT 0x0
 	/*[field] PORT_TYPE*/
 	#define XLT_RULE_TBL_PORT_TYPE
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_PORT_TYPE_OFFSET  109
+#else
 	#define XLT_RULE_TBL_PORT_TYPE_OFFSET  108
+#endif
 	#define XLT_RULE_TBL_PORT_TYPE_LEN     2
 	#define XLT_RULE_TBL_PORT_TYPE_DEFAULT 0x0
 	/*[field] STPID_INCL*/
 	#define XLT_RULE_TBL_STPID_INCL
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_STPID_INCL_OFFSET  111
+#else
 	#define XLT_RULE_TBL_STPID_INCL_OFFSET  110
+#endif
 	#define XLT_RULE_TBL_STPID_INCL_LEN     1
 	#define XLT_RULE_TBL_STPID_INCL_DEFAULT 0x0
 	/*[field] STPID_INDEX*/
 	#define XLT_RULE_TBL_STPID_INDEX
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_STPID_INDEX_OFFSET  112
+#else
 	#define XLT_RULE_TBL_STPID_INDEX_OFFSET  111
+#endif
 	#define XLT_RULE_TBL_STPID_INDEX_LEN     2
 	#define XLT_RULE_TBL_STPID_INDEX_DEFAULT 0x0
 	/*[field] CTPID_INCL*/
 	#define XLT_RULE_TBL_CTPID_INCL
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_CTPID_INCL_OFFSET  114
+#else
 	#define XLT_RULE_TBL_CTPID_INCL_OFFSET  113
+#endif
 	#define XLT_RULE_TBL_CTPID_INCL_LEN     1
 	#define XLT_RULE_TBL_CTPID_INCL_DEFAULT 0x0
 	/*[field] CTPID_INDEX*/
 	#define XLT_RULE_TBL_CTPID_INDEX
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_CTPID_INDEX_OFFSET  115
+#else
 	#define XLT_RULE_TBL_CTPID_INDEX_OFFSET  114
+#endif
 	#define XLT_RULE_TBL_CTPID_INDEX_LEN     2
 	#define XLT_RULE_TBL_CTPID_INDEX_DEFAULT 0x0
 	/*[field] DHCP_TYPE*/
 	#define XLT_RULE_TBL_DHCP_TYPE
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_DHCP_TYPE_OFFSET  117
+#else
 	#define XLT_RULE_TBL_DHCP_TYPE_OFFSET  116
+#endif
 	#define XLT_RULE_TBL_DHCP_TYPE_LEN     3
 	#define XLT_RULE_TBL_DHCP_TYPE_DEFAULT 0x0
 	/*[field] MC_TYPE*/
 	#define XLT_RULE_TBL_MC_TYPE
+#if defined(BLMPPE)
+	#define XLT_RULE_TBL_MC_TYPE_OFFSET  120
+#else
 	#define XLT_RULE_TBL_MC_TYPE_OFFSET  119
+#endif
 	#define XLT_RULE_TBL_MC_TYPE_LEN     3
 	#define XLT_RULE_TBL_MC_TYPE_DEFAULT 0x0
 
+#if defined(BLMPPE)
+struct xlt_rule_tbl_0 {
+	a_uint32_t  valid:1;
+	a_uint32_t  port_bitmap:10;
+	a_uint32_t  skey_fmt:3;
+	a_uint32_t  skey_vid_incl:1;
+	a_uint32_t  skey_vid:12;
+	a_uint32_t  skey_pcp_incl:1;
+	a_uint32_t  skey_pcp:3;
+	a_uint32_t  skey_dei_incl:1;
+	a_uint32_t  skey_dei:1;
+	a_uint32_t  ckey_fmt:3;
+	a_uint32_t  ckey_vid_incl:1;
+	a_uint32_t  ckey_vid:12;
+	a_uint32_t  ckey_pcp_incl:1;
+	a_uint32_t  ckey_pcp:3;
+	a_uint32_t  ckey_dei_incl:1;
+	a_uint32_t  ckey_dei:1;
+	a_uint32_t  vni_resv_incl:1;
+	a_uint32_t  vni_resv_type:1;
+	a_uint32_t  vni_resv_0:7;
+	a_uint32_t  vni_resv_1:25;
+	a_uint32_t  frm_type_incl:1;
+	a_uint32_t  frm_type:2;
+	a_uint32_t  prot_incl:1;
+	a_uint32_t  prot_value_0:3;
+	a_uint32_t  prot_value_1:13;
+	a_uint32_t  port_type:2;
+	a_uint32_t  stpid_incl:1;
+	a_uint32_t  stpid_index:2;
+	a_uint32_t  ctpid_incl:1;
+	a_uint32_t  ctpid_index:2;
+	a_uint32_t  dhcp_type:3;
+	a_uint32_t  mc_type:3;
+	a_uint32_t  _reserved0:5;
+};
+
+struct xlt_rule_tbl_1 {
+	a_uint32_t  valid:1;
+	a_uint32_t  port_vp_id:10;
+	a_uint32_t  skey_fmt:3;
+	a_uint32_t  skey_vid_incl:1;
+	a_uint32_t  skey_vid:12;
+	a_uint32_t  skey_pcp_incl:1;
+	a_uint32_t  skey_pcp:3;
+	a_uint32_t  skey_dei_incl:1;
+	a_uint32_t  skey_dei:1;
+	a_uint32_t  ckey_fmt:3;
+	a_uint32_t  ckey_vid_incl:1;
+	a_uint32_t  ckey_vid:12;
+	a_uint32_t  ckey_pcp_incl:1;
+	a_uint32_t  ckey_pcp:3;
+	a_uint32_t  ckey_dei_incl:1;
+	a_uint32_t  ckey_dei:1;
+	a_uint32_t  vni_resv_incl:1;
+	a_uint32_t  vni_resv_type:1;
+	a_uint32_t  vni_resv_0:7;
+	a_uint32_t  vni_resv_1:25;
+	a_uint32_t  frm_type_incl:1;
+	a_uint32_t  frm_type:2;
+	a_uint32_t  prot_incl:1;
+	a_uint32_t  prot_value_0:3;
+	a_uint32_t  prot_value_1:13;
+	a_uint32_t  port_type:2;
+	a_uint32_t  stpid_incl:1;
+	a_uint32_t  stpid_index:2;
+	a_uint32_t  ctpid_incl:1;
+	a_uint32_t  ctpid_index:2;
+	a_uint32_t  dhcp_type:3;
+	a_uint32_t  mc_type:3;
+	a_uint32_t  _reserved0:5;
+};
+
+struct xlt_rule_tbl_2 {
+	a_uint32_t  valid:1;
+	a_uint32_t  vp_profile:10;
+	a_uint32_t  skey_fmt:3;
+	a_uint32_t  skey_vid_incl:1;
+	a_uint32_t  skey_vid:12;
+	a_uint32_t  skey_pcp_incl:1;
+	a_uint32_t  skey_pcp:3;
+	a_uint32_t  skey_dei_incl:1;
+	a_uint32_t  skey_dei:1;
+	a_uint32_t  ckey_fmt:3;
+	a_uint32_t  ckey_vid_incl:1;
+	a_uint32_t  ckey_vid:12;
+	a_uint32_t  ckey_pcp_incl:1;
+	a_uint32_t  ckey_pcp:3;
+	a_uint32_t  ckey_dei_incl:1;
+	a_uint32_t  ckey_dei:1;
+	a_uint32_t  vni_resv_incl:1;
+	a_uint32_t  vni_resv_type:1;
+	a_uint32_t  vni_resv_0:7;
+	a_uint32_t  vni_resv_1:25;
+	a_uint32_t  frm_type_incl:1;
+	a_uint32_t  frm_type:2;
+	a_uint32_t  prot_incl:1;
+	a_uint32_t  prot_value_0:3;
+	a_uint32_t  prot_value_1:13;
+	a_uint32_t  port_type:2;
+	a_uint32_t  stpid_incl:1;
+	a_uint32_t  stpid_index:2;
+	a_uint32_t  ctpid_incl:1;
+	a_uint32_t  ctpid_index:2;
+	a_uint32_t  dhcp_type:3;
+	a_uint32_t  mc_type:3;
+	a_uint32_t  _reserved0:5;
+};
+
+struct xlt_rule_tbl_3 {
+	a_uint32_t  valid:1;
+	a_uint32_t  gem_port_id:10;
+	a_uint32_t  skey_fmt:3;
+	a_uint32_t  skey_vid_incl:1;
+	a_uint32_t  skey_vid:12;
+	a_uint32_t  skey_pcp_incl:1;
+	a_uint32_t  skey_pcp:3;
+	a_uint32_t  skey_dei_incl:1;
+	a_uint32_t  skey_dei:1;
+	a_uint32_t  ckey_fmt:3;
+	a_uint32_t  ckey_vid_incl:1;
+	a_uint32_t  ckey_vid:12;
+	a_uint32_t  ckey_pcp_incl:1;
+	a_uint32_t  ckey_pcp:3;
+	a_uint32_t  ckey_dei_incl:1;
+	a_uint32_t  ckey_dei:1;
+	a_uint32_t  vni_resv_incl:1;
+	a_uint32_t  vni_resv_type:1;
+	a_uint32_t  vni_resv_0:7;
+	a_uint32_t  vni_resv_1:25;
+	a_uint32_t  frm_type_incl:1;
+	a_uint32_t  frm_type:2;
+	a_uint32_t  prot_incl:1;
+	a_uint32_t  prot_value_0:3;
+	a_uint32_t  prot_value_1:13;
+	a_uint32_t  port_type:2;
+	a_uint32_t  stpid_incl:1;
+	a_uint32_t  stpid_index:2;
+	a_uint32_t  ctpid_incl:1;
+	a_uint32_t  ctpid_index:2;
+	a_uint32_t  dhcp_type:3;
+	a_uint32_t  mc_type:3;
+	a_uint32_t  _reserved0:5;
+};
+#else
 struct xlt_rule_tbl_0 {
 	a_uint32_t  valid:1;
 	a_uint32_t  port_bitmap:9;
@@ -551,6 +840,7 @@ struct xlt_rule_tbl_3 {
 	a_uint32_t  mc_type:3;
 	a_uint32_t  _reserved0:6;
 };
+#endif
 
 union xlt_rule_tbl_u {
 	a_uint32_t val[4];
@@ -785,7 +1075,11 @@ union xlt_action_tbl_u {
 /*[register] PORT_EG_DEF_VID*/
 #define PORT_EG_DEF_VID
 #define PORT_EG_DEF_VID_ADDRESS 0x0
+#if defined(BLMPPE)
+#define PORT_EG_DEF_VID_NUM     10
+#else
 #define PORT_EG_DEF_VID_NUM     9
+#endif
 #define PORT_EG_DEF_VID_INC     0x4
 #define PORT_EG_DEF_VID_TYPE    REG_TYPE_RW
 #define PORT_EG_DEF_VID_DEFAULT 0x0
@@ -827,7 +1121,11 @@ union port_eg_def_vid_u {
 /*[register] PORT_EG_VLAN*/
 #define PORT_EG_VLAN
 #define PORT_EG_VLAN_ADDRESS 0x40
+#if defined(BLMPPE)
+#define PORT_EG_VLAN_NUM     10
+#else
 #define PORT_EG_VLAN_NUM     9
+#endif
 #define PORT_EG_VLAN_INC     0x4
 #define PORT_EG_VLAN_TYPE    REG_TYPE_RW
 #define PORT_EG_VLAN_DEFAULT 0x34
@@ -981,13 +1279,24 @@ union eg_bridge_config_u {
 	/*[field] TAGGED_MODE_PORT_BITMAP*/
 	#define EG_VSI_TAG_TAGGED_MODE_PORT_BITMAP
 	#define EG_VSI_TAG_TAGGED_MODE_PORT_BITMAP_OFFSET  0
+#if defined(BLMPPE)
+	#define EG_VSI_TAG_TAGGED_MODE_PORT_BITMAP_LEN     20
+#else
 	#define EG_VSI_TAG_TAGGED_MODE_PORT_BITMAP_LEN     18
+#endif
 	#define EG_VSI_TAG_TAGGED_MODE_PORT_BITMAP_DEFAULT 0x0
 
+#if defined(BLMPPE)
+struct eg_vsi_tag {
+	a_uint32_t  tagged_mode_port_bitmap:20;
+	a_uint32_t  _reserved0:12;
+};
+#else
 struct eg_vsi_tag {
 	a_uint32_t  tagged_mode_port_bitmap:18;
 	a_uint32_t  _reserved0:14;
 };
+#endif
 
 union eg_vsi_tag_u {
 	a_uint32_t val;
@@ -1183,139 +1492,282 @@ union eg_vlan_xlt_action_u {
 	/*[field] PORT_BITMAP*/
 	#define EG_VLAN_XLT_RULE_PORT_BITMAP
 	#define EG_VLAN_XLT_RULE_PORT_BITMAP_OFFSET  1
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_PORT_BITMAP_LEN     10
+#else
 	#define EG_VLAN_XLT_RULE_PORT_BITMAP_LEN     9
+#endif
 	#define EG_VLAN_XLT_RULE_PORT_BITMAP_DEFAULT 0x0
 	/*[field] VSI_INCL*/
 	#define EG_VLAN_XLT_RULE_VSI_INCL
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_VSI_INCL_OFFSET  11
+#else
 	#define EG_VLAN_XLT_RULE_VSI_INCL_OFFSET  10
+#endif
 	#define EG_VLAN_XLT_RULE_VSI_INCL_LEN     1
 	#define EG_VLAN_XLT_RULE_VSI_INCL_DEFAULT 0x0
 	/*[field] VSI*/
 	#define EG_VLAN_XLT_RULE_VSI
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_VSI_OFFSET  12
+#else
 	#define EG_VLAN_XLT_RULE_VSI_OFFSET  11
+#endif
 	#define EG_VLAN_XLT_RULE_VSI_LEN     6
 	#define EG_VLAN_XLT_RULE_VSI_DEFAULT 0x0
 	/*[field] VSI_VALID*/
 	#define EG_VLAN_XLT_RULE_VSI_VALID
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_VSI_VALID_OFFSET  18
+#else
 	#define EG_VLAN_XLT_RULE_VSI_VALID_OFFSET  17
+#endif
 	#define EG_VLAN_XLT_RULE_VSI_VALID_LEN     1
 	#define EG_VLAN_XLT_RULE_VSI_VALID_DEFAULT 0x0
 	/*[field] SKEY_FMT*/
 	#define EG_VLAN_XLT_RULE_SKEY_FMT
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_SKEY_FMT_OFFSET  19
+#else
 	#define EG_VLAN_XLT_RULE_SKEY_FMT_OFFSET  18
+#endif
 	#define EG_VLAN_XLT_RULE_SKEY_FMT_LEN     3
 	#define EG_VLAN_XLT_RULE_SKEY_FMT_DEFAULT 0x0
 	/*[field] SKEY_VID_INCL*/
 	#define EG_VLAN_XLT_RULE_SKEY_VID_INCL
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_SKEY_VID_INCL_OFFSET  22
+#else
 	#define EG_VLAN_XLT_RULE_SKEY_VID_INCL_OFFSET  21
+#endif
 	#define EG_VLAN_XLT_RULE_SKEY_VID_INCL_LEN     1
 	#define EG_VLAN_XLT_RULE_SKEY_VID_INCL_DEFAULT 0x0
 	/*[field] SKEY_VID*/
 	#define EG_VLAN_XLT_RULE_SKEY_VID
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_SKEY_VID_OFFSET  23
+#else
 	#define EG_VLAN_XLT_RULE_SKEY_VID_OFFSET  22
+#endif
 	#define EG_VLAN_XLT_RULE_SKEY_VID_LEN     12
 	#define EG_VLAN_XLT_RULE_SKEY_VID_DEFAULT 0x0
 	/*[field] SKEY_PCP_INCL*/
 	#define EG_VLAN_XLT_RULE_SKEY_PCP_INCL
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_SKEY_PCP_INCL_OFFSET  35
+#else
 	#define EG_VLAN_XLT_RULE_SKEY_PCP_INCL_OFFSET  34
+#endif
 	#define EG_VLAN_XLT_RULE_SKEY_PCP_INCL_LEN     1
 	#define EG_VLAN_XLT_RULE_SKEY_PCP_INCL_DEFAULT 0x0
 	/*[field] SKEY_PCP*/
 	#define EG_VLAN_XLT_RULE_SKEY_PCP
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_SKEY_PCP_OFFSET  36
+#else
 	#define EG_VLAN_XLT_RULE_SKEY_PCP_OFFSET  35
+#endif
 	#define EG_VLAN_XLT_RULE_SKEY_PCP_LEN     3
 	#define EG_VLAN_XLT_RULE_SKEY_PCP_DEFAULT 0x0
 	/*[field] SKEY_DEI_INCL*/
 	#define EG_VLAN_XLT_RULE_SKEY_DEI_INCL
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_SKEY_DEI_INCL_OFFSET  39
+#else
 	#define EG_VLAN_XLT_RULE_SKEY_DEI_INCL_OFFSET  38
+#endif
 	#define EG_VLAN_XLT_RULE_SKEY_DEI_INCL_LEN     1
 	#define EG_VLAN_XLT_RULE_SKEY_DEI_INCL_DEFAULT 0x0
 	/*[field] SKEY_DEI*/
 	#define EG_VLAN_XLT_RULE_SKEY_DEI
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_SKEY_DEI_OFFSET  40
+#else
 	#define EG_VLAN_XLT_RULE_SKEY_DEI_OFFSET  39
+#endif
 	#define EG_VLAN_XLT_RULE_SKEY_DEI_LEN     1
 	#define EG_VLAN_XLT_RULE_SKEY_DEI_DEFAULT 0x0
 	/*[field] CKEY_FMT*/
 	#define EG_VLAN_XLT_RULE_CKEY_FMT
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_CKEY_FMT_OFFSET  41
+#else
 	#define EG_VLAN_XLT_RULE_CKEY_FMT_OFFSET  40
+#endif
 	#define EG_VLAN_XLT_RULE_CKEY_FMT_LEN     3
 	#define EG_VLAN_XLT_RULE_CKEY_FMT_DEFAULT 0x0
 	/*[field] CKEY_VID_INCL*/
 	#define EG_VLAN_XLT_RULE_CKEY_VID_INCL
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_CKEY_VID_INCL_OFFSET  44
+#else
 	#define EG_VLAN_XLT_RULE_CKEY_VID_INCL_OFFSET  43
+#endif
 	#define EG_VLAN_XLT_RULE_CKEY_VID_INCL_LEN     1
 	#define EG_VLAN_XLT_RULE_CKEY_VID_INCL_DEFAULT 0x0
 	/*[field] CKEY_VID*/
 	#define EG_VLAN_XLT_RULE_CKEY_VID
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_CKEY_VID_OFFSET  45
+#else
 	#define EG_VLAN_XLT_RULE_CKEY_VID_OFFSET  44
+#endif
 	#define EG_VLAN_XLT_RULE_CKEY_VID_LEN     12
 	#define EG_VLAN_XLT_RULE_CKEY_VID_DEFAULT 0x0
 	/*[field] CKEY_PCP_INCL*/
 	#define EG_VLAN_XLT_RULE_CKEY_PCP_INCL
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_CKEY_PCP_INCL_OFFSET  57
+#else
 	#define EG_VLAN_XLT_RULE_CKEY_PCP_INCL_OFFSET  56
+#endif
 	#define EG_VLAN_XLT_RULE_CKEY_PCP_INCL_LEN     1
 	#define EG_VLAN_XLT_RULE_CKEY_PCP_INCL_DEFAULT 0x0
 	/*[field] CKEY_PCP*/
 	#define EG_VLAN_XLT_RULE_CKEY_PCP
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_CKEY_PCP_OFFSET  58
+#else
 	#define EG_VLAN_XLT_RULE_CKEY_PCP_OFFSET  57
+#endif
 	#define EG_VLAN_XLT_RULE_CKEY_PCP_LEN     3
 	#define EG_VLAN_XLT_RULE_CKEY_PCP_DEFAULT 0x0
 	/*[field] CKEY_DEI_INCL*/
 	#define EG_VLAN_XLT_RULE_CKEY_DEI_INCL
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_CKEY_DEI_INCL_OFFSET  61
+#else
 	#define EG_VLAN_XLT_RULE_CKEY_DEI_INCL_OFFSET  60
+#endif
 	#define EG_VLAN_XLT_RULE_CKEY_DEI_INCL_LEN     1
 	#define EG_VLAN_XLT_RULE_CKEY_DEI_INCL_DEFAULT 0x0
 	/*[field] CKEY_DEI*/
 	#define EG_VLAN_XLT_RULE_CKEY_DEI
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_CKEY_DEI_OFFSET  62
+#else
 	#define EG_VLAN_XLT_RULE_CKEY_DEI_OFFSET  61
+#endif
 	#define EG_VLAN_XLT_RULE_CKEY_DEI_LEN     1
 	#define EG_VLAN_XLT_RULE_CKEY_DEI_DEFAULT 0x0
 	/*[field] PORT_TYPE*/
 	#define EG_VLAN_XLT_RULE_PORT_TYPE
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_PORT_TYPE_OFFSET  63
+#else
 	#define EG_VLAN_XLT_RULE_PORT_TYPE_OFFSET  62
+#endif
 	#define EG_VLAN_XLT_RULE_PORT_TYPE_LEN     2
 	#define EG_VLAN_XLT_RULE_PORT_TYPE_DEFAULT 0x0
 	/*[field] STPID_INCL*/
 	#define EG_VLAN_XLT_RULE_STPID_INCL
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_STPID_INCL_OFFSET  65
+#else
 	#define EG_VLAN_XLT_RULE_STPID_INCL_OFFSET  64
+#endif
 	#define EG_VLAN_XLT_RULE_STPID_INCL_LEN     1
 	#define EG_VLAN_XLT_RULE_STPID_INCL_DEFAULT 0x0
 	/*[field] STPID_INDEX*/
 	#define EG_VLAN_XLT_RULE_STPID_INDEX
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_STPID_INDEX_OFFSET  66
+#else
 	#define EG_VLAN_XLT_RULE_STPID_INDEX_OFFSET  65
+#endif
 	#define EG_VLAN_XLT_RULE_STPID_INDEX_LEN     2
 	#define EG_VLAN_XLT_RULE_STPID_INDEX_DEFAULT 0x0
 	/*[field] CTPID_INCL*/
 	#define EG_VLAN_XLT_RULE_CTPID_INCL
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_CTPID_INCL_OFFSET  68
+#else
 	#define EG_VLAN_XLT_RULE_CTPID_INCL_OFFSET  67
+#endif
 	#define EG_VLAN_XLT_RULE_CTPID_INCL_LEN     1
 	#define EG_VLAN_XLT_RULE_CTPID_INCL_DEFAULT 0x0
 	/*[field] CTPID_INDEX*/
 	#define EG_VLAN_XLT_RULE_CTPID_INDEX
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_CTPID_INDEX_OFFSET  69
+#else
 	#define EG_VLAN_XLT_RULE_CTPID_INDEX_OFFSET  68
+#endif
 	#define EG_VLAN_XLT_RULE_CTPID_INDEX_LEN     2
 	#define EG_VLAN_XLT_RULE_CTPID_INDEX_DEFAULT 0x0
 	/*[field] PROT_INCL*/
 	#define EG_VLAN_XLT_RULE_PROT_INCL
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_PROT_INCL_OFFSET  71
+#else
 	#define EG_VLAN_XLT_RULE_PROT_INCL_OFFSET  70
+#endif
 	#define EG_VLAN_XLT_RULE_PROT_INCL_LEN     1
 	#define EG_VLAN_XLT_RULE_PROT_INCL_DEFAULT 0x0
 	/*[field] PROT_VALUE*/
 	#define EG_VLAN_XLT_RULE_PROT_VALUE
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_PROT_VALUE_OFFSET  72
+#else
 	#define EG_VLAN_XLT_RULE_PROT_VALUE_OFFSET  71
+#endif
 	#define EG_VLAN_XLT_RULE_PROT_VALUE_LEN     16
 	#define EG_VLAN_XLT_RULE_PROT_VALUE_DEFAULT 0x0
 	/*[field] DHCP_TYPE*/
 	#define EG_VLAN_XLT_RULE_DHCP_TYPE
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_DHCP_TYPE_OFFSET  88
+#else
 	#define EG_VLAN_XLT_RULE_DHCP_TYPE_OFFSET  87
+#endif
 	#define EG_VLAN_XLT_RULE_DHCP_TYPE_LEN     3
 	#define EG_VLAN_XLT_RULE_DHCP_TYPE_DEFAULT 0x0
 	/*[field] MC_TYPE*/
 	#define EG_VLAN_XLT_RULE_MC_TYPE
+#if defined(BLMPPE)
+	#define EG_VLAN_XLT_RULE_MC_TYPE_OFFSET  91
+#else
 	#define EG_VLAN_XLT_RULE_MC_TYPE_OFFSET  90
+#endif
 	#define EG_VLAN_XLT_RULE_MC_TYPE_LEN     3
 	#define EG_VLAN_XLT_RULE_MC_TYPE_DEFAULT 0x0
 
+#if defined(BLMPPE)
+struct eg_vlan_xlt_rule {
+	a_uint32_t  valid:1;
+	a_uint32_t  port_bitmap:10;
+	a_uint32_t  vsi_incl:1;
+	a_uint32_t  vsi:6;
+	a_uint32_t  vsi_valid:1;
+	a_uint32_t  skey_fmt:3;
+	a_uint32_t  skey_vid_incl:1;
+	a_uint32_t  skey_vid_0:9;
+	a_uint32_t  skey_vid_1:3;
+	a_uint32_t  skey_pcp_incl:1;
+	a_uint32_t  skey_pcp:3;
+	a_uint32_t  skey_dei_incl:1;
+	a_uint32_t  skey_dei:1;
+	a_uint32_t  ckey_fmt:3;
+	a_uint32_t  ckey_vid_incl:1;
+	a_uint32_t  ckey_vid:12;
+	a_uint32_t  ckey_pcp_incl:1;
+	a_uint32_t  ckey_pcp:3;
+	a_uint32_t  ckey_dei_incl:1;
+	a_uint32_t  ckey_dei:1;
+	a_uint32_t  port_type_0:1;    /* bit 63: word 1 */
+	a_uint32_t  port_type_1:1;    /* bit 64: word 2 */
+	a_uint32_t  stpid_incl:1;
+	a_uint32_t  stpid_index:2;
+	a_uint32_t  ctpid_incl:1;
+	a_uint32_t  ctpid_index:2;
+	a_uint32_t  prot_incl:1;
+	a_uint32_t  prot_value:16;
+	a_uint32_t  dhcp_type:3;
+	a_uint32_t  mc_type:3;
+	a_uint32_t  _reserved0:2;
+};
+#else
 struct eg_vlan_xlt_rule {
 	a_uint32_t  valid:1;
 	a_uint32_t  port_bitmap:9;
@@ -1348,6 +1800,7 @@ struct eg_vlan_xlt_rule {
 	a_uint32_t  mc_type:3;
 	a_uint32_t  _reserved0:3;
 };
+#endif
 
 union eg_vlan_xlt_rule_u {
 	a_uint32_t val[3];
@@ -1425,5 +1878,31 @@ union edma_vlan_tpid_reg_u {
 	a_uint32_t val;
 	struct edma_vlan_tpid_reg bf;
 };
+
+#if defined(BLMPPE)
+
+/*[register] EG_SPARE_REG*/
+#define EG_SPARE_REG
+#define EG_SPARE_REG_ADDRESS 0x280
+#define EG_SPARE_REG_NUM     1
+#define EG_SPARE_REG_INC     0x4
+#define EG_SPARE_REG_TYPE    REG_TYPE_RW
+#define EG_SPARE_REG_DEFAULT 0x0
+	/*[field] SPARE_REG*/
+	#define EG_SPARE_REG_SPARE_REG
+	#define EG_SPARE_REG_SPARE_REG_OFFSET  0
+	#define EG_SPARE_REG_SPARE_REG_LEN     32
+	#define EG_SPARE_REG_SPARE_REG_DEFAULT 0x0
+
+struct eg_spare_reg {
+	a_uint32_t  spare_reg:32;
+};
+
+union eg_spare_reg_u {
+	a_uint32_t val;
+	struct eg_spare_reg bf;
+};
+
+#endif /* BLMPPE */
 
 #endif

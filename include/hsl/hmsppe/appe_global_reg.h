@@ -10,7 +10,11 @@
 /*[register] TX_BUFF_THRSH*/
 #define TX_BUFF_THRSH
 #define TX_BUFF_THRSH_ADDRESS 0x6100
+#if defined(BLMPPE)
+#define TX_BUFF_THRSH_NUM     10
+#else
 #define TX_BUFF_THRSH_NUM     9
+#endif
 #define TX_BUFF_THRSH_INC     0x4
 #define TX_BUFF_THRSH_TYPE    REG_TYPE_RW
 #define TX_BUFF_THRSH_DEFAULT 0x203

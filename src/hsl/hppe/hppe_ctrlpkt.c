@@ -221,3 +221,25 @@ hppe_l2_cpu_code_ctrl_enqueue_disable_set(
 }
 
 #endif
+
+#if defined(BLMPPE)
+sw_error_t
+hppe_hw_define_get(
+		a_uint32_t dev_id,
+		union hw_define_u *value)
+{
+	return hppe_reg_get(dev_id,
+				IPE_L2_BASE_ADDR + HW_DEFINE_ADDRESS,
+				&value->val);
+}
+
+sw_error_t
+hppe_hw_define_set(
+		a_uint32_t dev_id,
+		union hw_define_u *value)
+{
+	return hppe_reg_set(dev_id,
+				IPE_L2_BASE_ADDR + HW_DEFINE_ADDRESS,
+				value->val);
+}
+#endif /* BLMPPE */

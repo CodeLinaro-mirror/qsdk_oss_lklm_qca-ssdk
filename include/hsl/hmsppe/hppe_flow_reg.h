@@ -10,7 +10,11 @@
 /*[table] IN_FLOW_CNT_TBL*/
 #define IN_FLOW_CNT_TBL
 #define IN_FLOW_CNT_TBL_ADDRESS 0x80000
+#if defined(BLMPPE)
+#define IN_FLOW_CNT_TBL_NUM     16384
+#else
 #define IN_FLOW_CNT_TBL_NUM     4096
+#endif
 #define IN_FLOW_CNT_TBL_INC     0x10
 #define IN_FLOW_CNT_TBL_TYPE    REG_TYPE_RW
 #define IN_FLOW_CNT_TBL_DEFAULT 0x0
@@ -563,7 +567,11 @@ union flow_host_tbl_rd_op_rslt_u {
 /*[table] IN_FLOW_TBL*/
 #define IN_FLOW_TBL
 #define IN_FLOW_TBL_ADDRESS 0x80000
+#if defined(BLMPPE)
+#define IN_FLOW_TBL_NUM     16384
+#else
 #define IN_FLOW_TBL_NUM     4096
+#endif
 #define IN_FLOW_TBL_INC     0x20
 #define IN_FLOW_TBL_TYPE    REG_TYPE_RW
 #define IN_FLOW_TBL_DEFAULT 0x0
@@ -895,7 +903,11 @@ union in_flow_tbl_u {
 /*[table] IN_FLOW_3TUPLE_TBL*/
 #define IN_FLOW_3TUPLE_TBL
 #define IN_FLOW_3TUPLE_TBL_ADDRESS 0x80000
+#if defined(BLMPPE)
+#define IN_FLOW_3TUPLE_TBL_NUM     16384
+#else
 #define IN_FLOW_3TUPLE_TBL_NUM     4096
+#endif
 #define IN_FLOW_3TUPLE_TBL_INC     0x20
 #define IN_FLOW_3TUPLE_TBL_TYPE    REG_TYPE_RW
 #define IN_FLOW_3TUPLE_TBL_DEFAULT 0x0
@@ -1200,7 +1212,11 @@ union in_flow_3tuple_tbl_u {
 /*[table] IN_FLOW_IPV6_5TUPLE_TBL*/
 #define IN_FLOW_IPV6_5TUPLE_TBL
 #define IN_FLOW_IPV6_5TUPLE_TBL_ADDRESS 0x80000
+#if defined(BLMPPE)
+#define IN_FLOW_IPV6_5TUPLE_TBL_NUM     8192
+#else
 #define IN_FLOW_IPV6_5TUPLE_TBL_NUM     2048
+#endif
 #define IN_FLOW_IPV6_5TUPLE_TBL_INC     0x40
 #define IN_FLOW_IPV6_5TUPLE_TBL_TYPE    REG_TYPE_RW
 #define IN_FLOW_IPV6_5TUPLE_TBL_DEFAULT 0x0
@@ -1552,7 +1568,11 @@ union in_flow_ipv6_5tuple_tbl_u {
 /*[table] IN_FLOW_IPV6_3TUPLE_TBL*/
 #define IN_FLOW_IPV6_3TUPLE_TBL
 #define IN_FLOW_IPV6_3TUPLE_TBL_ADDRESS 0x80000
+#if defined(BLMPPE)
+#define IN_FLOW_IPV6_3TUPLE_TBL_NUM     8192
+#else
 #define IN_FLOW_IPV6_3TUPLE_TBL_NUM     2048
+#endif
 #define IN_FLOW_IPV6_3TUPLE_TBL_INC     0x40
 #define IN_FLOW_IPV6_3TUPLE_TBL_TYPE    REG_TYPE_RW
 #define IN_FLOW_IPV6_3TUPLE_TBL_DEFAULT 0x0
@@ -1920,10 +1940,26 @@ union in_flow_ipv6_3tuple_tbl_u {
 	#define EG_GLOBAL_CTRL_PORT_CNT_BYP_XLT_DROP_EN_DEFAULT 0x0
 	/*[field] PM_PORT_BITMAP_FOR_GEM*/
 	#define EG_GLOBAL_CTRL_PM_PORT_BITMAP_FOR_GEM
+#if defined(BLMPPE)
+	#define EG_GLOBAL_CTRL_PM_PORT_BITMAP_FOR_GEM_OFFSET  22
+	#define EG_GLOBAL_CTRL_PM_PORT_BITMAP_FOR_GEM_LEN     10
+#else
 	#define EG_GLOBAL_CTRL_PM_PORT_BITMAP_FOR_GEM_OFFSET  23
 	#define EG_GLOBAL_CTRL_PM_PORT_BITMAP_FOR_GEM_LEN     9
+#endif
 	#define EG_GLOBAL_CTRL_PM_PORT_BITMAP_FOR_GEM_DEFAULT 0x0
 
+#if defined(BLMPPE)
+struct eg_global_ctrl {
+	a_uint32_t  private_tag_tpid:16;
+	a_uint32_t  prefix_xlt_en:1;
+	a_uint32_t  vsi_cnt_byp_xlt_drop_en:1;
+	a_uint32_t  vp_cnt_byp_xlt_drop_en:1;
+	a_uint32_t  port_cnt_byp_xlt_drop_en:1;
+	a_uint32_t  _reserved0:2;
+	a_uint32_t  pm_port_bitmap_for_gem:10;
+};
+#else
 struct eg_global_ctrl {
 	a_uint32_t  private_tag_tpid:16;
 	a_uint32_t  prefix_xlt_en:1;
@@ -1933,6 +1969,7 @@ struct eg_global_ctrl {
 	a_uint32_t  _reserved0:3;
 	a_uint32_t  pm_port_bitmap_for_gem:9;
 };
+#endif
 
 union eg_global_ctrl_u {
 	a_uint32_t val;
@@ -1974,7 +2011,11 @@ union eg_ipv6_prefix_tbl_u {
 /*[table] EG_FLOW_IPV6_IID_TBL*/
 #define EG_FLOW_IPV6_IID_TBL
 #define EG_FLOW_IPV6_IID_TBL_ADDRESS 0x30000
+#if defined(BLMPPE)
+#define EG_FLOW_IPV6_IID_TBL_NUM     8192
+#else
 #define EG_FLOW_IPV6_IID_TBL_NUM     2048
+#endif
 #define EG_FLOW_IPV6_IID_TBL_INC     0x4
 #define EG_FLOW_IPV6_IID_TBL_TYPE    REG_TYPE_RW
 #define EG_FLOW_IPV6_IID_TBL_DEFAULT 0x0
@@ -2021,7 +2062,11 @@ union eg_flow_ipv6_iid_tbl_u {
 /*[table] EG_FLOW_TREE_MAP_TBL*/
 #define EG_FLOW_TREE_MAP_TBL
 #define EG_FLOW_TREE_MAP_TBL_ADDRESS 0x40000
+#if defined(BLMPPE)
+#define EG_FLOW_TREE_MAP_TBL_NUM     16384
+#else
 #define EG_FLOW_TREE_MAP_TBL_NUM     4096
+#endif
 #define EG_FLOW_TREE_MAP_TBL_INC     0x8
 #define EG_FLOW_TREE_MAP_TBL_TYPE    REG_TYPE_RW
 #define EG_FLOW_TREE_MAP_TBL_DEFAULT 0x0

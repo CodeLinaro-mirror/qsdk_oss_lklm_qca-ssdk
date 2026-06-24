@@ -691,6 +691,34 @@ jhppe_mcast_priority_map8_class_set(
 		a_uint32_t index,
 		a_uint32_t value);
 
+#if defined(BLMPPE)
+#define MCAST_PRIORITY_MAP9_MAX_ENTRY	MCAST_PRIORITY_MAP9_NUM
+
+sw_error_t
+jhppe_mcast_priority_map9_get(
+		a_uint32_t dev_id,
+		a_uint32_t index,
+		union mcast_priority_map9_u *value);
+
+sw_error_t
+jhppe_mcast_priority_map9_set(
+		a_uint32_t dev_id,
+		a_uint32_t index,
+		union mcast_priority_map9_u *value);
+
+sw_error_t
+jhppe_mcast_priority_map9_class_get(
+		a_uint32_t dev_id,
+		a_uint32_t index,
+		a_uint32_t *value);
+
+sw_error_t
+jhppe_mcast_priority_map9_class_set(
+		a_uint32_t dev_id,
+		a_uint32_t index,
+		a_uint32_t value);
+#endif /* BLMPPE */
+
 #define UCAST_QUEUE_MAP_RULE_TBL_MAX_ENTRY	UCAST_QUEUE_MAP_RULE_TBL_NUM
 
 sw_error_t
@@ -1602,5 +1630,55 @@ jhppe_mul_p8_drop_cnt_tbl_mul_p8_drop_pkt_set(
 		a_uint32_t dev_id,
 		a_uint32_t index,
 		a_uint32_t value);
+
+#if defined(BLMPPE)
+sw_error_t
+jhppe_sram_mulq_peak_cnt_tbl_get(
+		a_uint32_t dev_id,
+		a_uint32_t index,
+		union sram_mulq_peak_cnt_tbl_u *value);
+
+sw_error_t
+jhppe_sram_mulq_peak_cnt_tbl_set(
+		a_uint32_t dev_id,
+		a_uint32_t index,
+		union sram_mulq_peak_cnt_tbl_u *value);
+
+sw_error_t
+jhppe_sram_uniq_peak_cnt_tbl_get(
+		a_uint32_t dev_id,
+		a_uint32_t index,
+		union sram_uniq_peak_cnt_tbl_u *value);
+
+sw_error_t
+jhppe_sram_uniq_peak_cnt_tbl_set(
+		a_uint32_t dev_id,
+		a_uint32_t index,
+		union sram_uniq_peak_cnt_tbl_u *value);
+
+sw_error_t
+jhppe_oq_ll_mul_p9_tbl_get(
+		a_uint32_t dev_id,
+		a_uint32_t index,
+		union oq_ll_mul_p9_tbl_u *value);
+
+sw_error_t
+jhppe_oq_ll_mul_p9_tbl_set(
+		a_uint32_t dev_id,
+		a_uint32_t index,
+		union oq_ll_mul_p9_tbl_u *value);
+
+sw_error_t
+jhppe_mul_p9_drop_cnt_tbl_get(
+		a_uint32_t dev_id,
+		a_uint32_t index,
+		union mul_p9_drop_cnt_tbl_u *value);
+
+sw_error_t
+jhppe_mul_p9_drop_cnt_tbl_set(
+		a_uint32_t dev_id,
+		a_uint32_t index,
+		union mul_p9_drop_cnt_tbl_u *value);
+#endif /* BLMPPE */
 
 #endif

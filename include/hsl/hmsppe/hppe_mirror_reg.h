@@ -40,7 +40,11 @@ union mirror_analyzer_u {
 /*[register] PORT_MIRROR*/
 #define PORT_MIRROR
 #define PORT_MIRROR_ADDRESS 0x800
+#if defined(BLMPPE)
+#define PORT_MIRROR_NUM     10
+#else
 #define PORT_MIRROR_NUM     9
+#endif
 #define PORT_MIRROR_INC     0x4
 #define PORT_MIRROR_TYPE    REG_TYPE_RW
 #define PORT_MIRROR_DEFAULT 0x0

@@ -10,7 +10,11 @@
 /*[table] IPO_CNT_TBL*/
 #define IPO_CNT_TBL
 #define IPO_CNT_TBL_ADDRESS 0x74000
+#if defined(BLMPPE)
+#define IPO_CNT_TBL_NUM     512
+#else
 #define IPO_CNT_TBL_NUM     128
+#endif
 #define IPO_CNT_TBL_INC     0x10
 #define IPO_CNT_TBL_TYPE    REG_TYPE_RW
 #define IPO_CNT_TBL_DEFAULT 0x0
@@ -40,7 +44,11 @@ union ipo_cnt_tbl_u {
 /*[table] IPO_ACTION*/
 #define IPO_ACTION
 #define IPO_ACTION_ADDRESS 0x8000
+#if defined(BLMPPE)
+#define IPO_ACTION_NUM     512
+#else
 #define IPO_ACTION_NUM     128
+#endif
 #define IPO_ACTION_INC     0x20
 #define IPO_ACTION_TYPE    REG_TYPE_RW
 #define IPO_ACTION_DEFAULT 0x0
@@ -342,7 +350,11 @@ union ipo_action_u {
 /*[register] RULE_EXT_1_REG*/
 #define RULE_EXT_1_REG
 #define RULE_EXT_1_REG_ADDRESS 0x4000
+#if defined(BLMPPE)
+#define RULE_EXT_1_REG_NUM     64
+#else
 #define RULE_EXT_1_REG_NUM     16
+#endif
 #define RULE_EXT_1_REG_INC     0x4
 #define RULE_EXT_1_REG_TYPE    REG_TYPE_RW
 #define RULE_EXT_1_REG_DEFAULT 0x0
@@ -383,7 +395,11 @@ union rule_ext_1_reg_u {
 /*[register] RULE_EXT_2_REG*/
 #define RULE_EXT_2_REG
 #define RULE_EXT_2_REG_ADDRESS 0x4100
+#if defined(BLMPPE)
+#define RULE_EXT_2_REG_NUM     64
+#else
 #define RULE_EXT_2_REG_NUM     16
+#endif
 #define RULE_EXT_2_REG_INC     0x4
 #define RULE_EXT_2_REG_TYPE    REG_TYPE_RW
 #define RULE_EXT_2_REG_DEFAULT 0x0
@@ -412,7 +428,11 @@ union rule_ext_2_reg_u {
 /*[register] RULE_EXT_4_REG*/
 #define RULE_EXT_4_REG
 #define RULE_EXT_4_REG_ADDRESS 0x4200
+#if defined(BLMPPE)
+#define RULE_EXT_4_REG_NUM     64
+#else
 #define RULE_EXT_4_REG_NUM     16
+#endif
 #define RULE_EXT_4_REG_INC     0x4
 #define RULE_EXT_4_REG_TYPE    REG_TYPE_RW
 #define RULE_EXT_4_REG_DEFAULT 0x0

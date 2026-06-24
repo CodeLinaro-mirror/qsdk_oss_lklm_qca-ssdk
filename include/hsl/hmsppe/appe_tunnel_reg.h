@@ -2262,64 +2262,129 @@ union tl_ctrl_u {
 	/*[field] PORT_BITMAP reuse TYPE[0]*/
 	#define TL_VLAN_TBL_PORT_BITMAP
 	#define TL_VLAN_TBL_PORT_BITMAP_OFFSET  3
+#if defined(BLMPPE)
+	#define TL_VLAN_TBL_PORT_BITMAP_LEN     10
+#else
 	#define TL_VLAN_TBL_PORT_BITMAP_LEN     9
+#endif
 	#define TL_VLAN_TBL_PORT_BITMAP_DEFAULT 0x0
 	/*[field] PORT_VP_ID reuse TYPE[1]*/
 	#define TL_VLAN_TBL_PORT_VP_ID
 	#define TL_VLAN_TBL_PORT_VP_ID_OFFSET  3
+#if defined(BLMPPE)
+	#define TL_VLAN_TBL_PORT_VP_ID_LEN     10
+#else
 	#define TL_VLAN_TBL_PORT_VP_ID_LEN     9
+#endif
 	#define TL_VLAN_TBL_PORT_VP_ID_DEFAULT 0x0
 	/*[field] VP_PROFILE reuse TYPE[2]*/
 	#define TL_VLAN_TBL_VP_PROFILE
 	#define TL_VLAN_TBL_VP_PROFILE_OFFSET  3
+#if defined(BLMPPE)
+	#define TL_VLAN_TBL_VP_PROFILE_LEN     10
+#else
 	#define TL_VLAN_TBL_VP_PROFILE_LEN     9
+#endif
 	#define TL_VLAN_TBL_VP_PROFILE_DEFAULT 0x0
 	/*[field] SKEY_FMT*/
 	#define TL_VLAN_TBL_SKEY_FMT
+#if defined(BLMPPE)
+	#define TL_VLAN_TBL_SKEY_FMT_OFFSET  13
+#else
 	#define TL_VLAN_TBL_SKEY_FMT_OFFSET  12
+#endif
 	#define TL_VLAN_TBL_SKEY_FMT_LEN     3
 	#define TL_VLAN_TBL_SKEY_FMT_DEFAULT 0x0
 	/*[field] SKEY_VID_INCL*/
 	#define TL_VLAN_TBL_SKEY_VID_INCL
+#if defined(BLMPPE)
+	#define TL_VLAN_TBL_SKEY_VID_INCL_OFFSET  16
+#else
 	#define TL_VLAN_TBL_SKEY_VID_INCL_OFFSET  15
+#endif
 	#define TL_VLAN_TBL_SKEY_VID_INCL_LEN     1
 	#define TL_VLAN_TBL_SKEY_VID_INCL_DEFAULT 0x0
 	/*[field] SKEY_VID*/
 	#define TL_VLAN_TBL_SKEY_VID
+#if defined(BLMPPE)
+	#define TL_VLAN_TBL_SKEY_VID_OFFSET  17
+#else
 	#define TL_VLAN_TBL_SKEY_VID_OFFSET  16
+#endif
 	#define TL_VLAN_TBL_SKEY_VID_LEN     12
 	#define TL_VLAN_TBL_SKEY_VID_DEFAULT 0x0
 	/*[field] CKEY_FMT*/
 	#define TL_VLAN_TBL_CKEY_FMT
+#if defined(BLMPPE)
+	#define TL_VLAN_TBL_CKEY_FMT_OFFSET  29
+#else
 	#define TL_VLAN_TBL_CKEY_FMT_OFFSET  28
+#endif
 	#define TL_VLAN_TBL_CKEY_FMT_LEN     3
 	#define TL_VLAN_TBL_CKEY_FMT_DEFAULT 0x0
 	/*[field] CKEY_VID_INCL*/
 	#define TL_VLAN_TBL_CKEY_VID_INCL
+#if defined(BLMPPE)
+	#define TL_VLAN_TBL_CKEY_VID_INCL_OFFSET  32
+#else
 	#define TL_VLAN_TBL_CKEY_VID_INCL_OFFSET  31
+#endif
 	#define TL_VLAN_TBL_CKEY_VID_INCL_LEN     1
 	#define TL_VLAN_TBL_CKEY_VID_INCL_DEFAULT 0x0
 	/*[field] CKEY_VID*/
 	#define TL_VLAN_TBL_CKEY_VID
+#if defined(BLMPPE)
+	#define TL_VLAN_TBL_CKEY_VID_OFFSET  33
+#else
 	#define TL_VLAN_TBL_CKEY_VID_OFFSET  32
+#endif
 	#define TL_VLAN_TBL_CKEY_VID_LEN     12
 	#define TL_VLAN_TBL_CKEY_VID_DEFAULT 0x0
 	/*[field] TL_L3_IF_VALID*/
 	#define TL_VLAN_TBL_TL_L3_IF_VALID
+#if defined(BLMPPE)
+	#define TL_VLAN_TBL_TL_L3_IF_VALID_OFFSET  45
+#else
 	#define TL_VLAN_TBL_TL_L3_IF_VALID_OFFSET  44
+#endif
 	#define TL_VLAN_TBL_TL_L3_IF_VALID_LEN     1
 	#define TL_VLAN_TBL_TL_L3_IF_VALID_DEFAULT 0x0
 	/*[field] TL_L3_IF_INDEX*/
 	#define TL_VLAN_TBL_TL_L3_IF_INDEX
+#if defined(BLMPPE)
+	#define TL_VLAN_TBL_TL_L3_IF_INDEX_OFFSET  46
+#else
 	#define TL_VLAN_TBL_TL_L3_IF_INDEX_OFFSET  45
+#endif
 	#define TL_VLAN_TBL_TL_L3_IF_INDEX_LEN     7
 	#define TL_VLAN_TBL_TL_L3_IF_INDEX_DEFAULT 0x0
 	/*[field] PPPOE_EN*/
 	#define TL_VLAN_TBL_PPPOE_EN
+#if defined(BLMPPE)
+	#define TL_VLAN_TBL_PPPOE_EN_OFFSET  53
+#else
 	#define TL_VLAN_TBL_PPPOE_EN_OFFSET  52
+#endif
 	#define TL_VLAN_TBL_PPPOE_EN_LEN     1
 	#define TL_VLAN_TBL_PPPOE_EN_DEFAULT 0x0
 
+#if defined(BLMPPE)
+struct tl_vlan_tbl_0 {
+	a_uint32_t  valid:1;
+	a_uint32_t  type:2;
+	a_uint32_t  port_bitmap:10;
+	a_uint32_t  skey_fmt:3;
+	a_uint32_t  skey_vid_incl:1;
+	a_uint32_t  skey_vid:12;
+	a_uint32_t  ckey_fmt:3;
+	a_uint32_t  ckey_vid_incl:1;
+	a_uint32_t  ckey_vid:12;
+	a_uint32_t  tl_l3_if_valid:1;
+	a_uint32_t  tl_l3_if_index:7;
+	a_uint32_t  pppoe_en:1;
+	a_uint32_t  _reserved0:10;
+};
+#else
 struct tl_vlan_tbl_0 {
 	a_uint32_t  valid:1;
 	a_uint32_t  type:2;
@@ -2335,7 +2400,25 @@ struct tl_vlan_tbl_0 {
 	a_uint32_t  pppoe_en:1;
 	a_uint32_t  _reserved0:11;
 };
+#endif
 
+#if defined(BLMPPE)
+struct tl_vlan_tbl_1 {
+	a_uint32_t  valid:1;
+	a_uint32_t  type:2;
+	a_uint32_t  port_vp_id:10;
+	a_uint32_t  skey_fmt:3;
+	a_uint32_t  skey_vid_incl:1;
+	a_uint32_t  skey_vid:12;
+	a_uint32_t  ckey_fmt:3;
+	a_uint32_t  ckey_vid_incl:1;
+	a_uint32_t  ckey_vid:12;
+	a_uint32_t  tl_l3_if_valid:1;
+	a_uint32_t  tl_l3_if_index:7;
+	a_uint32_t  pppoe_en:1;
+	a_uint32_t  _reserved0:10;
+};
+#else
 struct tl_vlan_tbl_1 {
 	a_uint32_t  valid:1;
 	a_uint32_t  type:2;
@@ -2351,7 +2434,25 @@ struct tl_vlan_tbl_1 {
 	a_uint32_t  pppoe_en:1;
 	a_uint32_t  _reserved0:11;
 };
+#endif
 
+#if defined(BLMPPE)
+struct tl_vlan_tbl_2 {
+	a_uint32_t  valid:1;
+	a_uint32_t  type:2;
+	a_uint32_t  vp_profile:10;
+	a_uint32_t  skey_fmt:3;
+	a_uint32_t  skey_vid_incl:1;
+	a_uint32_t  skey_vid:12;
+	a_uint32_t  ckey_fmt:3;
+	a_uint32_t  ckey_vid_incl:1;
+	a_uint32_t  ckey_vid:12;
+	a_uint32_t  tl_l3_if_valid:1;
+	a_uint32_t  tl_l3_if_index:7;
+	a_uint32_t  pppoe_en:1;
+	a_uint32_t  _reserved0:10;
+};
+#else
 struct tl_vlan_tbl_2 {
 	a_uint32_t  valid:1;
 	a_uint32_t  type:2;
@@ -2367,6 +2468,7 @@ struct tl_vlan_tbl_2 {
 	a_uint32_t  pppoe_en:1;
 	a_uint32_t  _reserved0:11;
 };
+#endif
 
 union tl_vlan_tbl_u {
 	a_uint32_t val[2];

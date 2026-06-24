@@ -2230,4 +2230,16 @@ hppe_edma_vlan_tpid_reg_svlan_tpid_set(
 		a_uint32_t dev_id,
 		unsigned int value);
 
+#if defined(BLMPPE)
+sw_error_t
+hppe_eg_spare_reg_get(
+		a_uint32_t dev_id,
+		union eg_spare_reg_u *value);
+
+sw_error_t
+hppe_eg_spare_reg_set(
+		a_uint32_t dev_id,
+		union eg_spare_reg_u *value);
+#endif /* BLMPPE */
+
 #endif

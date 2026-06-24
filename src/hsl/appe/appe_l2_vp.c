@@ -1,19 +1,8 @@
 /*
  * Copyright (c) 2021, The Linux Foundation. All rights reserved.
  *
- * Copyright (c) 2022, 2025 Qualcomm Innovation Center, Inc. All rights reserved.
- *
- * Permission to use, copy, modify, and/or distribute this software for any
- * purpose with or without fee is hereby granted, provided that the above
- * copyright notice and this permission notice appear in all copies.
- *
- * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
- * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
- * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
- * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
- * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
- * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
- * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * SPDX-License-Identifier: ISC
  */
 #include "hsl_reg.h"
 
@@ -539,8 +528,13 @@ appe_l2_vp_port_tbl_app_ctrl_profile_get(
 	sw_error_t ret = SW_OK;
 
 	ret = appe_l2_vp_port_tbl_get(dev_id, index, &reg_val);
-	*value = reg_val.bf.app_ctrl_profile_1 << 6 | \
+#if defined(BLMPPE)
+	*value = reg_val.bf.app_ctrl_profile_1 << 5 |
 		reg_val.bf.app_ctrl_profile_0;
+#else
+	*value = reg_val.bf.app_ctrl_profile_1 << 6 |
+		reg_val.bf.app_ctrl_profile_0;
+#endif
 	return ret;
 }
 
@@ -556,8 +550,13 @@ appe_l2_vp_port_tbl_app_ctrl_profile_set(
 	ret = appe_l2_vp_port_tbl_get(dev_id, index, &reg_val);
 	if (SW_OK != ret)
 		return ret;
+#if defined(BLMPPE)
+	reg_val.bf.app_ctrl_profile_1 = value >> 5;
+	reg_val.bf.app_ctrl_profile_0 = value & (((a_uint64_t)1<<5)-1);
+#else
 	reg_val.bf.app_ctrl_profile_1 = value >> 6;
 	reg_val.bf.app_ctrl_profile_0 = value & (((a_uint64_t)1<<6)-1);
+#endif
 	ret = appe_l2_vp_port_tbl_set(dev_id, index, &reg_val);
 	return ret;
 }

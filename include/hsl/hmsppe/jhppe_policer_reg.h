@@ -327,7 +327,11 @@ union sawf_flow_statis_ctrl10_u {
 /*[register] SAWF_FLOW_BLOCK_MAP*/
 #define SAWF_FLOW_BLOCK_MAP
 #define SAWF_FLOW_BLOCK_MAP_ADDRESS 0x300
+#if defined(BLMPPE)
+#define SAWF_FLOW_BLOCK_MAP_NUM     64
+#else
 #define SAWF_FLOW_BLOCK_MAP_NUM     16
+#endif
 #define SAWF_FLOW_BLOCK_MAP_INC     0x4
 #define SAWF_FLOW_BLOCK_MAP_TYPE    REG_TYPE_RW
 #define SAWF_FLOW_BLOCK_MAP_DEFAULT 0x0

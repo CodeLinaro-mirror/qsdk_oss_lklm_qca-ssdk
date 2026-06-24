@@ -1739,3 +1739,25 @@ hppe_eg_bridge_config_passthrough_cpu_code1_set(
 }
 
 #endif
+
+#if defined(BLMPPE)
+sw_error_t
+hppe_eg_spare_reg_get(
+		a_uint32_t dev_id,
+		union eg_spare_reg_u *value)
+{
+	return hppe_reg_get(dev_id,
+				NSS_PTX_CSR_BASE_ADDR + EG_SPARE_REG_ADDRESS,
+				&value->val);
+}
+
+sw_error_t
+hppe_eg_spare_reg_set(
+		a_uint32_t dev_id,
+		union eg_spare_reg_u *value)
+{
+	return hppe_reg_set(dev_id,
+				NSS_PTX_CSR_BASE_ADDR + EG_SPARE_REG_ADDRESS,
+				value->val);
+}
+#endif /* BLMPPE */

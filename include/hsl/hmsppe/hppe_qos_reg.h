@@ -216,7 +216,11 @@ union deq_dis_tbl_u {
 /*[table] RING_Q_MAP_TBL*/
 #define RING_Q_MAP_TBL
 #define RING_Q_MAP_TBL_ADDRESS 0x34000
+#if defined(BLMPPE)
+#define RING_Q_MAP_TBL_NUM     208
+#else
 #define RING_Q_MAP_TBL_NUM     176
+#endif
 #define RING_Q_MAP_TBL_INC     0x40
 #define RING_Q_MAP_TBL_TYPE    REG_TYPE_RW
 #define RING_Q_MAP_TBL_DEFAULT 0x0

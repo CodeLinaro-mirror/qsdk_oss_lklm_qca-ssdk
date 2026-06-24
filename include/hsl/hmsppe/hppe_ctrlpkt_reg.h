@@ -115,36 +115,64 @@ union l2_cpu_code_ctrl_u {
 	/*[field] PORTBITMAP*/
 	#define APP_CTRL_PORTBITMAP
 	#define APP_CTRL_PORTBITMAP_OFFSET  67
+#if defined(BLMPPE)
+	#define APP_CTRL_PORTBITMAP_LEN     10
+#else
 	#define APP_CTRL_PORTBITMAP_LEN     9
+#endif
 	#define APP_CTRL_PORTBITMAP_DEFAULT 0x0
 	/*[field] IN_VLAN_FLTR_BYP*/
 	#define APP_CTRL_IN_VLAN_FLTR_BYP
+#if defined(BLMPPE)
+	#define APP_CTRL_IN_VLAN_FLTR_BYP_OFFSET  77
+#else
 	#define APP_CTRL_IN_VLAN_FLTR_BYP_OFFSET  76
+#endif
 	#define APP_CTRL_IN_VLAN_FLTR_BYP_LEN     1
 	#define APP_CTRL_IN_VLAN_FLTR_BYP_DEFAULT 0x0
 	/*[field] IN_STG_BYP*/
 	#define APP_CTRL_IN_STG_BYP
+#if defined(BLMPPE)
+	#define APP_CTRL_IN_STG_BYP_OFFSET  78
+#else
 	#define APP_CTRL_IN_STG_BYP_OFFSET  77
+#endif
 	#define APP_CTRL_IN_STG_BYP_LEN     1
 	#define APP_CTRL_IN_STG_BYP_DEFAULT 0x0
 	/*[field] L2_SEC_BYP*/
 	#define APP_CTRL_L2_SEC_BYP
+#if defined(BLMPPE)
+	#define APP_CTRL_L2_SEC_BYP_OFFSET  79
+#else
 	#define APP_CTRL_L2_SEC_BYP_OFFSET  78
+#endif
 	#define APP_CTRL_L2_SEC_BYP_LEN     1
 	#define APP_CTRL_L2_SEC_BYP_DEFAULT 0x0
 	/*[field] SG_BYP*/
 	#define APP_CTRL_SG_BYP
+#if defined(BLMPPE)
+	#define APP_CTRL_SG_BYP_OFFSET  80
+#else
 	#define APP_CTRL_SG_BYP_OFFSET  79
+#endif
 	#define APP_CTRL_SG_BYP_LEN     1
 	#define APP_CTRL_SG_BYP_DEFAULT 0x0
 	/*[field] CMD*/
 	#define APP_CTRL_CMD
+#if defined(BLMPPE)
+	#define APP_CTRL_CMD_OFFSET  81
+#else
 	#define APP_CTRL_CMD_OFFSET  80
+#endif
 	#define APP_CTRL_CMD_LEN     2
 	#define APP_CTRL_CMD_DEFAULT 0x0
 	/*[field] PORT_TYPE*/
 	#define APP_CTRL_PORT_TYPE
+#if defined(BLMPPE)
+	#define APP_CTRL_PORT_TYPE_OFFSET  83
+#else
 	#define APP_CTRL_PORT_TYPE_OFFSET  82
+#endif
 	#define APP_CTRL_PORT_TYPE_LEN     2
 	#define APP_CTRL_PORT_TYPE_DEFAULT 0x0
 
@@ -159,19 +187,53 @@ struct app_ctrl {
 	a_uint32_t  ethertype_index_bitmap_0:2;
 	a_uint32_t  ethertype_index_bitmap_1:2;
 	a_uint32_t  portbitmap_include:1;
+#if defined(BLMPPE)
+	a_uint32_t  portbitmap:10;
+#else
 	a_uint32_t  portbitmap:9;
+#endif
 	a_uint32_t  in_vlan_fltr_byp:1;
 	a_uint32_t  in_stg_byp:1;
 	a_uint32_t  l2_sec_byp:1;
 	a_uint32_t  sg_byp:1;
 	a_uint32_t  cmd:2;
 	a_uint32_t  port_type:2;
+#if defined(BLMPPE)
+	a_uint32_t  _reserved0:11;
+#else
 	a_uint32_t  _reserved0:12;
+#endif
 };
 
 union app_ctrl_u {
 	a_uint32_t val[3];
 	struct app_ctrl bf;
 };
+
+#if defined(BLMPPE)
+
+/*[register] HW_DEFINE*/
+#define HW_DEFINE
+#define HW_DEFINE_ADDRESS 0x70
+#define HW_DEFINE_NUM     1
+#define HW_DEFINE_INC     0x4
+#define HW_DEFINE_TYPE    REG_TYPE_RW
+#define HW_DEFINE_DEFAULT 0x0
+	/*[field] SPARE*/
+	#define HW_DEFINE_SPARE
+	#define HW_DEFINE_SPARE_OFFSET  0
+	#define HW_DEFINE_SPARE_LEN     32
+	#define HW_DEFINE_SPARE_DEFAULT 0x0
+
+struct hw_define {
+	a_uint32_t  spare:32;
+};
+
+union hw_define_u {
+	a_uint32_t val;
+	struct hw_define bf;
+};
+
+#endif /* BLMPPE */
 
 #endif
