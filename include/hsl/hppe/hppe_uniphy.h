@@ -1,19 +1,8 @@
 /*
  * Copyright (c) 2017, 2019-2020, The Linux Foundation. All rights reserved.
  *
- * Copyright (c) 2022-2024 Qualcomm Innovation Center, Inc. All rights reserved.
- *
- * Permission to use, copy, modify, and/or distribute this software for any
- * purpose with or without fee is hereby granted, provided that the above
- * copyright notice and this permission notice appear in all copies.
- *
- * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
- * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
- * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
- * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
- * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
- * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
- * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * SPDX-License-Identifier: ISC
  */
 
 /**
@@ -1882,6 +1871,7 @@ hppe_uniphy_pll_vco_related_control_1_set(
 		a_uint32_t dev_id,
 		a_uint32_t index,
 		union uniphy_pll_vco_related_control_1_u *value);
+#endif
 
 sw_error_t
 hppe_uniphy_rx_afe_2_get(
@@ -1895,6 +1885,7 @@ hppe_uniphy_rx_afe_2_set(
 		a_uint32_t index,
 		union uniphy_rx_afe_2_u *value);
 
+#if 0
 sw_error_t
 hppe_bandgap_ip_mbias_2_get(
 		a_uint32_t dev_id,
@@ -2272,6 +2263,7 @@ hppe_uniphy_rx_afe_2_miireg_reg_uphy_rx_afe_res1_get(
 		a_uint32_t dev_id,
 		a_uint32_t index,
 		a_uint32_t *value);
+#endif
 
 sw_error_t
 hppe_uniphy_rx_afe_2_miireg_reg_uphy_rx_afe_res1_set(
@@ -2279,6 +2271,7 @@ hppe_uniphy_rx_afe_2_miireg_reg_uphy_rx_afe_res1_set(
 		a_uint32_t index,
 		a_uint32_t value);
 
+#if 0
 sw_error_t
 hppe_uniphy_rx_afe_2_miireg_reg_uphy_rx_afe_cap1_get(
 		a_uint32_t dev_id,

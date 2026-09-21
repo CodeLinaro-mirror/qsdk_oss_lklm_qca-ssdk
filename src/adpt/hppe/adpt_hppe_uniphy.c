@@ -495,6 +495,13 @@ void __adpt_hppe_uniphy_mode_ctrl_set(a_uint32_t dev_id, a_uint32_t uniphy_index
 		return;
 	}
 
+#if defined(HMSPPE)
+	/* RX equalization configuration for HMSPPE overspeed mode */
+	if (adpt_ppe_type_get(dev_id) == HMSPPE_TYPE &&
+			uniphy_mode_ctrl.bf.newaddedfromhere_xpcs_mode_12p5g)
+		hppe_uniphy_rx_afe_2_miireg_reg_uphy_rx_afe_res1_set(dev_id,
+			uniphy_index, UNIPHY_RX_AFE_RES1_VAL);
+#endif
 	hppe_uniphy_mode_ctrl_set(dev_id, uniphy_index, &uniphy_mode_ctrl);
 }
 

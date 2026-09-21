@@ -127,6 +127,7 @@ extern "C" {
 #define UNIPHY_MISC2_REG_SGMII_MODE                        0x30
 #define UNIPHY_FORCE_SPEED_MODE_ENABLE                     0x1
 #define UNIPHY_FORCE_SPEED_MODE_DISABLE                    0x0
+#define UNIPHY_RX_AFE_RES1_VAL                             0x7
 
 #define AQ_PHY_AUTO_STATUS_REG                             0x70001
 #define AQ_PHY_LINK_STATUS_REG                             0x7c800
