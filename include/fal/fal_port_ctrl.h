@@ -735,6 +735,9 @@ fal_switch_port_loopback_get(a_uint32_t dev_id, fal_port_t port_id,
 sw_error_t
 fal_switch_loopback_port_get(a_uint32_t dev_id, fal_port_t *port_id);
 
+sw_error_t
+fal_switch_eip_port_get(a_uint32_t dev_id, fal_port_t *port_id);
+
 #ifndef IN_PORTCONTROL_MINI
 sw_error_t
 fal_port_8023ah_set(a_uint32_t dev_id, fal_port_t port_id,

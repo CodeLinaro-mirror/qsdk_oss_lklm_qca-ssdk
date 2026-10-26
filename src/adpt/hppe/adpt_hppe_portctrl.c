@@ -5343,6 +5343,26 @@ sw_error_t adpt_jhppe_port_fec_get(a_uint32_t dev_id,
 }
 #endif
 
+static sw_error_t
+adpt_ppe_switch_eip_port_get(a_uint32_t dev_id, fal_port_t *port_id)
+{
+	ADPT_DEV_ID_CHECK(dev_id);
+	ADPT_NULL_POINT_CHECK(port_id);
+
+	switch (adpt_ppe_type_get(dev_id)) {
+		case APPE_TYPE:
+		case JHPPE_TYPE:
+			*port_id = SSDK_PHYSICAL_PORT7;
+			break;
+		case BLMPPE_TYPE:
+			*port_id = SSDK_PHYSICAL_PORT8;
+			break;
+		default:
+			return SW_NOT_SUPPORTED;
+	}
+	return SW_OK;
+}
+
 sw_error_t adpt_hppe_port_ctrl_init(a_uint32_t dev_id)
 {
 	adpt_api_t *p_adpt_api = NULL;
@@ -5438,6 +5458,7 @@ sw_error_t adpt_hppe_port_ctrl_init(a_uint32_t dev_id)
 	p_adpt_api->adpt_port_rx_buff_thresh_get =
 		adpt_hppe_port_rx_buff_thresh_get;
 #endif
+	p_adpt_api->adpt_switch_eip_port_get = adpt_ppe_switch_eip_port_get;
 #if defined(JHPPE)
 	p_adpt_api->adpt_switch_port_loopback_set = adpt_jhppe_switch_port_loopback_set;
 	p_adpt_api->adpt_switch_port_loopback_get = adpt_jhppe_switch_port_loopback_get;
