@@ -314,7 +314,7 @@ hppe_tdm_cfg_get(
 		a_uint32_t index,
 		union tdm_cfg_u *value)
 {
-	if (index >= TDM_CFG_MAX_ENTRY)
+	if (index >= TDM_CFG_NUM)
 		return SW_OUT_OF_RANGE;
 	return hppe_reg_get(
 				dev_id,
