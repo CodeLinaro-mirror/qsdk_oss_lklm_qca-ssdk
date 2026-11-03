@@ -4847,6 +4847,8 @@ hppe_uniphy_pll_vco_related_control_1_set(
 				index * UNIPHY_PLL_VCO_RELATED_CONTROL_1_INC,
 				value->val);
 }
+#endif
+#endif
 
 sw_error_t
 hppe_uniphy_rx_afe_2_get(
@@ -4876,6 +4878,8 @@ hppe_uniphy_rx_afe_2_set(
 				value->val);
 }
 
+#if 0
+#ifndef IN_UNIPHY_MINI
 sw_error_t
 hppe_bandgap_ip_mbias_2_get(
 		a_uint32_t dev_id,
@@ -5832,6 +5836,8 @@ hppe_uniphy_rx_afe_2_miireg_reg_uphy_rx_afe_res1_get(
 	*value = reg_val.bf.miireg_reg_uphy_rx_afe_res1;
 	return ret;
 }
+#endif
+#endif
 
 sw_error_t
 hppe_uniphy_rx_afe_2_miireg_reg_uphy_rx_afe_res1_set(
@@ -5850,6 +5856,8 @@ hppe_uniphy_rx_afe_2_miireg_reg_uphy_rx_afe_res1_set(
 	return ret;
 }
 
+#if 0
+#ifndef IN_UNIPHY_MINI
 sw_error_t
 hppe_uniphy_rx_afe_2_miireg_reg_uphy_rx_afe_cap1_get(
 		a_uint32_t dev_id,
