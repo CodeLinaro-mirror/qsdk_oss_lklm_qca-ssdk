@@ -10,7 +10,11 @@
 /*[table] QUEUE_TX_COUNTER_TBL*/
 #define QUEUE_TX_COUNTER_TBL
 #define QUEUE_TX_COUNTER_TBL_ADDRESS 0x1a000
+#if defined(BLMPPE)
+#define QUEUE_TX_COUNTER_TBL_NUM     304
+#else
 #define QUEUE_TX_COUNTER_TBL_NUM     300
+#endif
 #define QUEUE_TX_COUNTER_TBL_INC     0x10
 #define QUEUE_TX_COUNTER_TBL_TYPE    REG_TYPE_RW
 #define QUEUE_TX_COUNTER_TBL_DEFAULT 0x0
@@ -568,7 +572,11 @@ union ac_uni_queue_cfg_tbl_u {
 /*[table] AC_MUL_QUEUE_CFG_TBL*/
 #define AC_MUL_QUEUE_CFG_TBL
 #define AC_MUL_QUEUE_CFG_TBL_ADDRESS 0x50000
+#if defined(BLMPPE)
+#define AC_MUL_QUEUE_CFG_TBL_NUM     48
+#else
 #define AC_MUL_QUEUE_CFG_TBL_NUM     44
+#endif
 #define AC_MUL_QUEUE_CFG_TBL_INC     0x10
 #define AC_MUL_QUEUE_CFG_TBL_TYPE    REG_TYPE_RW
 #define AC_MUL_QUEUE_CFG_TBL_DEFAULT 0x0
@@ -762,7 +770,11 @@ union ac_uni_queue_cnt_tbl_u {
 /*[table] AC_MUL_QUEUE_CNT_TBL*/
 #define AC_MUL_QUEUE_CNT_TBL
 #define AC_MUL_QUEUE_CNT_TBL_ADDRESS 0x54000
+#if defined(BLMPPE)
+#define AC_MUL_QUEUE_CNT_TBL_NUM     48
+#else
 #define AC_MUL_QUEUE_CNT_TBL_NUM     44
+#endif
 #define AC_MUL_QUEUE_CNT_TBL_INC     0x10
 #define AC_MUL_QUEUE_CNT_TBL_TYPE    REG_TYPE_RW
 #define AC_MUL_QUEUE_CNT_TBL_DEFAULT 0x0
@@ -869,7 +881,11 @@ union ac_uni_queue_drop_state_tbl_u {
 /*[table] AC_MUL_QUEUE_DROP_STATE_TBL*/
 #define AC_MUL_QUEUE_DROP_STATE_TBL
 #define AC_MUL_QUEUE_DROP_STATE_TBL_ADDRESS 0x58000
+#if defined(BLMPPE)
+#define AC_MUL_QUEUE_DROP_STATE_TBL_NUM     48
+#else
 #define AC_MUL_QUEUE_DROP_STATE_TBL_NUM     44
+#endif
 #define AC_MUL_QUEUE_DROP_STATE_TBL_INC     0x10
 #define AC_MUL_QUEUE_DROP_STATE_TBL_TYPE    REG_TYPE_RW
 #define AC_MUL_QUEUE_DROP_STATE_TBL_DEFAULT 0x0
@@ -977,7 +993,11 @@ union ac_grp_drop_state_tbl_u {
 /*[table] OQ_ENQ_OPR_TBL*/
 #define OQ_ENQ_OPR_TBL
 #define OQ_ENQ_OPR_TBL_ADDRESS 0x5c000
+#if defined(BLMPPE)
+#define OQ_ENQ_OPR_TBL_NUM     304
+#else
 #define OQ_ENQ_OPR_TBL_NUM     300
+#endif
 #define OQ_ENQ_OPR_TBL_INC     0x10
 #define OQ_ENQ_OPR_TBL_TYPE    REG_TYPE_RW
 #define OQ_ENQ_OPR_TBL_DEFAULT 0x0
@@ -1000,7 +1020,11 @@ union oq_enq_opr_tbl_u {
 /*[table] OQ_DEQ_OPR_TBL*/
 #define OQ_DEQ_OPR_TBL
 #define OQ_DEQ_OPR_TBL_ADDRESS 0x64000
+#if defined(BLMPPE)
+#define OQ_DEQ_OPR_TBL_NUM     304
+#else
 #define OQ_DEQ_OPR_TBL_NUM     300
+#endif
 #define OQ_DEQ_OPR_TBL_INC     0x10
 #define OQ_DEQ_OPR_TBL_TYPE    REG_TYPE_RW
 #define OQ_DEQ_OPR_TBL_DEFAULT 0x0

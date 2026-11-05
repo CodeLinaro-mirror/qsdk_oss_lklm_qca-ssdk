@@ -36,14 +36,17 @@ extern "C" {
 	(SSDK_MAX_VIRTUAL_PORT_ID-SSDK_MIN_VIRTUAL_PORT_ID+1)
 #define SSDK_MAX_SERVICE_CODE_NUM       256
 #define SSDK_MAX_CPU_CODE_NUM           256
+#if defined(BLMPPE)
+#define SSDK_L0SCHEDULER_CFG_MAX        304
+#else
 #define SSDK_L0SCHEDULER_CFG_MAX        300
+#endif
 #define SSDK_L0SCHEDULER_UCASTQ_CFG_MAX 256
 #define SSDK_L1SCHEDULER_CFG_MAX        64
 #define SSDK_L1_SP_ID_INVALID		0xff
 #define SSDK_SP_MAX_PRIORITY            8
 #define SSDK_MAX_FRAME_SIZE_12K         0x3000
 #define SSDK_MAX_FRAME_SIZE_16K         0x3FFF
-#define SSDK_TCONT_ID_START		9
 #define SSDK_TCONT_NUM			32
 
 #define PORT_GMAC_TYPE                  1

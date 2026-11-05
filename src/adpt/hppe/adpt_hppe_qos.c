@@ -22,7 +22,7 @@
 #include "adpt_httppe_qos.h"
 #endif
 
-static fal_queue_bmp_t port_queue_map[9] = {0};
+static fal_queue_bmp_t port_queue_map[SSDK_MAX_PORT_NUM] = {0};
 
 sw_error_t
 adpt_hppe_l1_flow_map_get(a_uint32_t dev_id,
@@ -169,7 +169,7 @@ adpt_hppe_l0_queue_map_set(a_uint32_t dev_id,
 	i = node_id / 32;
 	j = node_id % 32;
 	port_queue_map[port_id].bmp[i] |= 1 << j;
-	for (k = 0; k < 9; k++) {
+	for (k = 0; k < ARRAY_SIZE(port_queue_map); k++) {
 		if (k != port_id) {
 			port_queue_map[k].bmp[i] &= ~(1 << j);
 		}
@@ -458,6 +458,9 @@ adpt_hppe_port_queues_get(a_uint32_t dev_id,
 {
 	ADPT_DEV_ID_CHECK(dev_id);
 	ADPT_NULL_POINT_CHECK(queue_bmp);
+
+	if (port_id >= ARRAY_SIZE(port_queue_map))
+		return SW_BAD_PARAM;
 
 	*queue_bmp = port_queue_map[port_id];
 

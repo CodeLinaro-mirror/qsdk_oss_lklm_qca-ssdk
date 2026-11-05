@@ -639,7 +639,7 @@ adpt_hppe_queue_shaper_get(a_uint32_t dev_id, a_uint32_t queue_id,
 	ADPT_DEV_ID_CHECK(dev_id);
 	ADPT_NULL_POINT_CHECK(shaper);
 
-	if (queue_id > 299)
+	if (queue_id > APPE_SHAPER_QUEUE_ID_MAX)
 		return SW_BAD_PARAM;
 
 	hppe_l0_comp_cfg_tbl_get(dev_id, queue_id, &l0_comp_cfg_tbl);
@@ -721,7 +721,7 @@ adpt_hppe_queue_shaper_token_number_set(a_uint32_t dev_id,a_uint32_t queue_id,
 	ADPT_DEV_ID_CHECK(dev_id);
 	ADPT_NULL_POINT_CHECK(token_number);
 
-	if (queue_id > 299)
+	if (queue_id > APPE_SHAPER_QUEUE_ID_MAX)
 		return SW_BAD_PARAM;
 
 	hppe_l0_shp_credit_tbl_get(dev_id, queue_id, &l0_shp_credit_tbl);
@@ -890,7 +890,7 @@ adpt_hppe_queue_shaper_token_number_get(a_uint32_t dev_id, a_uint32_t queue_id,
 	ADPT_DEV_ID_CHECK(dev_id);
 	ADPT_NULL_POINT_CHECK(token_number);
 
-	if (queue_id > 299)
+	if (queue_id > APPE_SHAPER_QUEUE_ID_MAX)
 		return SW_BAD_PARAM;
 
 	rv = hppe_l0_shp_credit_tbl_get(dev_id, queue_id, &l0_shp_credit_tbl);
@@ -1432,7 +1432,7 @@ adpt_hppe_queue_shaper_set(a_uint32_t dev_id,a_uint32_t queue_id,
 	ADPT_DEV_ID_CHECK(dev_id);
 	ADPT_NULL_POINT_CHECK(shaper);
 
-	if (queue_id > 299)
+	if (queue_id > APPE_SHAPER_QUEUE_ID_MAX)
 		return SW_BAD_PARAM;
 
 	if(ADPT_HPPE_SHAPER_METER_UNIT_BYTE == shaper->meter_unit)

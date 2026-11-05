@@ -102,7 +102,11 @@ union shp_slot_cfg_port_u {
 /*[table] L0_SHP_CREDIT_TBL*/
 #define L0_SHP_CREDIT_TBL
 #define L0_SHP_CREDIT_TBL_ADDRESS 0x1a000
+#if defined(BLMPPE)
+#define L0_SHP_CREDIT_TBL_NUM     304
+#else
 #define L0_SHP_CREDIT_TBL_NUM     300
+#endif
 #define L0_SHP_CREDIT_TBL_INC     0x10
 #define L0_SHP_CREDIT_TBL_TYPE    REG_TYPE_RW
 #define L0_SHP_CREDIT_TBL_DEFAULT 0x0
@@ -144,7 +148,11 @@ union l0_shp_credit_tbl_u {
 /*[table] L0_SHP_CFG_TBL*/
 #define L0_SHP_CFG_TBL
 #define L0_SHP_CFG_TBL_ADDRESS 0x1c000
+#if defined(BLMPPE)
+#define L0_SHP_CFG_TBL_NUM     304
+#else
 #define L0_SHP_CFG_TBL_NUM     300
+#endif
 #define L0_SHP_CFG_TBL_INC     0x10
 #define L0_SHP_CFG_TBL_TYPE    REG_TYPE_RW
 #define L0_SHP_CFG_TBL_DEFAULT 0x0
@@ -246,7 +254,11 @@ union l0_shp_cfg_tbl_u {
 /*[table] L0_COMP_CFG_TBL*/
 #define L0_COMP_CFG_TBL
 #define L0_COMP_CFG_TBL_ADDRESS 0x28000
+#if defined(BLMPPE)
+#define L0_COMP_CFG_TBL_NUM     304
+#else
 #define L0_COMP_CFG_TBL_NUM     300
+#endif
 #define L0_COMP_CFG_TBL_INC     0x10
 #define L0_COMP_CFG_TBL_TYPE    REG_TYPE_RW
 #define L0_COMP_CFG_TBL_DEFAULT 0x0

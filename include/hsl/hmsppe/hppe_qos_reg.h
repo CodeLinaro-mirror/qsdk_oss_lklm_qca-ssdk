@@ -33,7 +33,11 @@ union tdm_depth_cfg_u {
 /*[table] L0_FLOW_MAP_TBL*/
 #define L0_FLOW_MAP_TBL
 #define L0_FLOW_MAP_TBL_ADDRESS 0x2000
+#if defined(BLMPPE)
+#define L0_FLOW_MAP_TBL_NUM     304
+#else
 #define L0_FLOW_MAP_TBL_NUM     300
+#endif
 #define L0_FLOW_MAP_TBL_INC     0x10
 #define L0_FLOW_MAP_TBL_TYPE    REG_TYPE_RW
 #define L0_FLOW_MAP_TBL_DEFAULT 0x0
@@ -104,7 +108,11 @@ union l0_flow_map_tbl_u {
 /*[table] L0_FLOW_PORT_MAP_TBL*/
 #define L0_FLOW_PORT_MAP_TBL
 #define L0_FLOW_PORT_MAP_TBL_ADDRESS 0x8000
+#if defined(BLMPPE)
+#define L0_FLOW_PORT_MAP_TBL_NUM     304
+#else
 #define L0_FLOW_PORT_MAP_TBL_NUM     300
+#endif
 #define L0_FLOW_PORT_MAP_TBL_INC     0x10
 #define L0_FLOW_PORT_MAP_TBL_TYPE    REG_TYPE_RW
 #define L0_FLOW_PORT_MAP_TBL_DEFAULT 0x0
@@ -127,7 +135,11 @@ union l0_flow_port_map_tbl_u {
 /*[table] RFC_BLOCK_TBL*/
 #define RFC_BLOCK_TBL
 #define RFC_BLOCK_TBL_ADDRESS 0x2c000
+#if defined(BLMPPE)
+#define RFC_BLOCK_TBL_NUM     304
+#else
 #define RFC_BLOCK_TBL_NUM     300
+#endif
 #define RFC_BLOCK_TBL_INC     0x10
 #define RFC_BLOCK_TBL_TYPE    REG_TYPE_RO
 #define RFC_BLOCK_TBL_DEFAULT 0x0
@@ -150,7 +162,11 @@ union rfc_block_tbl_u {
 /*[table] RFC_STATUS_TBL*/
 #define RFC_STATUS_TBL
 #define RFC_STATUS_TBL_ADDRESS 0x2e000
+#if defined(BLMPPE)
+#define RFC_STATUS_TBL_NUM     304
+#else
 #define RFC_STATUS_TBL_NUM     300
+#endif
 #define RFC_STATUS_TBL_INC     0x10
 #define RFC_STATUS_TBL_TYPE    REG_TYPE_RO
 #define RFC_STATUS_TBL_DEFAULT 0x0
@@ -173,7 +189,11 @@ union rfc_status_tbl_u {
 /*[table] DEQ_DIS_TBL*/
 #define DEQ_DIS_TBL
 #define DEQ_DIS_TBL_ADDRESS 0x30000
+#if defined(BLMPPE)
+#define DEQ_DIS_TBL_NUM     304
+#else
 #define DEQ_DIS_TBL_NUM     300
+#endif
 #define DEQ_DIS_TBL_INC     0x10
 #define DEQ_DIS_TBL_TYPE    REG_TYPE_RW
 #define DEQ_DIS_TBL_DEFAULT 0x0
@@ -203,7 +223,11 @@ union deq_dis_tbl_u {
 	/*[field] QUEUE_BITMAP*/
 	#define RING_Q_MAP_TBL_QUEUE_BITMAP
 	#define RING_Q_MAP_TBL_QUEUE_BITMAP_OFFSET  0
+#if defined(BLMPPE)
+	#define RING_Q_MAP_TBL_QUEUE_BITMAP_LEN     304
+#else
 	#define RING_Q_MAP_TBL_QUEUE_BITMAP_LEN     300
+#endif
 	#define RING_Q_MAP_TBL_QUEUE_BITMAP_DEFAULT 0x0
 
 struct ring_q_map_tbl {
@@ -216,8 +240,13 @@ struct ring_q_map_tbl {
 	a_uint32_t  queue_bitmap_6:32;
 	a_uint32_t  queue_bitmap_7:32;
 	a_uint32_t  queue_bitmap_8:32;
+#if defined(BLMPPE)
+	a_uint32_t  queue_bitmap_9:16;
+	a_uint32_t  _reserved0:16;
+#else
 	a_uint32_t  queue_bitmap_9:12;
 	a_uint32_t  _reserved0:20;
+#endif
 };
 
 union ring_q_map_tbl_u {
@@ -336,6 +365,23 @@ union l1_flow_port_map_tbl_u {
 	#define PSCH_TDM_CFG_TBL_ENS_PORT_OFFSET  4
 	#define PSCH_TDM_CFG_TBL_ENS_PORT_LEN     4
 	#define PSCH_TDM_CFG_TBL_ENS_PORT_DEFAULT 0x0
+#if defined(BLMPPE)
+	/*[field] ENS_PORT_BITMAP*/
+	#define PSCH_TDM_CFG_TBL_ENS_PORT_BITMAP
+	#define PSCH_TDM_CFG_TBL_ENS_PORT_BITMAP_OFFSET  8
+	#define PSCH_TDM_CFG_TBL_ENS_PORT_BITMAP_LEN     10
+	#define PSCH_TDM_CFG_TBL_ENS_PORT_BITMAP_DEFAULT 0x0
+	/*[field] DES_SEC_PORT_EN*/
+	#define PSCH_TDM_CFG_TBL_DES_SEC_PORT_EN
+	#define PSCH_TDM_CFG_TBL_DES_SEC_PORT_EN_OFFSET  18
+	#define PSCH_TDM_CFG_TBL_DES_SEC_PORT_EN_LEN     1
+	#define PSCH_TDM_CFG_TBL_DES_SEC_PORT_EN_DEFAULT 0x0
+	/*[field] DES_SEC_PORT*/
+	#define PSCH_TDM_CFG_TBL_DES_SEC_PORT
+	#define PSCH_TDM_CFG_TBL_DES_SEC_PORT_OFFSET  19
+	#define PSCH_TDM_CFG_TBL_DES_SEC_PORT_LEN     4
+	#define PSCH_TDM_CFG_TBL_DES_SEC_PORT_DEFAULT 0x0
+#else
 	/*[field] ENS_PORT_BITMAP*/
 	#define PSCH_TDM_CFG_TBL_ENS_PORT_BITMAP
 	#define PSCH_TDM_CFG_TBL_ENS_PORT_BITMAP_OFFSET  8
@@ -351,14 +397,22 @@ union l1_flow_port_map_tbl_u {
 	#define PSCH_TDM_CFG_TBL_DES_SEC_PORT_OFFSET  18
 	#define PSCH_TDM_CFG_TBL_DES_SEC_PORT_LEN     4
 	#define PSCH_TDM_CFG_TBL_DES_SEC_PORT_DEFAULT 0x0
+#endif
 
 struct psch_tdm_cfg_tbl {
 	a_uint32_t  des_port:4;
 	a_uint32_t  ens_port:4;
+#if defined(BLMPPE)
+	a_uint32_t  ens_port_bitmap:10;
+	a_uint32_t  des_sec_port_en:1;
+	a_uint32_t  des_sec_port:4;
+	a_uint32_t  _reserved0:9;
+#else
 	a_uint32_t  ens_port_bitmap:9;
 	a_uint32_t  des_sec_port_en:1;
 	a_uint32_t  des_sec_port:4;
 	a_uint32_t  _reserved0:10;
+#endif
 };
 
 union psch_tdm_cfg_tbl_u {
