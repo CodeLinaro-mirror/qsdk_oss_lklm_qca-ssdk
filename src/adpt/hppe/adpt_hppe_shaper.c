@@ -741,6 +741,7 @@ sw_error_t
 adpt_hppe_port_shaper_get(a_uint32_t dev_id, fal_port_t port_id,
 		fal_shaper_config_t * shaper)
 {
+	sw_error_t rv = SW_OK;
 	union psch_shp_cfg_tbl_u psch_shp_cfg_tbl;
 	union psch_comp_cfg_tbl_u psch_comp_cfg_tbl;
 	a_uint32_t hppe_cir =0, hppe_cbs = 0;
@@ -749,16 +750,19 @@ adpt_hppe_port_shaper_get(a_uint32_t dev_id, fal_port_t port_id,
 	memset(&psch_comp_cfg_tbl, 0, sizeof(psch_comp_cfg_tbl));
 	ADPT_DEV_ID_CHECK(dev_id);
 	ADPT_NULL_POINT_CHECK(shaper);
-
-	if (port_id > adpt_ppe_port_id_max_get(dev_id))
+	if (adpt_chip_type_get(dev_id) != CHIP_HMSPPE &&
+	    adpt_chip_type_get(dev_id) != CHIP_JHPPE &&
+	    port_id > adpt_ppe_port_id_max_get(dev_id))
 		return SW_BAD_PARAM;
 
-	hppe_psch_shp_cfg_tbl_get(dev_id, port_id, &psch_shp_cfg_tbl);
+	rv = hppe_psch_shp_cfg_tbl_get(dev_id, port_id, &psch_shp_cfg_tbl);
+	SW_RTN_ON_ERROR(rv);
 
 	hppe_cir = psch_shp_cfg_tbl.bf.cir;
 	hppe_cbs = psch_shp_cfg_tbl.bf.cbs;
 
-	hppe_psch_comp_cfg_tbl_get(dev_id, port_id, &psch_comp_cfg_tbl);
+	rv = hppe_psch_comp_cfg_tbl_get(dev_id, port_id, &psch_comp_cfg_tbl);
+	SW_RTN_ON_ERROR(rv);
 
 
 	__adpt_hppe_shaper_refresh_to_rate(dev_id,
@@ -853,6 +857,7 @@ sw_error_t
 adpt_hppe_port_shaper_token_number_set(a_uint32_t dev_id, fal_port_t port_id,
 		fal_shaper_token_number_t *token_number)
 {
+	sw_error_t rv = SW_OK;
 	union psch_shp_credit_tbl_u psch_shp_credit_tbl;
 	union psch_shp_sign_tbl_u psch_shp_sign_tbl;
 
@@ -860,12 +865,16 @@ adpt_hppe_port_shaper_token_number_set(a_uint32_t dev_id, fal_port_t port_id,
 	memset(&psch_shp_sign_tbl, 0, sizeof(psch_shp_sign_tbl));
 	ADPT_DEV_ID_CHECK(dev_id);
 	ADPT_NULL_POINT_CHECK(token_number);
-
-	if (port_id > adpt_ppe_port_id_max_get(dev_id))
+	if (adpt_chip_type_get(dev_id) != CHIP_HMSPPE &&
+	    adpt_chip_type_get(dev_id) != CHIP_JHPPE &&
+	    port_id > adpt_ppe_port_id_max_get(dev_id))
 		return SW_BAD_PARAM;
 
-	hppe_psch_shp_credit_tbl_get(dev_id, port_id, &psch_shp_credit_tbl);
-	hppe_psch_shp_sign_tbl_get(dev_id, port_id, &psch_shp_sign_tbl);
+	rv = hppe_psch_shp_credit_tbl_get(dev_id, port_id, &psch_shp_credit_tbl);
+	SW_RTN_ON_ERROR(rv);
+
+	rv = hppe_psch_shp_sign_tbl_get(dev_id, port_id, &psch_shp_sign_tbl);
+	SW_RTN_ON_ERROR(rv);
 
 
 	psch_shp_sign_tbl.bf.shaper_credit_neg = token_number->c_token_number_negative_en;
@@ -932,6 +941,7 @@ sw_error_t
 adpt_hppe_port_shaper_token_number_get(a_uint32_t dev_id, fal_port_t port_id,
 		fal_shaper_token_number_t *token_number)
 {
+	sw_error_t rv = SW_OK;
 	union psch_shp_credit_tbl_u psch_shp_credit_tbl;
 	union psch_shp_sign_tbl_u psch_shp_sign_tbl;
 
@@ -940,13 +950,16 @@ adpt_hppe_port_shaper_token_number_get(a_uint32_t dev_id, fal_port_t port_id,
 
 	ADPT_DEV_ID_CHECK(dev_id);
 	ADPT_NULL_POINT_CHECK(token_number);
-
-	if (port_id > adpt_ppe_port_id_max_get(dev_id))
+	if (adpt_chip_type_get(dev_id) != CHIP_HMSPPE &&
+	    adpt_chip_type_get(dev_id) != CHIP_JHPPE &&
+	    port_id > adpt_ppe_port_id_max_get(dev_id))
 		return SW_BAD_PARAM;
 
-	hppe_psch_shp_credit_tbl_get(dev_id, port_id, &psch_shp_credit_tbl);
+	rv = hppe_psch_shp_credit_tbl_get(dev_id, port_id, &psch_shp_credit_tbl);
+	SW_RTN_ON_ERROR(rv);
 
-	hppe_psch_shp_sign_tbl_get(dev_id, port_id, &psch_shp_sign_tbl);
+	rv = hppe_psch_shp_sign_tbl_get(dev_id, port_id, &psch_shp_sign_tbl);
+	SW_RTN_ON_ERROR(rv);
 
 
 	token_number->c_token_number_negative_en = psch_shp_sign_tbl.bf.shaper_credit_neg;
@@ -1225,8 +1238,9 @@ adpt_hppe_port_shaper_set(a_uint32_t dev_id, fal_port_t port_id,
 	memset(&psch_comp_cfg_tbl, 0, sizeof(psch_comp_cfg_tbl));
 	ADPT_DEV_ID_CHECK(dev_id);
 	ADPT_NULL_POINT_CHECK(shaper);
-
-	if (port_id > adpt_ppe_port_id_max_get(dev_id))
+	if (adpt_chip_type_get(dev_id) != CHIP_HMSPPE &&
+	    adpt_chip_type_get(dev_id) != CHIP_JHPPE &&
+	    port_id > adpt_ppe_port_id_max_get(dev_id))
 		return SW_BAD_PARAM;
 
 	if(ADPT_HPPE_SHAPER_METER_UNIT_BYTE == shaper->meter_unit)
@@ -1280,9 +1294,11 @@ adpt_hppe_port_shaper_set(a_uint32_t dev_id, fal_port_t port_id,
 
 	psch_comp_cfg_tbl.bf.shaper_meter_len = shaper->shaper_frame_mode;
 
-	hppe_psch_shp_cfg_tbl_set(dev_id, port_id, &psch_shp_cfg_tbl);
+	rv = hppe_psch_shp_cfg_tbl_set(dev_id, port_id, &psch_shp_cfg_tbl);
+	SW_RTN_ON_ERROR(rv);
 
-	hppe_psch_comp_cfg_tbl_set(dev_id, port_id, &psch_comp_cfg_tbl);
+	rv = hppe_psch_comp_cfg_tbl_set(dev_id, port_id, &psch_comp_cfg_tbl);
+	SW_RTN_ON_ERROR(rv);
 
 	if( A_FALSE == shaper->c_shaper_en)
 	{
