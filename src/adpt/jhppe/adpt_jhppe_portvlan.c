@@ -90,20 +90,37 @@ adpt_jhppe_vlan_trans_dscp_pcp_mapping_get(a_uint32_t dev_id, fal_port_vlan_dire
 	return rv;
 }
 
+static sw_error_t
+adpt_jhppe_vlan_to_port_mapping_ctrl_index_get(a_uint32_t port_value, a_uint32_t *index)
+{
+	if (port_value == SSDK_PHYSICAL_PORT0 || port_value > SSDK_MAX_PORT_NUM) {
+		return SW_BAD_PARAM;
+	}
+
+#if defined(BLMPPE)
+	/* belmar: no offset from port_id; index range is checked in HSL */
+	*index = port_value;
+#else
+	/* juhu/hermosa: VLAN_TO_PORT_MAPPING_CTRL index is port_id - 1 */
+	*index = port_value - 1;
+#endif
+
+	return SW_OK;
+}
+
 sw_error_t
 adpt_jhppe_private_vlan_rx_cfg_set(a_uint32_t dev_id, fal_port_t port_id, fal_pvtvlan_rx_cfg_t *cfg)
 {
 	sw_error_t rv = SW_OK;
 	union vlan_to_port_mapping_ctrl_u rx_ctrl;
 	a_uint32_t port_value = FAL_PORT_ID_VALUE(port_id);
-	a_uint32_t index = port_value - 1;
+	a_uint32_t index;
 
 	ADPT_DEV_ID_CHECK(dev_id);
 	ADPT_NULL_POINT_CHECK(cfg);
 
-	if (port_value == SSDK_PHYSICAL_PORT0 || port_value > SSDK_MAX_PORT_NUM) {
-		return SW_BAD_PARAM;
-	}
+	rv = adpt_jhppe_vlan_to_port_mapping_ctrl_index_get(port_value, &index);
+	SW_RTN_ON_ERROR(rv);
 
 	aos_mem_zero(&rx_ctrl, sizeof(union vlan_to_port_mapping_ctrl_u));
 
@@ -124,14 +141,13 @@ adpt_jhppe_private_vlan_rx_cfg_get(a_uint32_t dev_id, fal_port_t port_id, fal_pv
 	sw_error_t rv = SW_OK;
 	union vlan_to_port_mapping_ctrl_u rx_ctrl;
 	a_uint32_t port_value = FAL_PORT_ID_VALUE(port_id);
-	a_uint32_t index = port_value - 1;
+	a_uint32_t index;
 
 	ADPT_DEV_ID_CHECK(dev_id);
 	ADPT_NULL_POINT_CHECK(cfg);
 
-	if (port_value == SSDK_PHYSICAL_PORT0 || port_value > SSDK_MAX_PORT_NUM) {
-		return SW_BAD_PARAM;
-	}
+	rv = adpt_jhppe_vlan_to_port_mapping_ctrl_index_get(port_value, &index);
+	SW_RTN_ON_ERROR(rv);
 
 	aos_mem_zero(&rx_ctrl, sizeof(union vlan_to_port_mapping_ctrl_u));
 
