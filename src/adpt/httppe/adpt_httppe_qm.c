@@ -9,6 +9,7 @@
 #include "adpt.h"
 #include "hppe_global_reg.h"
 #include "hppe_global.h"
+#include "ssdk_dts.h"
 #if IS_ENABLED(CONFIG_NET_DSA_QCE2204)
 #include <linux/dsa/qce2204_api.h>
 #endif
@@ -862,6 +863,7 @@ adpt_httppe_qm_mcast_enqueue_ctrl_get(a_uint32_t dev_id, fal_port_t port_id,
 	union mc_enq_ctrl_u reg_val;
 	struct qca_phy_priv *priv;
 	sw_error_t rv = SW_OK;
+	a_bool_t use_mutex;
 
 	ADPT_DEV_ID_CHECK(dev_id);
 	ADPT_NULL_POINT_CHECK(ucast_enqueue_en);
@@ -872,22 +874,30 @@ adpt_httppe_qm_mcast_enqueue_ctrl_get(a_uint32_t dev_id, fal_port_t port_id,
 	priv = ssdk_phy_priv_data_get(dev_id);
 	SW_RTN_ON_NULL(priv);
 
-	aos_mutex_lock(&priv->ppe_qm_lock.qm_mutex_lock);
+	/* Lock selection must match adpt_hppe_qm_init(): mutex for MDIO,
+	 * spinlock for MMIO.
+	 */
+	use_mutex = (ssdk_switch_reg_access_mode_get(dev_id) == HSL_REG_MDIO);
+	if (use_mutex)
+		aos_mutex_lock(&priv->ppe_qm_lock.qm_mutex_lock);
+	else
+		aos_lock_bh(&priv->ppe_qm_lock.qm_spin_lock);
 
 	rv = httppe_mc_enq_ctrl_get(dev_id, &reg_val);
-	if (rv != SW_OK) {
-		aos_mutex_unlock(&priv->ppe_qm_lock.qm_mutex_lock);
-		return rv;
-	}
+	if (rv != SW_OK)
+		goto unlock_and_exit;
 
 	if (reg_val.bf.uc_enq_en == A_TRUE && reg_val.bf.uc_port_id == FAL_PORT_ID_VALUE(port_id))
 		*ucast_enqueue_en = A_TRUE;
 	else
 		*ucast_enqueue_en = A_FALSE;
 
-	aos_mutex_unlock(&priv->ppe_qm_lock.qm_mutex_lock);
-
-	return SW_OK;
+unlock_and_exit:
+	if (use_mutex)
+		aos_mutex_unlock(&priv->ppe_qm_lock.qm_mutex_lock);
+	else
+		aos_unlock_bh(&priv->ppe_qm_lock.qm_spin_lock);
+	return rv;
 }
 
 sw_error_t
