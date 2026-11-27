@@ -1086,8 +1086,10 @@ qca_mac_sw_sync_work_task(struct work_struct *work)
 	mutex_lock(&priv->mac_sw_sync_lock);
 
 	 if((p_adpt_api = adpt_api_ptr_get(priv->device_id)) != NULL) {
-		if (NULL == p_adpt_api->adpt_port_polling_sw_sync_set)
+		if (NULL == p_adpt_api->adpt_port_polling_sw_sync_set) {
+			mutex_unlock(&priv->mac_sw_sync_lock);
 			return;
+		}
 		p_adpt_api->adpt_port_polling_sw_sync_set(priv);
 	}
 
