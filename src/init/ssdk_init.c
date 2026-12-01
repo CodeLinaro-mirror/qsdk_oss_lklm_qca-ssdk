@@ -174,6 +174,12 @@ ssdk_port_to_ifname(a_uint32_t dev_id, a_uint32_t port_id)
 	struct phy_device *phydev = NULL;
 	phy_info_t *phyinfo = hsl_phy_info_get(dev_id);
 
+	if (!phyinfo)
+		return NULL;
+
+	if (FAL_PORT_ID_TYPE(port_id) != FAL_PORT_TYPE_PPORT || port_id >= SW_MAX_NR_PORT)
+		return NULL;
+
 	if (phyinfo->netdev[port_id])
 		return phyinfo->netdev[port_id]->name;
 
