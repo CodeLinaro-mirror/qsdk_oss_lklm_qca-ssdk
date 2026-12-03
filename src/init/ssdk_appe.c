@@ -1920,6 +1920,12 @@ qca_appe_portctrl_hw_init(a_uint32_t dev_id)
 		/* 50Mpps by default in loopback module */
 		loopback_cfg.loopback_rate = 50;
 		fal_switch_port_loopback_set(dev_id, lpbk_port_id, &loopback_cfg);
+#if defined(IN_BM)
+		/* disable BM flow control on the loopback port */
+		fal_port_bm_ctrl_set(dev_id,
+				     PPE_BM_PHY_PORT_OFFSET + lpbk_port_id - 1,
+				     A_FALSE);
+#endif
 	}
 #endif
 	return SW_OK;
